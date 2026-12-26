@@ -1994,6 +1994,272 @@ button, input, select {
   }
 }
 
+/* ==================== DAR AL-FAJR THEMATIC MUSHAF + AL-WAHIDI MARGIN ==================== */
+.toolbar-center-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px 5px;
+}
+
+.zoom-readout {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  min-width: 38px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.mushaf-with-margin {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mushaf-with-margin.margin-collapsed {
+  grid-template-columns: 1fr;
+}
+
+.mushaf-with-margin.margin-collapsed .wahidi-margin-panel {
+  display: none;
+}
+
+.mushaf-page-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kfqc-svg-canvas.dar-alfajr-canvas {
+  max-width: 100%;
+  padding: 10px;
+  overflow: auto;
+  background: #fffcf4;
+}
+
+.dar-alfajr-img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(42, 32, 14, 0.14);
+  transition: width 0.2s ease, max-width 0.2s ease;
+}
+
+[data-theme="dark"] .dar-alfajr-img {
+  filter: brightness(0.9) contrast(1.04);
+}
+
+/* Quick Page Ayah Pills (for Heatmap & Listening on scanned pages) */
+.page-ayah-strip-wrap {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.strip-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.page-ayah-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.page-ayah-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.page-ayah-pill:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.page-ayah-pill.hm-mastered {
+  background: var(--hm-mastered-bg);
+  border-color: var(--hm-mastered);
+  color: var(--hm-mastered);
+}
+
+.page-ayah-pill.hm-hesitant {
+  background: var(--hm-hesitant-bg);
+  border-color: var(--hm-hesitant);
+  color: var(--hm-hesitant);
+}
+
+.page-ayah-pill.hm-weak {
+  background: var(--hm-weak-bg);
+  border-color: var(--hm-weak);
+  color: var(--hm-weak);
+}
+
+.page-ayah-pill.active-playing {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+/* Side Margin Panel: Al-Wahidi Asbab Al-Nuzul & Al-Tibyan */
+.wahidi-margin-panel {
+  background: linear-gradient(180deg, rgba(250, 244, 229, 0.92), rgba(244, 236, 217, 0.85));
+  border: 1.5px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 860px;
+  box-shadow: inset 0 0 18px rgba(182, 138, 49, 0.08);
+}
+
+[data-theme="dark"] .wahidi-margin-panel {
+  background: linear-gradient(180deg, #1a2620, #141e19);
+  border-color: rgba(213, 171, 87, 0.32);
+}
+
+.margin-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+
+.margin-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.margin-tab.active {
+  background: var(--emerald);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.margin-subtitle {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--gold);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--gold-border);
+}
+
+.margin-content {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-inline-end: 3px;
+}
+
+.margin-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.margin-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.margin-ayah-badge {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.margin-entry-body {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.margin-entry-body p {
+  margin: 0 0 6px;
+}
+
+.margin-entry-body p:last-child {
+  margin-bottom: 0;
+}
+
+.margin-empty {
+  text-align: center;
+  padding: 24px 14px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1120px) {
+  .mushaf-with-margin {
+    grid-template-columns: 1fr;
+  }
+  .wahidi-margin-panel {
+    max-height: 440px;
+  }
+}
+
+
 
 </style>
 </head>
@@ -2038,9 +2304,10 @@ button, input, select {
       </nav>
 
       <div class="header-actions">
-        <div class="riwaya-switcher" title="تبديل رسم المصحف بين رواية حفص ورواية ورش">
-          <button class="riwaya-btn active" data-riwaya="hafs" id="riwaya-hafs-btn">حفص</button>
-          <button class="riwaya-btn" data-riwaya="warsh" id="riwaya-warsh-btn">ورش</button>
+        <div class="riwaya-switcher" title="اختيار طبعة ورسم المصحف">
+          <button class="riwaya-btn active" data-edition="dar_alfajr" id="ed-dar-alfajr-btn">دار الفجر (الموضوعي)</button>
+          <button class="riwaya-btn" data-edition="hafs" id="ed-hafs-btn">حفص</button>
+          <button class="riwaya-btn" data-edition="warsh" id="ed-warsh-btn">ورش</button>
         </div>
         <button class="icon-btn" id="theme-toggle" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -2337,19 +2604,51 @@ button, input, select {
                   </div>
                 </div>
 
-                <!-- Mode A: Authentic Printed KFQC Vector Mushaf Page with Full Zakhrafa & Tashkeel -->
+                <!-- Mode A: Authentic Printed Mushaf Stage (Dar Al-Fajr Thematic Color-Coded / KFQC Hafs / KFQC Warsh) + Al-Wahidi Side Margin -->
                 <div class="ornate-svg-stage" id="ornate-svg-stage">
                   <div class="svg-page-toolbar">
                     <button class="secondary-btn sm" id="mushaf-prev-page-btn">‹ الصفحة السابقة</button>
-                    <span class="page-riwaya-pill" id="svg-page-caption">صفحة ٥٦٢ · رواية حفص عن عاصم (مجمع الملك فهد)</span>
+                    <div class="toolbar-center-group">
+                      <span class="page-riwaya-pill" id="svg-page-caption">صفحة ٥٦٢ · مصحف التفصيل الموضوعي (دار الفجر الإسلامي)</span>
+                      <div class="zoom-controls" aria-label="تكبير وتصغير الصفحة">
+                        <button class="mini-btn" id="zoom-out-btn" title="تصغير">−</button>
+                        <span class="zoom-readout" id="zoom-readout">100%</span>
+                        <button class="mini-btn" id="zoom-in-btn" title="تكبير">+</button>
+                        <button class="mini-btn" id="toggle-margin-btn" title="إظهار أو إخفاء هامش أسباب النزول">الهامش الجانبي</button>
+                      </div>
+                    </div>
                     <button class="secondary-btn sm" id="mushaf-next-page-btn">الصفحة التالية ›</button>
                   </div>
-                  <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
-                    <div class="loading-state">جاري تحميل صفحة المصحف المزخرف...</div>
-                  </div>
-                  <div class="mushaf-page-footer">
-                    <div class="page-medallion" id="page-medallion">﴿ ٥٦٢ ﴾</div>
-                    <span class="muted-text sm">اضغط على أي آية داخل صفحة المصحف للاستماع أو تقييم حفظها باللون الحراري</span>
+
+                  <div class="mushaf-with-margin" id="mushaf-with-margin">
+                    <div class="mushaf-page-col">
+                      <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
+                        <div class="loading-state">جاري تحميل صفحة مصحف التفصيل الموضوعي (دار الفجر الإسلامي)...</div>
+                      </div>
+
+                      <!-- Quick Ayah Strip for Listening / Heatmap Rating on Printed Pages -->
+                      <div class="page-ayah-strip-wrap">
+                        <span class="strip-label">آيات الصفحة (اضغط للاستماع أو التقييم الحراري):</span>
+                        <div class="page-ayah-pills" id="page-ayah-pills"></div>
+                      </div>
+
+                      <div class="mushaf-page-footer">
+                        <div class="page-medallion" id="page-medallion">﴿ ٥٦٢ ﴾</div>
+                        <span class="muted-text sm" id="mushaf-edition-footnote">مصحف التفصيل الموضوعي — طباعة دار الفجر الإسلامي (بالتدرج اللوني وبهامشه التبيان وتفسير الكلمات)</span>
+                      </div>
+                    </div>
+
+                    <!-- Side Manuscript Margin: Asbab Al-Nuzul (Al-Wahidi) + Al-Tibyan / Word Meanings -->
+                    <aside class="wahidi-margin-panel" id="wahidi-margin-panel">
+                      <div class="margin-tabs">
+                        <button class="margin-tab active" data-margin="wahidi" id="margin-tab-wahidi">أسباب النزول (الواحدي)</button>
+                        <button class="margin-tab" data-margin="maany" id="margin-tab-maany">التبيان ومعاني الكلمات</button>
+                      </div>
+                      <div class="margin-subtitle" id="margin-subtitle">تذييل أسباب النزول للإمام أبي الحسن الواحدي لآيات هذه الصفحة</div>
+                      <div class="margin-content" id="margin-content">
+                        <div class="loading-state sm">جاري تحميل تذييل أسباب النزول...</div>
+                      </div>
+                    </aside>
                   </div>
                 </div>
 
@@ -2663,10 +2962,14 @@ button, input, select {
   }
 
   // ==================== PERSISTENT USER STATE ====================
-  const STORAGE_KEY = 'mutqin_quran_state_v2';
+  const STORAGE_KEY = 'mutqin_quran_state_v3';
   const DEFAULT_STATE = {
     theme: 'light',
+    mushafEdition: 'dar_alfajr', // 'dar_alfajr' | 'hafs' | 'warsh'
     riwaya: 'hafs', // 'hafs' | 'warsh'
+    marginTab: 'wahidi', // 'wahidi' | 'maany'
+    marginCollapsed: false,
+    zoomPct: 100,
     reciter: 'yasser_hadr',
     scopeMode: 'surah',
     surah: 67, // Al-Mulk
@@ -2690,6 +2993,8 @@ button, input, select {
   const pageCache = new Map();
   const timingCache = new Map();
   const svgCache = new Map();
+  let wahidiMapPromise = null;
+  let maanyMapPromise = null;
 
   // Active workspace data
   let currentAyahs = [];
@@ -2727,7 +3032,10 @@ button, input, select {
   async function loadPersistedState() {
     let localData = null;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mutqin_quran_state_v1');
+      const raw =
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('mutqin_quran_state_v2') ||
+        localStorage.getItem('mutqin_quran_state_v1');
       if (raw) localData = JSON.parse(raw);
     } catch (_) {}
 
@@ -2737,8 +3045,11 @@ button, input, select {
     state = {
       ...DEFAULT_STATE,
       ...chosen,
+      mushafEdition: chosen.mushafEdition || 'dar_alfajr',
       viewStyle: chosen.viewStyle || 'ornate',
-      riwaya: chosen.riwaya || 'hafs',
+      riwaya: chosen.mushafEdition === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
+      marginTab: chosen.marginTab || 'wahidi',
+      zoomPct: Number(chosen.zoomPct) || 100,
       heatmap: { ...(serverData?.heatmap || {}), ...(localData?.heatmap || {}) },
       srs: Array.isArray(chosen.srs) ? chosen.srs : [],
     };
@@ -2842,18 +3153,233 @@ button, input, select {
     }
   }
 
-  // ==================== ILLUMINATED KFQC VECTOR MUSHAF VIEWER ====================
+  // ==================== AL-WAHIDI ASBAB AL-NUZUL & AL-TIBYAN MARGIN DATA ====================
+  function getWahidiMap() {
+    if (!wahidiMapPromise) {
+      wahidiMapPromise = (async () => {
+        let res = null;
+        if (true) {
+          res = await fetch('https://cdn.jsdelivr.net/gh/abdalrhmanreda/islamic-data-assets@main/tafser/nozool-wahidy.json');
+        }
+        const arr = await res.json();
+        const map = new Map();
+        if (Array.isArray(arr)) {
+          for (const row of arr) {
+            if (row && row.sura && row.aya && row.text) {
+              map.set(`${row.sura}:${row.aya}`, String(row.text));
+            }
+          }
+        }
+        return map;
+      })().catch(() => new Map());
+    }
+    return wahidiMapPromise;
+  }
+
+  function getMaanyMap() {
+    if (!maanyMapPromise) {
+      maanyMapPromise = (async () => {
+        let res = null;
+        if (true) {
+          res = await fetch('https://cdn.jsdelivr.net/gh/abdalrhmanreda/islamic-data-assets@main/tafser/maany.json');
+        }
+        const arr = await res.json();
+        const map = new Map();
+        if (Array.isArray(arr)) {
+          for (const row of arr) {
+            if (row && row.sura && row.aya && row.text && String(row.text).trim()) {
+              map.set(`${row.sura}:${row.aya}`, String(row.text).trim());
+            }
+          }
+        }
+        return map;
+      })().catch(() => new Map());
+    }
+    return maanyMapPromise;
+  }
+
+  function getDarAlFajrPageUrl(pageNum) {
+    return `https://tafsir.app/scans/m-mawdou/${pageNum - 1}.jpg`;
+  }
+
+  function preloadDarAlFajrNeighbors(pageNum) {
+    for (const p of [pageNum + 1, pageNum - 1]) {
+      if (p >= 1 && p <= 604) {
+        const img = new Image();
+        img.src = getDarAlFajrPageUrl(p);
+      }
+    }
+  }
+
+  function applyZoomToCanvas() {
+    const pct = Math.max(70, Math.min(175, Number(state.zoomPct) || 100));
+    state.zoomPct = pct;
+    const readout = $('zoom-readout');
+    if (readout) readout.textContent = `${pct}%`;
+    const img = $('kfqc-svg-canvas')?.querySelector('.dar-alfajr-img');
+    if (img) {
+      img.style.width = `${pct}%`;
+      img.style.maxWidth = pct > 100 ? 'none' : '720px';
+    }
+    const svg = $('kfqc-svg-canvas')?.querySelector('svg');
+    if (svg) {
+      svg.style.width = `${pct}%`;
+    }
+  }
+
+  async function renderPageAyahPills(pageNum) {
+    const strip = $('page-ayah-pills');
+    if (!strip) return;
+    try {
+      const pageData = await getPageData(pageNum);
+      const ayahs = pageData.ayahs || [];
+      strip.innerHTML = ayahs
+        .map((a) => {
+          const sNum = a.surah.number;
+          const aNum = a.numberInSurah;
+          const key = `${sNum}:${aNum}`;
+          const hm = state.heatmap[key];
+          const hmCls = hm?.status ? `hm-${hm.status}` : '';
+          const actCls = activeAyahKey === key ? 'active-playing' : '';
+          return `<button class="page-ayah-pill ${hmCls} ${actCls}" data-pill-surah="${sNum}" data-pill-ayah="${aNum}" data-pill-key="${key}" title="${escapeHtml(a.surah.name)} — آية ${toArabicNum(aNum)}">${toArabicNum(aNum)}</button>`;
+        })
+        .join('');
+    } catch (_) {
+      strip.innerHTML = '';
+    }
+  }
+
+  async function renderPageMargin(pageNum) {
+    const contentEl = $('margin-content');
+    const subEl = $('margin-subtitle');
+    if (!contentEl) return;
+
+    const isWahidi = state.marginTab !== 'maany';
+    $('margin-tab-wahidi')?.classList.toggle('active', isWahidi);
+    $('margin-tab-maany')?.classList.toggle('active', !isWahidi);
+    if (subEl) {
+      subEl.textContent = isWahidi
+        ? 'تذييل أسباب النزول للإمام أبي الحسن الواحدي لآيات هذه الصفحة'
+        : 'التبيان ومعاني مفردات كلمات القرآن الكريم لآيات هذه الصفحة';
+    }
+
+    contentEl.innerHTML = '<div class="loading-state sm">جاري تحميل الهامش العلمي للصفحة...</div>';
+
+    try {
+      const pageData = await getPageData(pageNum);
+      const ayahs = pageData.ayahs || [];
+      const dataMap = isWahidi ? await getWahidiMap() : await getMaanyMap();
+
+      const entries = [];
+      for (const a of ayahs) {
+        const key = `${a.surah.number}:${a.numberInSurah}`;
+        const rawText = dataMap.get(key);
+        if (rawText) {
+          entries.push({
+            surahName: a.surah.name,
+            ayahNum: a.numberInSurah,
+            text: rawText,
+          });
+        }
+      }
+
+      if (entries.length === 0) {
+        if (isWahidi) {
+          contentEl.innerHTML = `
+            <div class="margin-empty">
+              <span>لا توجد رواية سبب نزول مخصصة لآيات صفحة ${toArabicNum(pageNum)} في كتاب «أسباب النزول» للإمام الواحدي.</span>
+              <button class="secondary-btn sm" id="switch-to-maany-inline">اعرض «التبيان ومعاني الكلمات» لهذه الصفحة</button>
+            </div>
+          `;
+          $('switch-to-maany-inline')?.addEventListener('click', () => {
+            state.marginTab = 'maany';
+            persistState();
+            renderPageMargin(currentDisplayPage);
+          });
+        } else {
+          contentEl.innerHTML = `<div class="margin-empty">لا توجد مفردات مسجلة لآيات هذه الصفحة.</div>`;
+        }
+        return;
+      }
+
+      contentEl.innerHTML = entries
+        .map((e) => {
+          // Strip unsafe tags while preserving clean <p> formatting from Wahidi dataset
+          const safeBody = isWahidi
+            ? e.text.replace(/<(?!\/?p\b)[^>]+>/gi, '')
+            : `<p>${escapeHtml(e.text)}</p>`;
+          return `
+            <div class="margin-entry">
+              <div class="margin-entry-head">
+                <span class="margin-ayah-badge">${escapeHtml(e.surahName)} · آية ${toArabicNum(e.ayahNum)}</span>
+              </div>
+              <div class="margin-entry-body">${safeBody}</div>
+            </div>
+          `;
+        })
+        .join('');
+    } catch (err) {
+      contentEl.innerHTML = `<div class="margin-empty">تعذر تحميل الهامش: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  // ==================== ILLUMINATED MUSHAF VIEWER (DAR AL-FAJR + KFQC HAFS/WARSH) ====================
   let svgRenderToken = 0;
   async function renderOrnateMushafPage(pageNum) {
     const token = ++svgRenderToken;
     currentDisplayPage = Math.max(1, Math.min(604, Number(pageNum) || 1));
 
     const canvas = $('kfqc-svg-canvas');
-    const riwaya = state.riwaya === 'warsh' ? 'warsh' : 'hafs';
+    const ed = state.mushafEdition || 'dar_alfajr';
+    $('page-medallion').textContent = `﴿ ${toArabicNum(currentDisplayPage)} ﴾`;
+
+    // Render interactive page ayah strip + Al-Wahidi / Al-Tibyan side margin in parallel
+    renderPageAyahPills(currentDisplayPage);
+    renderPageMargin(currentDisplayPage);
+
+    if (ed === 'dar_alfajr') {
+      canvas.classList.add('dar-alfajr-canvas');
+      $('svg-page-caption').textContent = `صفحة ${toArabicNum(currentDisplayPage)} · مصحف التفصيل الموضوعي (دار الفجر الإسلامي)`;
+      const foot = $('mushaf-edition-footnote');
+      if (foot) {
+        foot.textContent = 'مصحف التفصيل الموضوعي — طباعة دار الفجر الإسلامي (بالتدرج اللوني وبهامشه التبيان وتفسير الكلمات + تذييل أسباب النزول للواحدي)';
+      }
+
+      const primaryUrl = getDarAlFajrPageUrl(currentDisplayPage);
+      const fallbackUrl = `https://tafsir.app/scans/m-mawdou/${currentDisplayPage - 1}.jpg`;
+      canvas.innerHTML = `
+        <img
+          class="dar-alfajr-img"
+          src="${primaryUrl}"
+          alt="صفحة ${currentDisplayPage} من مصحف التفصيل الموضوعي — طباعة دار الفجر الإسلامي"
+          loading="eager"
+        />
+      `;
+      const imgEl = canvas.querySelector('.dar-alfajr-img');
+      if (imgEl) {
+        imgEl.onerror = () => {
+          if (imgEl.src !== fallbackUrl) {
+            imgEl.src = fallbackUrl;
+          } else {
+            canvas.innerHTML = '<div class="loading-state">تعذر تحميل صورة الصفحة، تأكد من الاتصال بالإنترنت.</div>';
+          }
+        };
+      }
+      applyZoomToCanvas();
+      preloadDarAlFajrNeighbors(currentDisplayPage);
+      return;
+    }
+
+    // KFQC Vector SVG mode (Hafs or Warsh)
+    canvas.classList.remove('dar-alfajr-canvas');
+    const riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
     const riwayaTitle = riwaya === 'warsh' ? 'رواية ورش عن نافع (مجمع الملك فهد)' : 'رواية حفص عن عاصم (مجمع الملك فهد)';
 
     $('svg-page-caption').textContent = `صفحة ${toArabicNum(currentDisplayPage)} · ${riwayaTitle}`;
-    $('page-medallion').textContent = `﴿ ${toArabicNum(currentDisplayPage)} ﴾`;
+    const foot = $('mushaf-edition-footnote');
+    if (foot) {
+      foot.textContent = 'اضغط على أي آية داخل صفحة المصحف للاستماع أو تقييم حفظها باللون الحراري';
+    }
     canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف المزخرف بالخط العثماني والتشكيل...</div>';
 
     try {
@@ -2865,6 +3391,7 @@ button, input, select {
       if (svgEl) {
         svgEl.removeAttribute('width');
         svgEl.removeAttribute('height');
+        applyZoomToCanvas();
         applySvgPolygonStates();
 
         svgEl.addEventListener('click', async (e) => {
@@ -2880,7 +3407,6 @@ button, input, select {
             return;
           }
 
-          // Load ayah text for evaluation modal
           try {
             const sData = await getSurahData(sNum);
             const raw = sData.ayahs.find((x) => x.numberInSurah === aNum) || sData.ayahs[0];
@@ -2902,16 +3428,27 @@ button, input, select {
 
   function applySvgPolygonStates() {
     const canvas = $('kfqc-svg-canvas');
-    if (!canvas) return;
-    canvas.querySelectorAll('.ayahPolygon').forEach((poly) => {
-      const s = Number(poly.getAttribute('surah'));
-      const a = Number(poly.getAttribute('ayah'));
-      const key = `${s}:${a}`;
-      const hm = state.heatmap[key];
-      poly.classList.remove('svg-hm-mastered', 'svg-hm-hesitant', 'svg-hm-weak', 'svg-active-playing');
-      if (hm?.status) poly.classList.add(`svg-hm-${hm.status}`);
-      if (activeAyahKey === key) poly.classList.add('svg-active-playing');
-    });
+    if (canvas) {
+      canvas.querySelectorAll('.ayahPolygon').forEach((poly) => {
+        const s = Number(poly.getAttribute('surah'));
+        const a = Number(poly.getAttribute('ayah'));
+        const key = `${s}:${a}`;
+        const hm = state.heatmap[key];
+        poly.classList.remove('svg-hm-mastered', 'svg-hm-hesitant', 'svg-hm-weak', 'svg-active-playing');
+        if (hm?.status) poly.classList.add(`svg-hm-${hm.status}`);
+        if (activeAyahKey === key) poly.classList.add('svg-active-playing');
+      });
+    }
+    const strip = $('page-ayah-pills');
+    if (strip) {
+      strip.querySelectorAll('.page-ayah-pill').forEach((pill) => {
+        const key = pill.dataset.pillKey;
+        const hm = state.heatmap[key];
+        pill.classList.remove('hm-mastered', 'hm-hesitant', 'hm-weak', 'active-playing');
+        if (hm?.status) pill.classList.add(`hm-${hm.status}`);
+        if (activeAyahKey === key) pill.classList.add('active-playing');
+      });
+    }
   }
 
   // ==================== LOAD CURRENT SCOPE ====================
@@ -4132,6 +4669,12 @@ button, input, select {
     }
   }
 
+  function getEditionLabel(ed) {
+    if (ed === 'warsh') return 'رواية ورش عن نافع';
+    if (ed === 'hafs') return 'مصحف المدينة (حفص)';
+    return 'طبعة دار الفجر (التفصيل الموضوعي)';
+  }
+
   function syncControlsFromState() {
     $('surah-select').value = String(state.surah);
     $('ayah-from').value = state.fromAyah;
@@ -4144,8 +4687,14 @@ button, input, select {
     $('playback-speed').value = String(state.speed);
     $('mask-mode').value = state.maskMode;
 
-    $('riwaya-hafs-btn').classList.toggle('active', state.riwaya === 'hafs');
-    $('riwaya-warsh-btn').classList.toggle('active', state.riwaya === 'warsh');
+    const ed = state.mushafEdition || 'dar_alfajr';
+    $('ed-dar-alfajr-btn')?.classList.toggle('active', ed === 'dar_alfajr');
+    $('ed-hafs-btn')?.classList.toggle('active', ed === 'hafs');
+    $('ed-warsh-btn')?.classList.toggle('active', ed === 'warsh');
+
+    $('mushaf-with-margin')?.classList.toggle('margin-collapsed', Boolean(state.marginCollapsed));
+    $('margin-tab-wahidi')?.classList.toggle('active', state.marginTab !== 'maany');
+    $('margin-tab-maany')?.classList.toggle('active', state.marginTab === 'maany');
 
     $('scope-surah-btn').classList.toggle('active', state.scopeMode === 'surah');
     $('scope-page-btn').classList.toggle('active', state.scopeMode === 'page');
@@ -4170,22 +4719,68 @@ button, input, select {
       persistState();
     });
 
-    // Top Riwaya Switcher (Hafs / Warsh Mushaf Script)
+    // Top Mushaf Edition Switcher (Dar Al-Fajr Thematic / Hafs SVG / Warsh SVG)
     document.querySelectorAll('.riwaya-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.riwaya = btn.dataset.riwaya;
+        const ed = btn.dataset.edition || 'dar_alfajr';
+        state.mushafEdition = ed;
+        state.riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
+        state.viewStyle = 'ornate';
         syncControlsFromState();
         persistState();
-        const metaEl = $('mushaf-surah-meta');
-        if (metaEl) {
-          metaEl.textContent = metaEl.textContent
-            .replace('رواية حفص عن عاصم', state.riwaya === 'warsh' ? 'رواية ورش عن نافع' : 'رواية حفص عن عاصم')
-            .replace('رواية ورش عن نافع', state.riwaya === 'warsh' ? 'رواية ورش عن نافع' : 'رواية حفص عن عاصم');
-        }
-        if (state.viewStyle === 'ornate') renderOrnateMushafPage(currentDisplayPage);
-        const riwayaTitle = state.riwaya === 'warsh' ? 'رواية ورش عن نافع' : 'رواية حفص عن عاصم';
-        showToast(`تم تبديل رسم المصحف إلى ${riwayaTitle}`);
+        renderViewMode();
+        showToast(`تم اختيار: ${getEditionLabel(ed)}`);
       });
+    });
+
+    // Zoom & Side Margin controls
+    $('zoom-in-btn')?.addEventListener('click', () => {
+      state.zoomPct = Math.min(175, (Number(state.zoomPct) || 100) + 15);
+      applyZoomToCanvas();
+      persistState();
+    });
+    $('zoom-out-btn')?.addEventListener('click', () => {
+      state.zoomPct = Math.max(70, (Number(state.zoomPct) || 100) - 15);
+      applyZoomToCanvas();
+      persistState();
+    });
+    $('toggle-margin-btn')?.addEventListener('click', () => {
+      state.marginCollapsed = !state.marginCollapsed;
+      syncControlsFromState();
+      persistState();
+    });
+    $('margin-tab-wahidi')?.addEventListener('click', () => {
+      state.marginTab = 'wahidi';
+      persistState();
+      renderPageMargin(currentDisplayPage);
+    });
+    $('margin-tab-maany')?.addEventListener('click', () => {
+      state.marginTab = 'maany';
+      persistState();
+      renderPageMargin(currentDisplayPage);
+    });
+
+    // Page Ayah Pills strip (works on Dar Al-Fajr scanned page AND SVG pages!)
+    $('page-ayah-pills')?.addEventListener('click', async (e) => {
+      const pill = e.target.closest('.page-ayah-pill');
+      if (!pill) return;
+      const sNum = Number(pill.dataset.pillSurah);
+      const aNum = Number(pill.dataset.pillAyah);
+      const key = `${sNum}:${aNum}`;
+      if ($('quick-rate-mode').checked) {
+        cycleAyahRating(key);
+        return;
+      }
+      try {
+        const sData = await getSurahData(sNum);
+        const raw = sData.ayahs.find((x) => x.numberInSurah === aNum) || sData.ayahs[0];
+        openAyahModal({
+          surah: sNum,
+          surahName: sData.name,
+          numberInSurah: aNum,
+          text: raw ? cleanAyahText(raw.text, sNum, aNum) : `آية ${toArabicNum(aNum)}`,
+        });
+      } catch (_) {}
     });
 
     $('toggle-controls-btn').addEventListener('click', () => {
@@ -4201,13 +4796,10 @@ button, input, select {
       state.reciter = card.dataset.reciter;
       if (state.reciter === 'shafei_warsh') {
         state.riwaya = 'warsh';
+        state.mushafEdition = 'warsh';
       } else {
         state.riwaya = 'hafs';
-      }
-      const metaEl = $('mushaf-surah-meta');
-      if (metaEl) {
-        metaEl.textContent = metaEl.textContent
-          .replace(/رواية (حفص عن عاصم|ورش عن نافع)/, state.riwaya === 'warsh' ? 'رواية ورش عن نافع' : 'رواية حفص عن عاصم');
+        if (state.mushafEdition === 'warsh') state.mushafEdition = 'dar_alfajr';
       }
       populateSurahSelects($('surah-search').value);
       syncControlsFromState();
