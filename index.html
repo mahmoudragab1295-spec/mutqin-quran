@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#115E43" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>مُتْقِن — المصحف الشريف للحفظ الترابطي والمراجعة</title>
-  <meta name="description" content="تطبيق مُتْقِن للقرآن الكريم: مصحف دار الفجر الموضوعي وحفص وورش مع تقليب الصفحات بالمسح، الحفظ الترابطي، تذييل أسباب النزول للواحدي، خريطة الذاكرة، والمراجعة المتباعدة." />
+  <meta name="description" content="تطبيق مُتْقِن للقرآن الكريم: مصحف المدينة العثماني (حفص) بعلامات التجويد وتقليب الصفحات بالمسح، الحفظ الترابطي، الاستماع المتواصل، تذييل أسباب النزول للواحدي، خريطة الذاكرة، والمراجعة المتباعدة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -1242,49 +1242,6 @@ button {
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   z-index: 15;
-}
-
-/* Warsh Stream Panel */
-.warsh-stream-panel {
-  background: var(--surface);
-  border: 1.5px solid var(--gold);
-  border-radius: var(--radius-md);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.warsh-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.84rem;
-}
-
-.warsh-embed-wrap {
-  position: relative;
-  width: 100%;
-  padding-top: 56.25%;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #000;
-}
-
-.warsh-embed-wrap iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.warsh-quick-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 /* Buttons */
@@ -2550,7 +2507,7 @@ button {
   height: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 2px 12px 2px;
+  padding: 2px 10px 2px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2559,6 +2516,8 @@ button {
   color: #161E1A;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
 }
 
 [data-theme="dark"] .qcf-mushaf-page {
@@ -2593,6 +2552,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0;
   white-space: nowrap;
   line-height: 1.35;
   text-align: center;
@@ -2606,10 +2566,20 @@ button {
 
 .qcf-word {
   display: inline-block;
-  padding: 0 0.04em;
-  border-radius: 5px;
-  transition: background 0.14s ease;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  transition: background 0.12s ease;
   cursor: pointer;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.qcf-word.is-pressing,
+.ottoman-ayah-rosette.is-pressing {
+  background: rgba(200, 155, 60, 0.34);
+  border-radius: 6px;
 }
 
 .qcf-word.hm-mastered { background: rgba(21, 128, 61, 0.16); }
@@ -3011,7 +2981,7 @@ button {
     text-overflow: ellipsis;
   }
   #mushaf-edition-short,
-  .surah-trigger-meta .meta-dot:last-of-type {
+  .surah-trigger-meta .edition-dot {
     display: none;
   }
 }
@@ -3044,90 +3014,31 @@ button {
 }
 
 /* ==========================================================================
-   MUTQIN v4.5 — OTTOMAN GOLD-GREEN FRAME + JUSTIFIED LINES + WORD/AYAH SHEET
+   MUTQIN v4.7 — TIGHT NATURAL HAFS MUSHAF LINES (ZERO WIDE WORD GAPS)
    ========================================================================== */
-.ottoman-page-frame {
-  position: relative;
-  width: calc(100% - 12px);
-  max-width: 554px;
-  height: calc(100% - 8px);
-  margin: 4px auto;
-  padding: 5px 7px 3px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: var(--bg-page);
-  border: 2px solid #166D3E;
-  border-radius: 10px;
-  box-shadow:
-    inset 0 0 0 2px var(--bg-page),
-    inset 0 0 0 3.6px #C89B3C,
-    inset 0 0 0 5px rgba(22, 109, 62, 0.22),
-    0 3px 14px rgba(15, 62, 42, 0.08);
-  overflow: hidden;
-}
-
-[data-theme="dark"] .ottoman-page-frame {
-  border-color: #248F58;
-  box-shadow:
-    inset 0 0 0 2px var(--bg-page),
-    inset 0 0 0 3.5px #D4AA4F,
-    inset 0 0 0 5px rgba(36, 143, 88, 0.28),
-    0 4px 18px rgba(0, 0, 0, 0.45);
-}
-
-.ot-corner {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  pointer-events: none;
-  z-index: 4;
-  opacity: 0.92;
-}
-.ot-tl { top: 3px; left: 3px; }
-.ot-tr { top: 3px; right: 3px; }
-.ot-bl { bottom: 3px; left: 3px; }
-.ot-br { bottom: 3px; right: 3px; }
-
-.ottoman-page-frame .mushaf-page-running-head {
-  width: 100%;
-  padding: 3px 20px 1px;
-  flex-shrink: 0;
-}
-
-.ottoman-page-frame .mushaf-swipe-track {
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-}
-
-.ottoman-page-frame .kfqc-svg-canvas {
-  width: 100%;
-  height: 100%;
-  padding: 0 2px;
-}
-
-.ottoman-page-frame .qcf-mushaf-page {
-  padding: 1px 6px 2px;
-}
-
-.ottoman-page-frame .mushaf-mini-footer {
-  padding: 1px 18px 3px;
-  flex-shrink: 0;
-}
-
-/* Equal-Width Justified Mushaf Lines (كل السطور محاذاة واحدة كطباعة مصحف المدينة) */
 .qcf-line {
   width: 100%;
+  justify-content: center;
+  gap: 0;
 }
 
 .qcf-line.justified {
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0;
 }
 
 .qcf-line.short-line {
   justify-content: center;
-  gap: 0.24em;
+  gap: 0;
+}
+
+.ottoman-ayah-rosette {
+  width: 1.06em;
+  height: 1.06em;
+  margin: 0 0.04em;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Classic Arabic-Indic Ayah Numerals inside Ottoman Emerald & Gold Rosette */
@@ -3447,8 +3358,30 @@ button {
   gap: 8px;
 }
 
+/* Tappable individual words inside Ayah Modal preview */
+.ctx-ayah-word {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
 
+.ctx-ayah-word:hover,
+.ctx-ayah-word:active {
+  background: rgba(17, 94, 67, 0.12);
+}
 
+.ctx-ayah-word.selected {
+  background: rgba(200, 155, 60, 0.34);
+  color: var(--emerald);
+  box-shadow: inset 0 -2px 0 #C89B3C;
+}
+
+[data-theme="dark"] .ctx-ayah-word.selected {
+  color: #FFE9A8;
+  background: rgba(212, 170, 79, 0.28);
+}
 
 </style>
 </head>
@@ -3470,7 +3403,7 @@ button {
             <span id="mushaf-juz-badge">الجزء ٢٩</span>
             <span class="meta-dot">•</span>
             <span id="mushaf-page-badge">ص ٥٦٢</span>
-            <span class="meta-dot">•</span>
+            <span class="meta-dot edition-dot">•</span>
             <span id="mushaf-edition-short">حفص</span>
           </div>
         </button>
@@ -3612,9 +3545,6 @@ button {
       </header>
 
       <div class="screen-scroll-body">
-        <!-- Warsh Stream Panel (appears cleanly here when Sheikh Ahmed Al-Shafi'i Warsh is chosen) -->
-        <div class="warsh-stream-panel hidden" id="warsh-stream-panel"></div>
-
         <!-- Group 1: Reciter Dropdown Curtain (ستارة منسدلة لاختيار القارئ) -->
         <div class="app-card">
           <div class="card-section-head">
@@ -3687,14 +3617,6 @@ button {
                     <span class="reciter-tag emerald">حفص · ١١٤ سورة</span>
                   </div>
                   <span class="reciter-sub">المصحف المرتل الكامل برواية حفص عن عاصم</span>
-                </button>
-
-                <button class="reciter-card" data-reciter="shafei_warsh" id="reciter-shafei-warsh">
-                  <div class="reciter-head">
-                    <span class="reciter-name">الشيخ أحمد الشافعي</span>
-                    <span class="reciter-tag gold">ورش عن نافع</span>
-                  </div>
-                  <span class="reciter-sub">مصحف ورش بتوسط البدل (البقرة–الدخان + الصف والجمعة)</span>
                 </button>
               </div>
             </div>
@@ -4081,15 +4003,11 @@ button {
         </div>
 
         <div class="sheet-group">
-          <label class="sheet-label">رواية المصحف</label>
+          <label class="sheet-label">المصحف الشريف</label>
           <div class="edition-picker">
             <button class="riwaya-btn active" data-edition="hafs" id="ed-hafs-btn">
-              <strong>مصحف المدينة العثماني (حفص — الافتراضي)</strong>
+              <strong>مصحف المدينة العثماني (حفص عن عاصم)</strong>
               <span>١٥ سطراً بنفس بدايات ونهايات صفحات وسور وآيات دار الفجر · ألوان تجويد بضغطة</span>
-            </button>
-            <button class="riwaya-btn" data-edition="warsh" id="ed-warsh-btn">
-              <strong>مصحف المدينة (ورش عن نافع)</strong>
-              <span>صفحة هاتف أصلية بملء الشاشة · رواية ورش التفاعلية</span>
             </button>
           </div>
         </div>
@@ -4244,7 +4162,7 @@ button {
       <div class="sheet-header">
         <div>
           <h3 id="ayah-modal-title">خيارات الآية والكلمة</h3>
-          <p class="muted-text sm" id="ctx-ayah-subtitle" style="margin:0;">اضغط «الآية» أو «الكلمة» للتشغيل الفوري أو اختر التفسير والمعنى</p>
+          <p class="muted-text sm" id="ctx-ayah-subtitle" style="margin:0;">اضغط أي كلمة في الآية لتحديدها، ثم اختر الآية أو الكلمة أو التفسير أو المعنى</p>
         </div>
         <button class="icon-btn sm" id="close-ayah-modal" aria-label="إغلاق">✕</button>
       </div>
@@ -4256,7 +4174,7 @@ button {
           <span class="muted-text sm" id="ctx-word-pos-label"></span>
         </div>
 
-        <!-- Full Ayah Preview -->
+        <!-- Full Ayah Preview (every word is tappable!) -->
         <div class="modal-ayah-preview quran-text" id="ayah-modal-text"></div>
 
         <!-- 4 Instant 1-Tap Action Buttons (Tapping Ayah or Word plays IMMEDIATELY!) -->
@@ -4269,11 +4187,11 @@ button {
             <span class="ctx-tab-ico">🗣️</span>
             <span>الكلمة</span>
           </button>
-          <button class="ctx-tab-btn" data-ctx-tab="tafsir" type="button">
+          <button class="ctx-tab-btn" data-ctx-tab="tafsir" type="button" id="ctx-tab-tafsir">
             <span class="ctx-tab-ico">📖</span>
             <span>التفسير</span>
           </button>
-          <button class="ctx-tab-btn" data-ctx-tab="meaning" type="button">
+          <button class="ctx-tab-btn" data-ctx-tab="meaning" type="button" id="ctx-tab-meaning">
             <span class="ctx-tab-ico">🔤</span>
             <span>المعنى</span>
           </button>
@@ -4453,20 +4371,6 @@ button {
     600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604,
   ];
 
-  // Verified official recordings of Sheikh Ahmed Al-Shafi'i in Riwayat Warsh 'an Nafi' (توسط البدل)
-  const SHAFEI_WARSH_YT = {
-    2: 'dJNCgo-q-wM', 3: 'Qe4BTJl_2dA', 4: 'BCDmp1P8lYQ', 5: 'a2zQXAiVX5Q', 6: 'MVRqYbJpCOo',
-    7: 'qbDx3UFPv0I', 8: '8L1EXAmxTuo', 9: 'hTGRIfGCfOQ', 10: 'UrZvn264ehs', 11: 'lbZuthHZNL4',
-    12: 'FD6vTO6JnVU', 13: 'GU7ggTLJKs8', 14: '5wOHTqiEFAc', 15: '84jDAYemRGI', 16: 'QN8JKiyJsGE',
-    17: '3GPQQ4fJLcI', 18: '9mJTxgpWbDY', 19: '4d_KRK69dck', 20: 'BdeqaQjUF2M', 21: '7l866GT68y0',
-    22: '035vcByOwjQ', 23: '8Tm1QL-p-mU', 24: '3v41r0tr9sk', 25: 'RMprA72UEtI', 26: 'CLZqFbA8gCU',
-    27: '-5HtvEqZhZ0', 28: 'A0zmLKqiRK4', 29: 'V4O8ZZvc9QI', 30: 'rb35TLeQfYI', 31: 'ceae5QVSopU',
-    32: 'pye2crTVLrM', 33: '9pk7BcuEKYM', 34: 'aFqyVcqJiq4', 35: '92MRZd2X9YE', 36: 'P6dcBhoGAHw',
-    37: 'eaFLF-y07K0', 38: 'DW9VdE3Ic7c', 39: 'WaosT2LvE3k', 40: 'MT9dHgkXFEM', 41: 'pRYGNRyyI10',
-    42: '80oi9uxPS8w', 43: '0Z3WG-oLyI4', 44: 'XM9GW_h2ujE',
-  };
-  const SHAFEI_WARSH_MP3_SURAHS = new Set([61, 62]);
-
   function pad3(n) {
     return String(n).padStart(3, '0');
   }
@@ -4525,16 +4429,9 @@ button {
     if (IS_LOCAL_SERVER) return `/api/audio/surah/${reciter}/${surah}`;
     const s3 = pad3(surah);
     if (reciter === 'shafei_hafs') return `https://archive.org/download/AhmedElShafei/${s3}.mp3`;
-    if (reciter === 'shafei_warsh_mp3') return `https://archive.org/download/061bbbbbbbbbbbbbbbbbbbbbbbbbbbbb_20210417/${s3}.mp3`;
-    if (reciter === 'husary_warsh') return `https://cdn.mp3quran.net/audio/mahmoud-husary/r3/${s3}.mp3`;
     if (reciter === 'yasser_hadr_full') return `https://cdn.goldenquran.org/recitations/290-${surah}.mp3`;
     if (reciter === 'banna_mujawwad') return `https://server8.mp3quran.net/bna_mjwd/${s3}.mp3`;
     return `https://archive.org/download/AhmedElShafei/${s3}.mp3`;
-  }
-
-  function getDarAlFajrPageUrl(pageNum) {
-    if (IS_LOCAL_SERVER) return `/api/dar-alfajr/${pageNum}`;
-    return `https://tafsir.app/scans/m-mawdou/${pageNum - 1}.jpg`;
   }
 
   const RECITERS_CATALOG = [
@@ -4545,14 +4442,13 @@ button {
     { id: 'banna_murattal', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مرتل)', badge: 'مرتل آية بآية', sub: 'ترتيل خاشع متقن للتربيط التكراري والتثبيت', tagCls: 'emerald' },
     { id: 'banna_mujawwad', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مجود)', badge: 'مجود (مزامنة آيات)', sub: 'المصحف المجود بمزامنة دقيقة على مستوى الآيات', tagCls: '' },
     { id: 'shafei_hafs', name: 'الشيخ أحمد الشافعي', short: 'أحمد الشافعي (حفص)', badge: 'حفص · ١١٤ سورة', sub: 'المصحف المرتل الكامل برواية حفص عن عاصم', tagCls: 'emerald' },
-    { id: 'shafei_warsh', name: 'الشيخ أحمد الشافعي', short: 'أحمد الشافعي (ورش)', badge: 'ورش عن نافع', sub: 'مصحف ورش بتوسط البدل (البقرة–الدخان + الصف والجمعة)', tagCls: 'gold' },
   ];
 
   // ==================== PERSISTENT USER STATE ====================
   const STORAGE_KEY = 'mutqin_quran_state_v3';
   const DEFAULT_STATE = {
     theme: 'light',
-    mushafEdition: 'hafs', // 'hafs' (15-line QCF + Ottoman ornaments + Tajweed) | 'warsh'
+    mushafEdition: 'hafs',
     riwaya: 'hafs',
     tajweedEnabled: false,
     migratedV41: true,
@@ -4623,12 +4519,16 @@ button {
   let hmShowingDetail = false;
   let modalAyahObj = null;
   let modalWordInfo = null;
-  let activeCtxTab = 'ayah_audio';
+  let modalAyahWords = [];
+  let activeCtxTab = '';
   let activeTafsirSrc = 'muyassar';
   let modalSelectedStatus = 'none';
   let activeReviewItem = null;
   let reviewMasked = true;
   let indexActiveTab = 'surahs';
+  let lastSheetOpenedAt = 0;
+  let lastLongPressAt = 0;
+  let activeWordTickHandler = null;
 
   const $ = (id) => document.getElementById(id);
   const audioEl = $('quran-audio');
@@ -4671,24 +4571,33 @@ button {
     }
 
     const chosen = localData || serverData || {};
-    const ed = chosen.mushafEdition === 'warsh' ? 'warsh' : 'hafs';
     const mergedListen = { ...DEFAULT_STATE.listenPrefs, ...(chosen.listenPrefs || {}) };
     if (mergedListen.loop === 'once' || !mergedListen.loop) mergedListen.loop = '1';
+    if (mergedListen.reciter === 'shafei_warsh' || mergedListen.reciter === 'husary_warsh') {
+      mergedListen.reciter = 'shafei_hafs';
+    }
+    const safeReciter =
+      chosen.reciter === 'shafei_warsh' ? 'shafei_hafs' :
+      chosen.reciter === 'husary_warsh' ? 'yasser_hadr' :
+      (chosen.reciter || DEFAULT_STATE.reciter);
 
     state = {
       ...DEFAULT_STATE,
       ...chosen,
-      mushafEdition: ed,
+      mushafEdition: 'hafs',
+      riwaya: 'hafs',
+      reciter: safeReciter,
       migratedV41: true,
       viewStyle: chosen.viewStyle || 'ornate',
-      riwaya: ed === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
       marginTab: chosen.marginTab || 'wahidi',
       zoomPct: Number(chosen.zoomPct) || 100,
       listenPrefs: mergedListen,
       heatmap: { ...(serverData?.heatmap || {}), ...(localData?.heatmap || {}) },
       srs: Array.isArray(chosen.srs) ? chosen.srs : [],
     };
-    if (chosen.mushafEdition === 'dar_alfajr' || !chosen.migratedV41) persistState();
+    if (chosen.mushafEdition !== 'hafs' || chosen.riwaya === 'warsh' || chosen.reciter === 'shafei_warsh' || chosen.reciter === 'husary_warsh' || !chosen.migratedV41) {
+      persistState();
+    }
   }
 
   // ==================== TOAST & THEME ====================
@@ -4774,6 +4683,7 @@ button {
         if (!res || !res.ok) {
           res = await fetch('https://cdn.jsdelivr.net/gh/abdalrhmanreda/islamic-data-assets@main/tafser/nozool-wahidy.json');
         }
+        if (!res || !res.ok) throw new Error('Wahidi fetch failed');
         const arr = await res.json();
         const map = new Map();
         if (Array.isArray(arr)) {
@@ -4783,8 +4693,12 @@ button {
             }
           }
         }
+        if (map.size === 0) wahidiMapPromise = null;
         return map;
-      })().catch(() => new Map());
+      })().catch(() => {
+        wahidiMapPromise = null;
+        return new Map();
+      });
     }
     return wahidiMapPromise;
   }
@@ -4796,6 +4710,7 @@ button {
         if (!res || !res.ok) {
           res = await fetch('https://cdn.jsdelivr.net/gh/abdalrhmanreda/islamic-data-assets@main/tafser/maany.json');
         }
+        if (!res || !res.ok) throw new Error('Maany fetch failed');
         const arr = await res.json();
         const map = new Map();
         if (Array.isArray(arr)) {
@@ -4805,8 +4720,12 @@ button {
             }
           }
         }
+        if (map.size === 0) maanyMapPromise = null;
         return map;
-      })().catch(() => new Map());
+      })().catch(() => {
+        maanyMapPromise = null;
+        return new Map();
+      });
     }
     return maanyMapPromise;
   }
@@ -4827,11 +4746,7 @@ button {
 
     if (surahSelect) {
       surahSelect.innerHTML = matches
-        .map((s) => {
-          const hasWarsh = SHAFEI_WARSH_YT[s.number] || SHAFEI_WARSH_MP3_SURAHS.has(s.number);
-          const tag = state.reciter === 'shafei_warsh' && hasWarsh ? ' ★' : '';
-          return `<option value="${s.number}" ${s.number === state.surah ? 'selected' : ''}>${toArabicNum(s.number)}. ${s.name} (${toArabicNum(s.numberOfAyahs)} آية)${tag}</option>`;
-        })
+        .map((s) => `<option value="${s.number}" ${s.number === state.surah ? 'selected' : ''}>${toArabicNum(s.number)}. ${s.name} (${toArabicNum(s.numberOfAyahs)} آية)</option>`)
         .join('');
     }
 
@@ -4852,7 +4767,7 @@ button {
     if (listenRecSel && listenRecSel.options.length === 0) {
       listenRecSel.innerHTML = RECITERS_CATALOG
         .map((r) => `<option value="${r.id}">${r.name} — ${r.badge}</option>`)
-        .join('') + '<option value="husary_warsh">الشيخ محمود خليل الحصري — ورش عن نافع (١١٤ سورة)</option>';
+        .join('');
     }
     const ctxAyahRecSel = $('ctx-ayah-reciter');
     if (ctxAyahRecSel && ctxAyahRecSel.options.length === 0) {
@@ -4889,14 +4804,13 @@ button {
       if (hmShowingDetail) loadHeatmapDetail(hmSelectedSurah || state.surah);
     } else if (screenName === 'review') {
       renderSrsLists();
-    } else if (screenName === 'linking') {
-      renderWarshPanel();
     }
   }
 
   function openSheet(id) {
     const el = $(id);
     if (!el) return;
+    lastSheetOpenedAt = Date.now();
     $('mobile-app').classList.remove('hud-hidden');
     el.classList.remove('hidden');
   }
@@ -5004,18 +4918,10 @@ button {
 
   // ==================== MUSHAF RENDERING & PRELOADING ====================
   function preloadNeighborPages(pageNum) {
-    const ed = state.mushafEdition || 'hafs';
     for (const p of [pageNum + 1, pageNum - 1]) {
       if (p < 1 || p > 604) continue;
-      if (ed === 'dar_alfajr') {
-        const img = new Image();
-        img.src = getDarAlFajrPageUrl(p);
-      } else if (ed === 'hafs') {
-        getQcomPageData(p).catch(() => {});
-        ensurePageQcfFont(p, Boolean(state.tajweedEnabled)).catch(() => {});
-      } else {
-        getMushafSvg('warsh', p).catch(() => {});
-      }
+      getQcomPageData(p).catch(() => {});
+      ensurePageQcfFont(p, Boolean(state.tajweedEnabled)).catch(() => {});
     }
   }
 
@@ -5261,33 +5167,55 @@ button {
     const isOpening = pageEl.classList.contains('opening-page');
     const zoomFactor = (Number(state.zoomPct) || 100) / 100;
 
+    const lines = pageEl.querySelectorAll('.qcf-line');
+    lines.forEach((ln) => { ln.style.fontSize = ''; });
+
     let fs = isOpening
-      ? Math.min(cw / 11.5, ch / 13.5)
-      : Math.min(cw / 14.2, ch / 21.5);
-    fs = Math.max(14.5, Math.min(34, fs)) * zoomFactor;
+      ? Math.min(cw / 10.8, ch / 13.5)
+      : Math.min(cw / 13.2, ch / 20.5);
+    fs = Math.max(15, Math.min(34, fs)) * zoomFactor;
     pageEl.style.fontSize = `${fs.toFixed(1)}px`;
 
-    // Measure exact sum of natural child widths on every line so justified lines align flush edge-to-edge with ZERO clipping!
+    // Tight natural Medina Mushaf fitting with ZERO artificial gaps between words
     if (zoomFactor <= 1.03) {
-      const lines = pageEl.querySelectorAll('.qcf-line');
-      let maxNaturalW = 0;
-      lines.forEach((ln) => {
-        let sumW = 0;
-        const kids = ln.children;
-        for (let i = 0; i < kids.length; i++) {
-          sumW += kids[i].getBoundingClientRect().width;
-        }
-        if (kids.length > 1) sumW += (kids.length - 1) * 1.6;
-        if (sumW > maxNaturalW) maxNaturalW = sumW;
-      });
-      if (maxNaturalW > cw) {
-        fs = Math.max(12.6, fs * (cw / maxNaturalW) * 0.965);
+      const measureLineWidths = () => {
+        const widths = [];
+        lines.forEach((ln) => {
+          let sumW = 0;
+          const kids = ln.children;
+          for (let i = 0; i < kids.length; i++) {
+            sumW += kids[i].getBoundingClientRect().width;
+          }
+          widths.push({ ln, sumW });
+        });
+        return widths;
+      };
+
+      let measured = measureLineWidths();
+      const nonZero = measured.map((x) => x.sumW).filter((w) => w > 10).sort((a, b) => a - b);
+      const maxW = nonZero.length ? nonZero[nonZero.length - 1] : 0;
+      const p85W = nonZero.length ? nonZero[Math.min(nonZero.length - 1, Math.floor(nonZero.length * 0.85))] : 0;
+      const refW = Math.max(p85W, maxW * 0.94);
+
+      if (refW > cw) {
+        fs = Math.max(13, fs * (cw / refW) * 0.985);
         pageEl.style.fontSize = `${fs.toFixed(1)}px`;
+        measured = measureLineWidths();
       }
+
       if (pageEl.scrollHeight > ch + 4) {
-        fs = Math.max(12.4, fs * (ch / pageEl.scrollHeight) * 0.985);
+        fs = Math.max(12.6, fs * (ch / pageEl.scrollHeight) * 0.985);
         pageEl.style.fontSize = `${fs.toFixed(1)}px`;
+        measured = measureLineWidths();
       }
+
+      // Gently fit any single extra-dense line without shrinking the rest of the page
+      measured.forEach(({ ln, sumW }) => {
+        if (sumW > cw) {
+          const lineFs = Math.max(11.8, fs * (cw / sumW) * 0.988);
+          ln.style.fontSize = `${lineFs.toFixed(2)}px`;
+        }
+      });
     }
   }
 
@@ -5306,22 +5234,11 @@ button {
     const next = typeof forceVal === 'boolean' ? forceVal : !state.tajweedEnabled;
     state.tajweedEnabled = next;
     syncTajweedUI();
-
-    if (next && state.mushafEdition !== 'hafs') {
-      state.mushafEdition = 'hafs';
-      state.riwaya = 'hafs';
-      syncControlsFromState();
-      persistState();
-      renderViewMode();
-      showToast('تم تفعيل علامات التجويد الملونة على مصحف المدينة ✨');
-      return;
-    }
-
     persistState();
 
     // Pure color-only in-place swap on the EXACT SAME Mushaf page (QCF V2 plain <-> QCF V4 COLRv1 colors)!
     const pageEl = $('kfqc-svg-canvas')?.querySelector('.qcf-mushaf-page');
-    if (state.viewStyle === 'ornate' && state.mushafEdition === 'hafs' && pageEl) {
+    if (state.viewStyle === 'ornate' && pageEl) {
       try {
         const extraPages = new Set();
         pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
@@ -5350,13 +5267,46 @@ button {
     showToast(next ? 'تم إظهار ألوان التجويد على نفس الصفحة ✨' : 'تم إخفاء ألوان التجويد');
   }
 
+  function getCachedAyahWords(surahNum, ayahNum) {
+    const key = `${surahNum}:${ayahNum}`;
+    const byPos = new Map();
+    const scanPages = [currentDisplayPage, currentDisplayPage - 1, currentDisplayPage + 1];
+    for (const p of scanPages) {
+      const verses = qcomPageCache.get(p);
+      if (!Array.isArray(verses)) continue;
+      for (const v of verses) {
+        if (v.verse_key !== key) continue;
+        for (const w of v.words || []) {
+          if (w.char_type_name === 'end') continue;
+          const pos = Number(w.position) || 0;
+          if (pos > 0 && !byPos.has(pos)) {
+            byPos.set(pos, {
+              position: pos,
+              text: w.text_uthmani || w.text || '',
+              audioUrl: w.audio_url || `wbw/${pad3(surahNum)}_${pad3(ayahNum)}_${pad3(pos)}.mp3`,
+            });
+          }
+        }
+      }
+    }
+    return [...byPos.values()].sort((a, b) => a.position - b.position);
+  }
+
   function bindQcfPageInteractions(pageEl) {
     let longPressTimer = null;
     let longPressed = false;
+    let pressingEl = null;
     let pressStartX = 0;
     let pressStartY = 0;
 
-    const openTargetAyah = async (el) => {
+    const clearPressVisual = () => {
+      if (pressingEl) {
+        pressingEl.classList.remove('is-pressing');
+        pressingEl = null;
+      }
+    };
+
+    const openTargetAyah = (el) => {
       const sNum = Number(el.dataset.surah);
       const aNum = Number(el.dataset.ayah);
       if (!sNum || !aNum) return;
@@ -5365,22 +5315,56 @@ button {
         cycleAyahRating(key);
         return;
       }
+
+      const cachedWords = getCachedAyahWords(sNum, aNum);
       const wordPos = Number(el.dataset.wordPos) || 0;
       const wordText = el.dataset.wordText || '';
       const wordAudio = el.dataset.wordAudio || '';
-      const wordInfo = wordPos > 0 ? { position: wordPos, text: wordText, audioUrl: wordAudio } : null;
+      let wordInfo = null;
+      if (wordPos > 0) {
+        wordInfo = {
+          position: wordPos,
+          text: wordText || cachedWords.find((w) => w.position === wordPos)?.text || '',
+          audioUrl: wordAudio || `wbw/${pad3(sNum)}_${pad3(aNum)}_${pad3(wordPos)}.mp3`,
+        };
+      } else if (cachedWords.length > 0) {
+        wordInfo = { ...cachedWords[0] };
+      }
 
-      try {
-        const sData = await getSurahData(sNum);
-        const raw = sData.ayahs.find((x) => x.numberInSurah === aNum) || sData.ayahs[0];
-        openAyahModal({
-          surah: sNum,
-          surahName: sData.name,
-          numberInSurah: aNum,
-          page: raw?.page || currentDisplayPage,
-          text: raw ? cleanAyahText(raw.text, sNum, aNum) : `آية ${toArabicNum(aNum)}`,
-        }, wordInfo);
-      } catch (_) {}
+      // Open #ayah-modal IMMEDIATELY (0ms synchronous, zero network wait!)
+      const localSurahName = getSurahNameByNum(sNum);
+      const cachedText = cachedWords.map((w) => w.text).filter(Boolean).join(' ').trim();
+      const cachedSurah = surahCache.get(sNum);
+      const cachedRaw = cachedSurah?.ayahs?.find((x) => x.numberInSurah === aNum);
+      const initialText = cachedRaw
+        ? cleanAyahText(cachedRaw.text, sNum, aNum)
+        : (cachedText || `الآية ${toArabicNum(aNum)} من ${formatSurahDisplayName(localSurahName)}`);
+
+      const ayahObj = {
+        surah: sNum,
+        surahName: cachedSurah?.name || localSurahName,
+        numberInSurah: aNum,
+        page: cachedRaw?.page || currentDisplayPage,
+        text: initialText,
+      };
+      openAyahModal(ayahObj, wordInfo, cachedWords);
+
+      // Silently enrich full ayah text in background if ayah spans across pages
+      if (!cachedRaw) {
+        getSurahData(sNum).then((sData) => {
+          const raw = sData?.ayahs?.find((x) => x.numberInSurah === aNum);
+          if (!raw || !modalAyahObj) return;
+          if (modalAyahObj.surah !== sNum || modalAyahObj.numberInSurah !== aNum) return;
+          const fullText = cleanAyahText(raw.text, sNum, aNum);
+          modalAyahObj.surahName = sData.name || modalAyahObj.surahName;
+          modalAyahObj.page = raw.page || modalAyahObj.page;
+          if (fullText && fullText !== modalAyahObj.text) {
+            modalAyahObj.text = fullText;
+            $('ayah-modal-title').textContent = `${formatSurahDisplayName(modalAyahObj.surahName)} — الآية ${toArabicNum(aNum)}`;
+            renderModalAyahPreview();
+          }
+        }).catch(() => {});
+      }
     };
 
     const startLongPress = (target, x, y) => {
@@ -5390,17 +5374,27 @@ button {
       pressStartX = x;
       pressStartY = y;
       clearTimeout(longPressTimer);
+      clearPressVisual();
+      pressingEl = el;
+      pressingEl.classList.add('is-pressing');
       longPressTimer = setTimeout(() => {
         longPressed = true;
+        lastLongPressAt = Date.now();
+        clearPressVisual();
+        try { navigator.vibrate?.(16); } catch (_) {}
         openTargetAyah(el);
-      }, 650);
+      }, 400);
     };
     const cancelIfMoved = (x, y) => {
-      if (Math.abs(x - pressStartX) > 10 || Math.abs(y - pressStartY) > 10) {
+      if (Math.abs(x - pressStartX) > 24 || Math.abs(y - pressStartY) > 24) {
         clearTimeout(longPressTimer);
+        clearPressVisual();
       }
     };
-    const cancelLongPress = () => clearTimeout(longPressTimer);
+    const cancelLongPress = () => {
+      clearTimeout(longPressTimer);
+      clearPressVisual();
+    };
 
     pageEl.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1) startLongPress(e.target, e.touches[0].clientX, e.touches[0].clientY);
@@ -5411,34 +5405,45 @@ button {
     pageEl.addEventListener('touchend', cancelLongPress, { passive: true });
     pageEl.addEventListener('touchcancel', cancelLongPress, { passive: true });
 
-    // Also support mouse long-press (~650ms) and right-click contextmenu for desktop/tablet
+    // Mouse long-press (~400ms) and right-click contextmenu for desktop/tablet
     pageEl.addEventListener('mousedown', (e) => {
       if (e.button === 0) startLongPress(e.target, e.clientX, e.clientY);
     });
-    pageEl.addEventListener('mousemove', (e) => cancelIfMoved(e.clientX, e.clientY));
+    pageEl.addEventListener('mousemove', (e) => {
+      if (pressingEl) cancelIfMoved(e.clientX, e.clientY);
+    });
     pageEl.addEventListener('mouseup', cancelLongPress);
     pageEl.addEventListener('mouseleave', cancelLongPress);
     pageEl.addEventListener('contextmenu', (e) => {
       const el = e.target.closest('[data-ayah-key]');
       if (!el) return;
       e.preventDefault();
-      clearTimeout(longPressTimer);
+      cancelLongPress();
       longPressed = true;
+      lastLongPressAt = Date.now();
       openTargetAyah(el);
     });
 
     pageEl.addEventListener('click', (e) => {
-      if (longPressed) {
+      if (longPressed || Date.now() - lastLongPressAt < 500) {
         longPressed = false;
         e.stopPropagation();
         return;
       }
       const el = e.target.closest('[data-ayah-key]');
-      if (el && $('quick-rate-mode')?.checked) {
+      if (!el) return;
+      if ($('quick-rate-mode')?.checked) {
         e.stopPropagation();
         cycleAyahRating(el.dataset.ayahKey);
+        return;
       }
-      // Single tap bubbles up cleanly to #ornate-svg-stage to toggle full-screen!
+      // 1-tap on any Ayah Number Rosette opens the Ayah/Word/Tafsir/Meaning sheet immediately!
+      if (el.classList.contains('ottoman-ayah-rosette')) {
+        e.stopPropagation();
+        openTargetAyah(el);
+        return;
+      }
+      // Single tap on page words bubbles up cleanly to #ornate-svg-stage to toggle full-screen!
     });
   }
 
@@ -5616,10 +5621,8 @@ button {
   }
 
   function updateEditionShortLabel() {
-    const ed = state.mushafEdition || 'hafs';
     const shortEl = $('mushaf-edition-short');
-    if (!shortEl) return;
-    shortEl.textContent = ed === 'warsh' ? 'ورش' : ed === 'dar_alfajr' ? 'دار الفجر' : 'حفص';
+    if (shortEl) shortEl.textContent = 'حفص';
   }
 
   let svgRenderToken = 0;
@@ -5629,11 +5632,10 @@ button {
 
     const canvas = $('kfqc-svg-canvas');
     const track = $('mushaf-swipe-track');
-    const ed = state.mushafEdition || 'hafs';
 
     $('page-medallion').textContent = toArabicNum(currentDisplayPage);
     $('mushaf-page-badge').textContent = `ص ${toArabicNum(currentDisplayPage)}`;
-    $('mushaf-running-head')?.classList.toggle('hidden', ed === 'dar_alfajr');
+    $('mushaf-running-head')?.classList.remove('hidden');
     updateEditionShortLabel();
 
     // Slide entrance animation when turning page by swipe/button
@@ -5677,46 +5679,16 @@ button {
       renderPageMargin(currentDisplayPage);
     }
 
-    // Edition 1 (Default): 15-Line QCF Medina Mushaf with Ottoman Emerald/Gold Ornaments & 1-Tap Tajweed!
-    if (ed === 'hafs') {
-      try {
-        await renderQcfMushafPage(currentDisplayPage, token);
-        return;
-      } catch (_) {
-        if (token !== svgRenderToken) return;
-        // Seamless fallback to KFQC SVG if QCF font/API unavailable
-      }
-    }
-
-    if (ed === 'dar_alfajr') {
-      const primaryUrl = getDarAlFajrPageUrl(currentDisplayPage);
-      const fallbackUrl = `https://tafsir.app/scans/m-mawdou/${currentDisplayPage - 1}.jpg`;
-      canvas.innerHTML = `
-        <img
-          class="dar-alfajr-img"
-          src="${primaryUrl}"
-          alt="صفحة ${currentDisplayPage} — مصحف التفصيل الموضوعي دار الفجر الإسلامي"
-          loading="eager"
-          draggable="false"
-        />
-      `;
-      const imgEl = canvas.querySelector('.dar-alfajr-img');
-      if (imgEl) {
-        imgEl.onerror = () => {
-          if (imgEl.src !== fallbackUrl) {
-            imgEl.src = fallbackUrl;
-          } else {
-            canvas.innerHTML = '<div class="loading-state">تعذر تحميل الصفحة، تأكد من الاتصال بالإنترنت.</div>';
-          }
-        };
-      }
-      applyZoomToCanvas();
-      preloadNeighborPages(currentDisplayPage);
+    // 15-Line QCF Medina Mushaf (Hafs) with Ottoman Ornaments & 1-Tap Tajweed!
+    try {
+      await renderQcfMushafPage(currentDisplayPage, token);
       return;
+    } catch (_) {
+      if (token !== svgRenderToken) return;
+      // Seamless fallback to KFQC Hafs SVG if QCF font/API unavailable
     }
 
-    // KFQC Vector SVG (Warsh or fallback Hafs) — Full-bleed native phone screen Mushaf!
-    const riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
+    const riwaya = 'hafs';
     canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف...</div>';
 
     try {
@@ -5970,8 +5942,8 @@ button {
 
     // Tap anywhere on Mushaf -> close quick curtain if open, else toggle Wahy Immersive Full-Screen HUD!
     stage.addEventListener('click', (e) => {
-      if (suppressNextClick) return;
-      if (e.target.closest('button')) return;
+      if (suppressNextClick || Date.now() - lastLongPressAt < 550) return;
+      if (e.target.closest('button') || e.target.closest('.ottoman-ayah-rosette')) return;
       const curtain = $('quick-reciter-curtain');
       if (curtain && !curtain.classList.contains('hidden')) {
         curtain.classList.add('hidden');
@@ -6127,7 +6099,7 @@ button {
     if (container) container.innerHTML = '<div class="loading-state">جاري تحميل الآيات الكريمة...</div>';
 
     try {
-      const riwayaBadge = state.riwaya === 'warsh' ? 'ورش عن نافع' : 'حفص عن عاصم';
+      const riwayaBadge = 'حفص عن عاصم';
 
       if (state.scopeMode === 'page') {
         const pageData = await getPageData(state.page);
@@ -6228,13 +6200,12 @@ button {
 
   // ==================== BUILD LINKING PLAN ====================
   function isContinuousSurahReciter(id) {
-    return ['yasser_hadr_full', 'shafei_hafs', 'shafei_warsh', 'husary_warsh'].includes(id);
+    return ['yasser_hadr_full', 'shafei_hafs'].includes(id);
   }
 
   function getReciterDisplayName(id) {
     const found = RECITERS_CATALOG.find((r) => r.id === id);
     if (found) return found.short;
-    if (id === 'husary_warsh') return 'الحصري (ورش)';
     return id;
   }
 
@@ -6263,13 +6234,8 @@ button {
 
   function selectReciter(reciterId) {
     state.reciter = reciterId;
-    if (state.reciter === 'shafei_warsh') {
-      state.riwaya = 'warsh';
-      state.mushafEdition = 'warsh';
-    } else {
-      state.riwaya = 'hafs';
-      if (state.mushafEdition === 'warsh') state.mushafEdition = 'hafs';
-    }
+    state.riwaya = 'hafs';
+    state.mushafEdition = 'hafs';
     populateSurahSelects($('surah-search')?.value || '');
     syncControlsFromState();
     persistState();
@@ -6280,7 +6246,6 @@ button {
     $('reciter-dropdown')?.classList.remove('open');
     $('reciter-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
     $('quick-reciter-curtain')?.classList.add('hidden');
-    if (state.viewStyle === 'ornate') renderOrnateMushafPage(currentDisplayPage);
     showToast(`تم اختيار: ${getReciterDisplayName(state.reciter)}`);
   }
 
@@ -6398,95 +6363,13 @@ button {
     if ($('selected-reciter-badge')) $('selected-reciter-badge').textContent = meta.badge;
     $('session-step-title').textContent = `${reciterLabel}${sName ? ` · ${sName}` : ''}`;
 
-    if (state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum)) {
-      $('session-step-detail').textContent = SHAFEI_WARSH_YT[sNum]
-        ? 'اضغط هنا لفتح مشغّل ورش الرسمي للشيخ أحمد الشافعي'
-        : 'اضغط هنا لاختيار سورة مسجلة برواية ورش';
-    } else if (isContinuousSurahReciter(state.reciter)) {
+    if (isContinuousSurahReciter(state.reciter)) {
       $('session-step-detail').textContent = 'اضغط تشغيل للاستماع المتواصل للسورة كاملة';
     } else {
       $('session-step-detail').textContent = `${toArabicNum(sessionPlan.length)} خطوة تربيط جاهزة · اضغط تشغيل أو عدّل من التربيط`;
     }
     $('session-progress-fill').style.width = '0%';
     $('session-progress-fill').classList.remove('silence-bar');
-  }
-
-  // ==================== WARSH STREAM PANEL ====================
-  function renderWarshPanel() {
-    const panel = $('warsh-stream-panel');
-    if (!panel) return;
-    if (state.reciter !== 'shafei_warsh') {
-      panel.classList.add('hidden');
-      panel.innerHTML = '';
-      return;
-    }
-
-    const sNum = currentAyahs[0]?.surah || state.surah;
-    const sName = currentAyahs[0]?.surahName || '';
-    const ytId = SHAFEI_WARSH_YT[sNum];
-    const isDirectMp3 = SHAFEI_WARSH_MP3_SURAHS.has(sNum);
-
-    panel.classList.remove('hidden');
-
-    if (isDirectMp3) {
-      panel.innerHTML = `<div class="warsh-banner"><span><strong>مصحف ورش — الشيخ أحمد الشافعي:</strong> ${sName} متوفرة بصوت MP3 مباشر عالي الجودة.</span></div>`;
-      return;
-    }
-
-    if (ytId) {
-      panel.innerHTML = `
-        <div class="warsh-banner">
-          <span><strong>مصحف ورش (توسط البدل) — أحمد الشافعي:</strong> ${sName}</span>
-          <a class="secondary-btn sm" href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener">فتح في يوتيوب</a>
-        </div>
-        <div class="warsh-embed-wrap">
-          <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${escapeHtml(sName)} ورش" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      `;
-      return;
-    }
-
-    panel.innerHTML = `
-      <div class="warsh-banner">
-        <div><strong>تنويه مصحف ورش للشيخ أحمد الشافعي:</strong> يضم ٤٥ سورة مسجلة (البقرة–الدخان + الصف والجمعة). اختر سورة أو شغّل البديل:</div>
-      </div>
-      <div class="warsh-quick-pills">
-        <button class="primary-btn sm" id="warsh-fallback-shafei-hafs">أحمد الشافعي (حفص)</button>
-        <button class="secondary-btn sm" id="warsh-fallback-husary">الحصري (ورش)</button>
-        <button class="ghost-btn sm warsh-jump-btn" data-surah="2">البقرة</button>
-        <button class="ghost-btn sm warsh-jump-btn" data-surah="18">الكهف</button>
-        <button class="ghost-btn sm warsh-jump-btn" data-surah="36">يس</button>
-        <button class="ghost-btn sm warsh-jump-btn" data-surah="61">الصف MP3</button>
-      </div>
-    `;
-
-    $('warsh-fallback-shafei-hafs')?.addEventListener('click', () => {
-      state.reciter = 'shafei_hafs';
-      state.riwaya = 'hafs';
-      syncControlsFromState();
-      persistState();
-      loadCurrentScope().then(() => { switchScreen('mushaf'); runSessionFrom(0); });
-    });
-
-    $('warsh-fallback-husary')?.addEventListener('click', () => {
-      state.reciter = 'husary_warsh';
-      state.riwaya = 'warsh';
-      syncControlsFromState();
-      persistState();
-      loadCurrentScope().then(() => { switchScreen('mushaf'); runSessionFrom(0); });
-    });
-
-    panel.querySelectorAll('.warsh-jump-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.scopeMode = 'surah';
-        state.surah = Number(btn.dataset.surah);
-        state.fromAyah = 1;
-        state.toAyah = 10;
-        syncControlsFromState();
-        persistState();
-        loadCurrentScope();
-      });
-    });
   }
 
   // ==================== INTERACTIVE TEXT VIEWS ====================
@@ -6709,7 +6592,8 @@ button {
 
       audioEl.addEventListener('ended', onEnded);
       audioEl.addEventListener('error', onError);
-      audioEl.src = url;
+      if (audioEl.src !== url) audioEl.src = url;
+      try { audioEl.currentTime = 0; } catch (_) {}
       audioEl.playbackRate = speed;
       audioEl.play().catch((err) => {
         if (finished) return;
@@ -6744,7 +6628,8 @@ button {
 
       audioEl.addEventListener('ended', onEnded);
       audioEl.addEventListener('error', onError);
-      audioEl.src = url;
+      if (audioEl.src !== url) audioEl.src = url;
+      try { audioEl.currentTime = 0; } catch (_) {}
       audioEl.playbackRate = speed;
       audioEl.play().catch((err) => {
         if (finished) return;
@@ -7007,8 +6892,6 @@ button {
         ? `${stripSurahPrefix(getSurahNameByNum(fromS))} (${toArabicNum(fromA)}–${toArabicNum(toA)})`
         : `${stripSurahPrefix(getSurahNameByNum(fromS))}:${toArabicNum(fromA)} ← ${stripSurahPrefix(getSurahNameByNum(toS))}:${toArabicNum(toA)}`;
 
-    let warshFallbackNotified = false;
-
     try {
       let curSIdx = activeListenState.surahIdx;
       let curAIdx = activeListenState.ayahIdx;
@@ -7036,18 +6919,7 @@ button {
               renderOrnateMushafPage(startPage, startPage > currentDisplayPage ? 1 : -1);
             }
 
-            let recKey = cfg.reciter;
-            if (recKey === 'shafei_warsh') {
-              if (SHAFEI_WARSH_MP3_SURAHS.has(sNum)) {
-                recKey = 'shafei_warsh_mp3';
-              } else {
-                recKey = 'husary_warsh';
-                if (!warshFallbackNotified) {
-                  warshFallbackNotified = true;
-                  showToast('تم تشغيل مصحف الحصري (ورش) تلقائياً للاستماع المتواصل لجميع السور');
-                }
-              }
-            }
+            const recKey = cfg.reciter;
 
             const pill = $('phase-pill');
             pill.className = 'phase-pill listening';
@@ -7151,15 +7023,7 @@ button {
 
     if (isContinuousSurahReciter(state.reciter)) {
       const sNum = currentAyahs[0]?.surah || state.surah;
-      if (state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum)) {
-        stopSession();
-        switchScreen('linking');
-        showToast('شغّل تلاوة ورش للشيخ أحمد الشافعي من المشغّل أعلى الصفحة');
-        return;
-      }
-
-      const recKey = state.reciter === 'shafei_warsh' ? 'shafei_warsh_mp3' : state.reciter;
-      const url = getSurahAudioUrl(recKey, sNum);
+      const url = getSurahAudioUrl(state.reciter, sNum);
       const pill = $('phase-pill');
       pill.className = 'phase-pill listening';
       pill.textContent = 'تلاوة';
@@ -7246,6 +7110,10 @@ button {
     playToken += 1;
     cancelAnimationFrame(silenceRafId);
     clearTimeout(silenceTimerId);
+    if (activeWordTickHandler) {
+      audioEl.removeEventListener('timeupdate', activeWordTickHandler);
+      activeWordTickHandler = null;
+    }
     audioEl.pause();
     isPlaying = false;
     isPaused = false;
@@ -7321,17 +7189,14 @@ button {
     const isFull = isPureListening
       ? Boolean(activeListenState?.isFullSurahReciter)
       : isContinuousSurahReciter(state.reciter);
-    const sNum = currentAyahs[0]?.surah || state.surah;
-    const isWarshYt = !isPureListening && state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum);
 
     if ($('linking-settings-section')) $('linking-settings-section').style.opacity = isContinuousSurahReciter(state.reciter) ? '0.55' : '1';
-    $('full-surah-bar')?.classList.toggle('hidden', !isFull || isWarshYt);
+    $('full-surah-bar')?.classList.toggle('hidden', !isFull);
     const hideStepArrows = isPureListening
       ? (isFull && (activeListenState?.surahList?.length || 0) <= 1)
       : isFull;
     $('prev-step-btn')?.classList.toggle('hidden', hideStepArrows);
     $('next-step-btn')?.classList.toggle('hidden', hideStepArrows);
-    renderWarshPanel();
     updateTransportButtons();
   }
 
@@ -7370,22 +7235,75 @@ button {
     if (activeScreen === 'margin' && state.marginTab === 'ayahs') renderPageAyahsTab(currentDisplayPage);
   }
 
-  function highlightWordInAyahText(ayahText, wordInfo) {
-    if (!wordInfo || !wordInfo.position) return escapeHtml(ayahText);
-    const tokens = String(ayahText || '').trim().split(/\s+/);
-    const idx = wordInfo.position - 1;
-    if (idx >= 0 && idx < tokens.length) {
-      return tokens
-        .map((tk, i) => (i === idx ? `<mark class="ctx-word-highlight">${escapeHtml(tk)}</mark>` : escapeHtml(tk)))
-        .join(' ');
+  function normalizeArabicForMatch(s) {
+    return stripDiacritics(String(s || ''))
+      .replace(/[ٱأإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/ـ/g, '')
+      .replace(/[^\u0621-\u064A\s]/g, '')
+      .trim();
+  }
+
+  function renderModalAyahPreview() {
+    const el = $('ayah-modal-text');
+    if (!el || !modalAyahObj) return;
+
+    const sNum = modalAyahObj.surah;
+    const aNum = modalAyahObj.numberInSurah;
+    const tokens = String(modalAyahObj.text || '').trim().split(/\s+/).filter(Boolean);
+    const wordsSource = modalAyahWords.length >= tokens.length
+      ? modalAyahWords
+      : tokens.map((tk, i) => {
+          const cached = modalAyahWords.find((w) => w.position === i + 1);
+          return {
+            position: i + 1,
+            text: tk,
+            audioUrl: cached?.audioUrl || `wbw/${pad3(sNum)}_${pad3(aNum)}_${pad3(i + 1)}.mp3`,
+          };
+        });
+
+    const activePos = Number(modalWordInfo?.position) || 0;
+    const targetNorm = modalWordInfo?.text ? normalizeArabicForMatch(modalWordInfo.text) : '';
+
+    el.innerHTML = wordsSource
+      .map((w) => {
+        const isSel = activePos > 0
+          ? w.position === activePos
+          : Boolean(targetNorm && normalizeArabicForMatch(w.text) === targetNorm);
+        return `<span class="ctx-ayah-word ${isSel ? 'selected' : ''}" data-pos="${w.position}" data-word-text="${escapeHtml(w.text)}" data-word-audio="${escapeHtml(w.audioUrl || '')}">${escapeHtml(w.text)}</span>`;
+      })
+      .join(' ');
+  }
+
+  function syncModalWordBanner() {
+    const banner = $('ctx-word-banner');
+    const wordTabBtn = $('ctx-tab-word-audio');
+    if (modalWordInfo && modalWordInfo.text) {
+      banner?.classList.remove('hidden');
+      if ($('ctx-word-text')) $('ctx-word-text').textContent = modalWordInfo.text;
+      if ($('ctx-word-pos-label')) $('ctx-word-pos-label').textContent = `الكلمة رقم ${toArabicNum(modalWordInfo.position || 1)}`;
+      wordTabBtn?.removeAttribute('disabled');
+    } else {
+      banner?.classList.add('hidden');
     }
-    if (wordInfo.text) {
-      const targetNorm = stripDiacritics(wordInfo.text);
-      return tokens
-        .map((tk) => (targetNorm && stripDiacritics(tk) === targetNorm ? `<mark class="ctx-word-highlight">${escapeHtml(tk)}</mark>` : escapeHtml(tk)))
-        .join(' ');
+  }
+
+  function selectModalWord(pos, text, audioUrl) {
+    if (!modalAyahObj) return;
+    const p = Number(pos) || 1;
+    modalWordInfo = {
+      position: p,
+      text: text || '',
+      audioUrl: audioUrl || `wbw/${pad3(modalAyahObj.surah)}_${pad3(modalAyahObj.numberInSurah)}_${pad3(p)}.mp3`,
+    };
+    syncModalWordBanner();
+    renderModalAyahPreview();
+    if (activeCtxTab === 'word_audio') {
+      playSingleWordAudio(modalAyahObj, modalWordInfo, $('ctx-word-reciter')?.value || 'wbw');
+    } else if (activeCtxTab === 'meaning') {
+      loadCtxWordMeaning(modalAyahObj, modalWordInfo);
     }
-    return escapeHtml(ayahText);
   }
 
   function setCtxTab(tabName, triggerPlay = true) {
@@ -7412,6 +7330,17 @@ button {
     }
   }
 
+  async function fetchAlMuyassarFallback(verseKey) {
+    try {
+      const r = await fetch(`https://api.alquran.cloud/v1/ayah/${verseKey}/ar.muyassar`);
+      if (r.ok) {
+        const j = await r.json();
+        if (j?.data?.text) return String(j.data.text).trim();
+      }
+    } catch (_) {}
+    return '';
+  }
+
   async function loadCtxTafsir(ayahObj, src = 'muyassar') {
     activeTafsirSrc = src;
     document.querySelectorAll('#ctx-tafsir-source-toggle .seg-btn').forEach((b) => {
@@ -7435,20 +7364,29 @@ button {
         const html = raw
           ? raw.replace(/<(?!\/?(?:p|br)\b)[^>]+>/gi, '')
           : '<div class="muted-text sm">لا توجد رواية سبب نزول مخصصة لهذه الآية في كتاب «أسباب النزول» للإمام الواحدي.</div>';
-        tafsirCache.set(cacheKey, html);
+        if (wMap.size > 0) tafsirCache.set(cacheKey, html);
         box.innerHTML = html;
         return;
       }
 
       const tafsirId = src === 'saadi' ? 91 : 16; // 16 = التفسير الميسر, 91 = تفسير السعدي
-      const res = await fetch(`https://api.quran.com/api/v4/tafsirs/${tafsirId}/by_ayah/${verseKey}`);
-      if (!res.ok) throw new Error('تعذر تحميل التفسير');
-      const json = await res.json();
-      const rawText = json?.tafsir?.text || '';
+      let rawText = '';
+      try {
+        const res = await fetch(`https://api.quran.com/api/v4/tafsirs/${tafsirId}/by_ayah/${verseKey}`);
+        if (res.ok) {
+          const json = await res.json();
+          rawText = json?.tafsir?.text || '';
+        }
+      } catch (_) {}
+
+      if (!rawText) {
+        rawText = await fetchAlMuyassarFallback(verseKey);
+      }
+
       const clean = rawText
         ? rawText.replace(/<(?!\/?(?:p|br|span)\b)[^>]+>/gi, '')
         : 'لا يتوفر نص تفسير لهذه الآية حالياً.';
-      tafsirCache.set(cacheKey, clean);
+      if (rawText) tafsirCache.set(cacheKey, clean);
       box.innerHTML = clean;
     } catch (_) {
       box.innerHTML = '<div class="muted-text sm">تعذر تحميل التفسير، تأكد من الاتصال بالإنترنت.</div>';
@@ -7465,7 +7403,8 @@ button {
       const mMap = await getMaanyMap();
       const rawMaany = mMap.get(verseKey) || '';
       const pressedText = wordInfo?.text || '';
-      const pressedClean = stripDiacritics(pressedText).replace(/[ٱأإآ]/g, 'ا').replace(/ـ/g, '');
+      const pressedNorm = normalizeArabicForMatch(pressedText);
+      const strippedPrefix = pressedNorm.replace(/^(?:وال|فال|بال|كال|لل|ال|و|ف|ب|ل)/, '');
 
       let focusHtml = '';
       let restHtml = '';
@@ -7473,10 +7412,13 @@ button {
       if (rawMaany) {
         const lines = rawMaany.split(/<br\s*\/?>|\n+/i).map((l) => l.trim()).filter(Boolean);
         let matchedLine = '';
-        if (pressedClean && pressedClean.length >= 2) {
+        if (pressedNorm && pressedNorm.length >= 2) {
           matchedLine = lines.find((l) => {
-            const normL = stripDiacritics(l).replace(/[ٱأإآ]/g, 'ا');
-            return normL.includes(pressedClean) || (pressedClean.length >= 3 && normL.includes(pressedClean.slice(1)));
+            const normL = normalizeArabicForMatch(l);
+            return (
+              normL.includes(pressedNorm) ||
+              (strippedPrefix.length >= 2 && normL.includes(strippedPrefix))
+            );
           }) || '';
         }
         if (matchedLine) {
@@ -7486,23 +7428,26 @@ button {
         }
         restHtml = lines.map((l) => `<p style="margin:0 0 6px;">${escapeHtml(l)}</p>`).join('');
       } else {
-        // Fallback to concise Al-Muyassar explanation so the user ALWAYS gets a clear meaning!
         if (pressedText) {
-          focusHtml = `<div class="ctx-meaning-focus">الكلمة المحددة: «${escapeHtml(pressedText)}» (لا توجد غرابة لفظية خاصة بها في معجم الغريب — إليك المعنى الإجمالي للآية):</div>`;
+          focusHtml = `<div class="ctx-meaning-focus">الكلمة المحددة: «${escapeHtml(pressedText)}» — المعنى الإجمالي للآية:</div>`;
         }
-        const res = await fetch(`https://api.quran.com/api/v4/tafsirs/16/by_ayah/${verseKey}`).catch(() => null);
-        if (res && res.ok) {
-          const j = await res.json();
-          const txt = (j?.tafsir?.text || '').replace(/<[^>]+>/g, '');
-          restHtml = txt ? `<p style="margin:0;">${escapeHtml(txt)}</p>` : '<p class="muted-text sm">كلمات الآية واضحة المعنى.</p>';
-        } else {
-          restHtml = '<p class="muted-text sm">كلمات هذه الآية واضحة المعنى في السياق القرآني.</p>';
-        }
+        let txt = '';
+        try {
+          const res = await fetch(`https://api.quran.com/api/v4/tafsirs/16/by_ayah/${verseKey}`);
+          if (res.ok) {
+            const j = await res.json();
+            txt = (j?.tafsir?.text || '').replace(/<[^>]+>/g, '').trim();
+          }
+        } catch (_) {}
+        if (!txt) txt = await fetchAlMuyassarFallback(verseKey);
+        restHtml = txt
+          ? `<p style="margin:0;">${escapeHtml(txt)}</p>`
+          : '<p class="muted-text sm">كلمات هذه الآية واضحة المعنى في السياق القرآني.</p>';
       }
 
       box.innerHTML = `${focusHtml}${restHtml}`;
     } catch (_) {
-      box.innerHTML = '<div class="muted-text sm">تعذر تحميل معاني الكلمات حالياً.</div>';
+      box.innerHTML = '<div class="muted-text sm">تعذر تحميل معاني الكلمات، تأكد من الاتصال بالإنترنت.</div>';
     }
   }
 
@@ -7517,7 +7462,7 @@ button {
     return af;
   }
 
-  async function playSingleWordAudio(ayahObj, wordInfo, wordReciterChoice) {
+  function playSingleWordAudio(ayahObj, wordInfo, wordReciterChoice) {
     if (!ayahObj) return;
     stopSession();
     const token = ++playToken;
@@ -7526,17 +7471,43 @@ button {
     const wordDisplay = wordInfo?.text || `كلمة ${toArabicNum(pos)}`;
     const hintEl = $('ctx-word-audio-hint');
 
-    const playWbwFallback = async () => {
-      const wbwPath = wordInfo?.audioUrl || `wbw/${pad3(ayahObj.surah)}_${pad3(ayahObj.numberInSurah)}_${pad3(pos)}.mp3`;
+    const playWbwDirect = () => {
+      const wbwPath = String(wordInfo?.audioUrl || `wbw/${pad3(ayahObj.surah)}_${pad3(ayahObj.numberInSurah)}_${pad3(pos)}.mp3`).replace(/^\/+/, '');
       const url = wbwPath.startsWith('http') ? wbwPath : `https://audio.qurancdn.com/${wbwPath}`;
       if (hintEl) hintEl.textContent = `جاري نطق كلمة «${wordDisplay}»...`;
-      audioEl.src = url;
+      const onEnd = () => {
+        audioEl.removeEventListener('ended', onEnd);
+        audioEl.removeEventListener('error', onErr);
+        if (hintEl && token === playToken) hintEl.textContent = `تم نطق كلمة «${wordDisplay}» — اضغط «الكلمة» للإعادة`;
+      };
+      const onErr = () => {
+        audioEl.removeEventListener('ended', onEnd);
+        audioEl.removeEventListener('error', onErr);
+        if (hintEl && token === playToken) hintEl.textContent = 'تعذر تشغيل صوت الكلمة، تأكد من الاتصال بالإنترنت';
+      };
+      audioEl.addEventListener('ended', onEnd);
+      audioEl.addEventListener('error', onErr);
+      if (audioEl.src !== url) audioEl.src = url;
+      try { audioEl.currentTime = 0; } catch (_) {}
       audioEl.playbackRate = Number(state.speed) || 1;
-      await audioEl.play();
+      const p = audioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          onErr();
+          showToast('تعذر تشغيل صوت الكلمة، تأكد من الاتصال بالإنترنت');
+        });
+      }
     };
 
-    try {
-      if (wordReciterChoice && wordReciterChoice.startsWith('seg:')) {
+    // Default WBW runs 100% synchronously inside the user tap gesture (zero autoplay block!)
+    if (!wordReciterChoice || !wordReciterChoice.startsWith('seg:')) {
+      playWbwDirect();
+      return;
+    }
+
+    // Per-Sheikh word segment playback with timeout + seamless WBW fallback
+    (async () => {
+      try {
         const recId = Number(wordReciterChoice.slice(4));
         if (hintEl) hintEl.textContent = `جاري تجهيز كلمة «${wordDisplay}» بصوت القارئ المختار...`;
         const af = await getWordSegmentsForReciter(recId, ayahObj.surah);
@@ -7546,16 +7517,20 @@ button {
 
         if (af?.audio_url && seg) {
           const startSec = Math.max(0, (Number(seg[1]) - 35) / 1000);
-          const endSec = (Number(seg[2]) + 45) / 1000;
+          const endSec = (Number(seg[2]) + 50) / 1000;
           if (audioEl.src !== af.audio_url) {
             audioEl.src = af.audio_url;
             await new Promise((resLoad, rejLoad) => {
+              const tmo = setTimeout(() => { cleanup(); rejLoad(new Error('timeout')); }, 6000);
               const onReady = () => { cleanup(); resLoad(); };
-              const onErr = () => { cleanup(); rejLoad(new Error('تعذر تحميل ملف القارئ')); };
+              const onErr = () => { cleanup(); rejLoad(new Error('load error')); };
               const cleanup = () => {
+                clearTimeout(tmo);
+                audioEl.removeEventListener('canplay', onReady);
                 audioEl.removeEventListener('loadedmetadata', onReady);
                 audioEl.removeEventListener('error', onErr);
               };
+              audioEl.addEventListener('canplay', onReady);
               audioEl.addEventListener('loadedmetadata', onReady);
               audioEl.addEventListener('error', onErr);
               audioEl.load();
@@ -7566,49 +7541,67 @@ button {
           audioEl.currentTime = startSec;
           if (hintEl) hintEl.textContent = `جاري تشغيل كلمة «${wordDisplay}»...`;
 
-          const onTick = () => {
+          if (activeWordTickHandler) {
+            audioEl.removeEventListener('timeupdate', activeWordTickHandler);
+          }
+          activeWordTickHandler = () => {
             if (token !== playToken || audioEl.currentTime >= endSec) {
               audioEl.pause();
-              audioEl.removeEventListener('timeupdate', onTick);
-              if (hintEl && token === playToken) hintEl.textContent = `تم نطق كلمة «${wordDisplay}» — اضغط للاستماع مرة أخرى`;
+              audioEl.removeEventListener('timeupdate', activeWordTickHandler);
+              activeWordTickHandler = null;
+              if (hintEl && token === playToken) {
+                hintEl.textContent = `تم نطق كلمة «${wordDisplay}» — اضغط «الكلمة» للإعادة`;
+              }
             }
           };
-          audioEl.addEventListener('timeupdate', onTick);
+          audioEl.addEventListener('timeupdate', activeWordTickHandler);
           await audioEl.play();
           return;
         }
+        playWbwDirect();
+      } catch (_) {
+        if (token === playToken) playWbwDirect();
       }
-      await playWbwFallback();
-    } catch (_) {
-      try {
-        await playWbwFallback();
-      } catch (err) {
-        showToast('تعذر تشغيل صوت الكلمة، تأكد من الاتصال بالإنترنت');
-      }
-    }
+    })();
   }
 
-  function openAyahModal(ayahObj, wordInfo = null) {
+  function openAyahModal(ayahObj, wordInfo = null, wordsList = null) {
     modalAyahObj = ayahObj;
-    modalWordInfo = wordInfo;
     const key = `${ayahObj.surah}:${ayahObj.numberInSurah}`;
     const existing = state.heatmap[key] || { status: 'none', note: '' };
     modalSelectedStatus = existing.status || 'none';
 
-    $('ayah-modal-title').textContent = `${formatSurahDisplayName(ayahObj.surahName)} — الآية ${toArabicNum(ayahObj.numberInSurah)}`;
-    $('ayah-modal-text').innerHTML = highlightWordInAyahText(ayahObj.text, wordInfo);
-
-    // Show pressed word pill when user long-pressed a specific word
-    const banner = $('ctx-word-banner');
-    const wordTabBtn = $('ctx-tab-word-audio');
-    if (wordInfo && wordInfo.text) {
-      banner?.classList.remove('hidden');
-      if ($('ctx-word-text')) $('ctx-word-text').textContent = wordInfo.text;
-      if ($('ctx-word-pos-label')) $('ctx-word-pos-label').textContent = `الكلمة رقم ${toArabicNum(wordInfo.position)}`;
-      wordTabBtn?.removeAttribute('disabled');
+    const cached = Array.isArray(wordsList) && wordsList.length > 0
+      ? wordsList
+      : getCachedAyahWords(ayahObj.surah, ayahObj.numberInSurah);
+    if (cached.length > 0) {
+      modalAyahWords = cached;
     } else {
-      banner?.classList.add('hidden');
+      const tokens = String(ayahObj.text || '').trim().split(/\s+/).filter(Boolean);
+      modalAyahWords = tokens.map((tk, i) => ({
+        position: i + 1,
+        text: tk,
+        audioUrl: `wbw/${pad3(ayahObj.surah)}_${pad3(ayahObj.numberInSurah)}_${pad3(i + 1)}.mp3`,
+      }));
     }
+
+    if (wordInfo && (wordInfo.position || wordInfo.text)) {
+      const p = Number(wordInfo.position) || 1;
+      const fallbackWord = modalAyahWords.find((w) => w.position === p);
+      modalWordInfo = {
+        position: p,
+        text: wordInfo.text || fallbackWord?.text || '',
+        audioUrl: wordInfo.audioUrl || fallbackWord?.audioUrl || `wbw/${pad3(ayahObj.surah)}_${pad3(ayahObj.numberInSurah)}_${pad3(p)}.mp3`,
+      };
+    } else if (modalAyahWords.length > 0) {
+      modalWordInfo = { ...modalAyahWords[0] };
+    } else {
+      modalWordInfo = null;
+    }
+
+    $('ayah-modal-title').textContent = `${formatSurahDisplayName(ayahObj.surahName)} — الآية ${toArabicNum(ayahObj.numberInSurah)}`;
+    syncModalWordBanner();
+    renderModalAyahPreview();
 
     // Sync default reciter in Ayah Reciter dropdown
     const ctxRec = $('ctx-ayah-reciter');
@@ -7946,10 +7939,7 @@ button {
     if ($('playback-speed')) $('playback-speed').value = String(state.speed);
     if ($('mask-mode')) $('mask-mode').value = state.maskMode;
 
-    const ed = state.mushafEdition || 'hafs';
-    $('ed-dar-alfajr-btn')?.classList.toggle('active', ed === 'dar_alfajr');
-    $('ed-hafs-btn')?.classList.toggle('active', ed === 'hafs');
-    $('ed-warsh-btn')?.classList.toggle('active', ed === 'warsh');
+    $('ed-hafs-btn')?.classList.add('active');
     updateEditionShortLabel();
     syncTajweedUI();
 
@@ -8085,7 +8075,7 @@ button {
       else togglePlayPause();
     });
 
-    // Close sheets on backdrop click or close button
+    // Close sheets on backdrop click (with 550ms ghost-click guard after long-press open!) or close button
     [
       ['listen-sheet', 'close-listen-sheet'],
       ['index-sheet', 'close-index-sheet'],
@@ -8096,6 +8086,7 @@ button {
     ].forEach(([sheetId, closeBtnId]) => {
       $(closeBtnId)?.addEventListener('click', () => closeSheet(sheetId));
       $(sheetId)?.addEventListener('click', (e) => {
+        if (Date.now() - lastSheetOpenedAt < 550) return;
         if (e.target === $(sheetId)) closeSheet(sheetId);
       });
     });
@@ -8147,18 +8138,17 @@ button {
       goToPage(p);
     });
 
-    // Appearance sheet: Edition switcher
+    // Appearance sheet: Hafs Mushaf button
     document.querySelectorAll('.riwaya-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const ed = btn.dataset.edition === 'warsh' ? 'warsh' : 'hafs';
-        state.mushafEdition = ed;
-        state.riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
+        state.mushafEdition = 'hafs';
+        state.riwaya = 'hafs';
         state.viewStyle = 'ornate';
         syncControlsFromState();
         persistState();
         renderViewMode();
         closeSheet('appearance-sheet');
-        showToast(ed === 'warsh' ? 'تم اختيار مصحف ورش عن نافع' : 'تم اختيار مصحف المدينة العثماني (حفص)');
+        showToast('مصحف المدينة العثماني (حفص عن عاصم)');
       });
     });
 
@@ -8360,6 +8350,11 @@ button {
     });
 
     // Long-Press Word & Ayah Instant 1-Tap Action Sheet
+    $('ayah-modal-text')?.addEventListener('click', (e) => {
+      const wEl = e.target.closest('.ctx-ayah-word');
+      if (!wEl) return;
+      selectModalWord(Number(wEl.dataset.pos), wEl.dataset.wordText || wEl.textContent || '', wEl.dataset.wordAudio || '');
+    });
     $('ctx-action-tabs')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.ctx-tab-btn');
       if (btn) setCtxTab(btn.dataset.ctxTab, true);
@@ -8392,8 +8387,14 @@ button {
       if (activeScreen === 'heatmap' && hmShowingDetail) loadHeatmapDetail(hmSelectedSurah);
       showToast('تم حفظ تقييم الآية في خريطة الذاكرة');
     });
-    $('ctx-stop-ayah-btn')?.addEventListener('click', () => stopSession());
-    $('ctx-stop-word-btn')?.addEventListener('click', () => stopSession());
+    $('ctx-stop-ayah-btn')?.addEventListener('click', () => {
+      stopSession();
+      if ($('ctx-ayah-audio-hint')) $('ctx-ayah-audio-hint').textContent = 'تم إيقاف التشغيل — اضغط «الآية» للإعادة';
+    });
+    $('ctx-stop-word-btn')?.addEventListener('click', () => {
+      stopSession();
+      if ($('ctx-word-audio-hint')) $('ctx-word-audio-hint').textContent = 'تم إيقاف التشغيل — اضغط «الكلمة» للإعادة';
+    });
 
     // Heatmap controls
     $('heatmap-filters')?.addEventListener('click', (e) => {
@@ -8491,7 +8492,7 @@ button {
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = { ...DEFAULT_STATE, ...JSON.parse(String(reader.result)) };
+          state = { ...DEFAULT_STATE, ...JSON.parse(String(reader.result)), mushafEdition: 'hafs', riwaya: 'hafs' };
           applyTheme(state.theme);
           syncControlsFromState();
           persistState();
@@ -8514,16 +8515,24 @@ button {
     stopSession();
     const token = ++playToken;
     const key = `${ayahObj.surah}:${ayahObj.numberInSurah}`;
-    highlightActiveAyah(key, [], ayahObj.page);
+    const hintEl = $('ctx-ayah-audio-hint');
+    highlightActiveAyah(key, [], currentDisplayPage);
     const pill = $('phase-pill');
     pill.className = 'phase-pill listening';
     pill.textContent = 'استماع';
     $('session-step-title').textContent = `${formatSurahDisplayName(ayahObj.surahName)} — آية ${toArabicNum(ayahObj.numberInSurah)}`;
     try {
       const chosen = reciterOverride || (isContinuousSurahReciter(state.reciter) ? 'yasser_hadr' : state.reciter);
+      if (hintEl) hintEl.textContent = 'جاري تشغيل الآية كاملة...';
       if (chosen === 'banna_mujawwad') await playSingleAyahAudio(ayahObj, token, 'banna_mujawwad', state.speed);
       else await playVerseMp3(chosen, ayahObj, Number(state.speed) || 1, token);
+      if (token === playToken && hintEl) {
+        hintEl.textContent = 'تم تشغيل الآية — اضغط «الآية» للإعادة';
+      }
     } catch (err) {
+      if (token === playToken && hintEl) {
+        hintEl.textContent = 'تعذر تشغيل الآية، تأكد من الاتصال بالإنترنت';
+      }
       showToast(err.message || 'تعذر تشغيل الآية');
     }
     if (token === playToken) {
