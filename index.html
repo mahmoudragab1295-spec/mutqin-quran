@@ -2791,6 +2791,254 @@ button {
   .page-wing { width: 38px; }
 }
 
+/* ==========================================================================
+   MUTQIN v4.3 — REFERENCE-MATCHED OTTOMAN STYLE + PURE LISTENING UI
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-page: #FDFBF2;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0B120F;
+}
+
+/* Pure Listening Pill Button in Main Mushaf Topbar */
+.listen-pill-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--emerald-soft);
+  border: 1.3px solid rgba(17, 94, 67, 0.28);
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.listen-pill-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.listen-pill-btn:active {
+  transform: scale(0.95);
+}
+
+.listen-pill-btn.active {
+  background: linear-gradient(135deg, #127042, #1F8A4C);
+  border-color: #E6B84C;
+  color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(18, 112, 66, 0.34);
+}
+
+/* Reference-matched Running Header (Juz on right, Surah(s) on left) */
+.mushaf-page-running-head {
+  padding: 5px 16px 2px;
+  color: #2A332E;
+  opacity: 0.92;
+}
+
+[data-theme="dark"] .mushaf-page-running-head {
+  color: #D7E2DC;
+}
+
+.running-juz {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.running-surah {
+  font-family: var(--font-quran);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* Reference-matched Green-and-Rose Ottoman Surah Banner */
+.ottoman-surah-banner {
+  height: 44px;
+  margin: 1px 0;
+}
+
+.ottoman-surah-title {
+  color: #111814;
+  font-size: 1.28rem;
+  text-shadow: none;
+}
+
+[data-theme="dark"] .ottoman-surah-title {
+  color: #FFF4D6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/* Clean Calligraphic Basmalah (matches reference screenshot!) */
+.ottoman-basmalah {
+  height: 30px;
+  margin: 0;
+}
+
+.ottoman-basmalah-text {
+  font-family: var(--font-quran);
+  font-size: 1.24rem;
+  font-weight: 400;
+  color: #161E1A;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="dark"] .ottoman-basmalah-text {
+  color: #F2EFE6;
+}
+
+/* Reference-matched Bottom-Left Green Floral Page Number Tag */
+.mushaf-mini-footer {
+  width: 100%;
+  max-width: 560px;
+  padding: 2px 14px 5px;
+  justify-content: flex-end;
+}
+
+.ottoman-page-medallion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.page-finial-svg {
+  width: 34px;
+  height: 20px;
+  margin-left: -3px;
+  position: relative;
+  z-index: 2;
+}
+
+.ottoman-page-tag {
+  min-width: 48px;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1.5px solid #1F8A4C;
+  background: #FDFBF2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(242, 156, 180, 0.35);
+}
+
+[data-theme="dark"] .ottoman-page-tag {
+  background: #12281F;
+  border-color: #2EB872;
+}
+
+.ottoman-page-tag .page-medallion-num {
+  color: #16241C;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transform: none;
+}
+
+[data-theme="dark"] .ottoman-page-tag .page-medallion-num {
+  color: #FFF4D6;
+}
+
+/* Reference-matched Ayah Rosettes (Green + Soft Rose + Cream core) */
+.ottoman-ayah-rosette {
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0 0.08em;
+}
+
+.ottoman-ayah-num {
+  color: #121E17;
+  font-size: 0.43em;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .ottoman-ayah-num {
+  color: #FFF5DA;
+}
+
+/* Pure Listening Sheet Styles */
+.listen-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listen-summary-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(17, 94, 67, 0.22);
+  color: var(--emerald);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.listen-full-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 390px) {
+  .listen-pill-btn, .tajweed-pill-btn {
+    padding: 0 7px;
+    font-size: 0.72rem;
+    height: 34px;
+  }
+  .surah-index-trigger {
+    max-width: 40%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 4px 7px;
+  }
+  .surah-trigger-meta {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Dense Juz Amma pages with 2 or 3 Surah banners on a single 15-line page */
+.qcf-mushaf-page.banners-dense-2 .ottoman-surah-banner {
+  height: 36px;
+}
+.qcf-mushaf-page.banners-dense-2 .ottoman-surah-title {
+  font-size: 1.12rem;
+}
+.qcf-mushaf-page.banners-dense-2 .ottoman-basmalah {
+  height: 26px;
+}
+.qcf-mushaf-page.banners-dense-2 .ottoman-basmalah-text {
+  font-size: 1.1rem;
+}
+
+.qcf-mushaf-page.banners-dense-3 .ottoman-surah-banner {
+  height: 30px;
+}
+.qcf-mushaf-page.banners-dense-3 .ottoman-surah-title {
+  font-size: 0.98rem;
+}
+.qcf-mushaf-page.banners-dense-3 .ottoman-basmalah {
+  height: 22px;
+}
+.qcf-mushaf-page.banners-dense-3 .ottoman-basmalah-text {
+  font-size: 0.96rem;
+}
+
+
 </style>
 </head>
 <body>
@@ -2817,14 +3065,15 @@ button {
         </button>
 
         <div class="topbar-icon-actions">
+          <button class="listen-pill-btn" id="open-listen-btn" title="الاستماع المتواصل (سورة، نطاق سور، أو القرآن كاملاً)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span>استماع</span>
+          </button>
           <button class="tajweed-pill-btn" id="tajweed-toggle-btn" title="إظهار أو إخفاء علامات التجويد الملونة" aria-pressed="false">
             <span class="tajweed-dots" aria-hidden="true">
               <i class="td-r"></i><i class="td-g"></i><i class="td-b"></i>
             </span>
             <span>تجويد</span>
-          </button>
-          <button class="hud-icon-btn" id="open-search-btn" title="البحث والانتقال السريع" aria-label="البحث">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
           <button class="hud-icon-btn" id="open-appearance-btn" title="طبعة المصحف والمظهر" aria-label="المظهر وطبعة المصحف">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -2849,48 +3098,31 @@ button {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
-        <!-- Mode A: Full-Bleed Native Ottoman Phone Mushaf Page (Swipeable!) -->
+        <!-- Mode A: Full-Bleed Native Ottoman 15-Line Mushaf Page (Swipeable!) -->
         <div class="ornate-svg-stage" id="ornate-svg-stage">
-          <!-- Delicate Ottoman Emerald & Gold Page Corner Filigree -->
-          <span class="ottoman-corner tl" aria-hidden="true"></span>
-          <span class="ottoman-corner tr" aria-hidden="true"></span>
-          <span class="ottoman-corner bl" aria-hidden="true"></span>
-          <span class="ottoman-corner br" aria-hidden="true"></span>
-
-          <!-- Subtle native Mushaf running header -->
+          <!-- Classic Mushaf Running Header (Juz on right, Surah(s) on left — exact reference layout!) -->
           <div class="mushaf-page-running-head" id="mushaf-running-head">
-            <span class="running-surah" id="running-surah-name">سُورَةُ ٱلْمُلْكِ</span>
-            <span class="running-juz" id="running-juz-name">الجزء ٢٩</span>
+            <span class="running-juz" id="running-juz-name">الجزء التاسع والعشرون</span>
+            <span class="running-surah" id="running-surah-name">المُلْكِ</span>
           </div>
           <div class="mushaf-swipe-track" id="mushaf-swipe-track">
             <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
               <div class="loading-state">جاري تحميل صفحة المصحف...</div>
             </div>
           </div>
-          <!-- Illuminated Ottoman Emerald & Gold Page Number Medallion -->
+          <!-- Classic Green-and-Rose Ottoman Page Number Tag (matches reference screenshot!) -->
           <div class="mushaf-mini-footer" id="mushaf-mini-footer">
             <div class="ottoman-page-medallion" aria-label="رقم الصفحة">
-              <svg class="page-wing right" viewBox="0 0 58 22" fill="none" aria-hidden="true">
-                <path d="M56 11H16" stroke="#C89B3C" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M48 11C42 5.5 34 4.5 26 11C34 17.5 42 16.5 48 11Z" fill="#0E5A3E" fill-opacity="0.18" stroke="#0E5A3E" stroke-width="1.1"/>
-                <circle cx="37" cy="11" r="2.2" fill="#C89B3C"/>
-                <path d="M16 11L10 7.5L4 11L10 14.5L16 11Z" fill="#0E5A3E" stroke="#C89B3C" stroke-width="0.9"/>
+              <svg class="page-finial-svg" viewBox="0 0 38 22" fill="none" aria-hidden="true">
+                <path d="M36 11C31 4 22 3 16 11C22 19 31 18 36 11Z" fill="#1F8A4C" stroke="#183626" stroke-width="1"/>
+                <circle cx="24" cy="11" r="4.2" fill="#F29CB4" stroke="#FFFDF7" stroke-width="1"/>
+                <circle cx="24" cy="11" r="1.6" fill="#E6B84C"/>
+                <path d="M16 11C12 6.5 6 7 2 11C6 15 12 15.5 16 11Z" fill="#1F8A4C" stroke="#183626" stroke-width="0.9"/>
+                <circle cx="8.5" cy="11" r="1.7" fill="#FFFDF7"/>
               </svg>
-              <div class="ottoman-page-badge">
-                <svg class="ottoman-page-frame-svg" viewBox="0 0 88 28" fill="none" aria-hidden="true">
-                  <path d="M12 3H76C78 7 81 10 85 14C81 18 78 21 76 25H12C10 21 7 18 3 14C7 10 10 7 12 3Z" fill="#0E5A3E" stroke="#D4AA4F" stroke-width="1.6"/>
-                  <path d="M15 6H73C75 9 77 11.5 80 14C77 16.5 75 19 73 22H15C13 19 11 16.5 8 14C11 11.5 13 9 15 6Z" fill="#136F4D" fill-opacity="0.55" stroke="#EBD084" stroke-width="0.7" stroke-dasharray="2 1.5"/>
-                  <circle cx="11" cy="14" r="1.8" fill="#EBD084"/>
-                  <circle cx="77" cy="14" r="1.8" fill="#EBD084"/>
-                </svg>
+              <div class="ottoman-page-tag">
                 <span class="page-medallion-num" id="page-medallion">٥٦٢</span>
               </div>
-              <svg class="page-wing left" viewBox="0 0 58 22" fill="none" aria-hidden="true">
-                <path d="M2 11H42" stroke="#C89B3C" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M10 11C16 5.5 24 4.5 32 11C24 17.5 16 16.5 10 11Z" fill="#0E5A3E" fill-opacity="0.18" stroke="#0E5A3E" stroke-width="1.1"/>
-                <circle cx="21" cy="11" r="2.2" fill="#C89B3C"/>
-                <path d="M42 11L48 7.5L54 11L48 14.5L42 11Z" fill="#0E5A3E" stroke="#C89B3C" stroke-width="0.9"/>
-              </svg>
             </div>
           </div>
         </div>
@@ -3488,6 +3720,111 @@ button {
   </div>
 
   <!-- ================================================================
+       PURE CONTINUOUS LISTENING SHEET (الاستماع فقط — مستقل عن التحفيظ)
+       ================================================================ -->
+  <div class="sheet-backdrop hidden" id="listen-sheet">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="listen-sheet-title">
+      <div class="sheet-drag-bar"><span></span></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="listen-sheet-title">الاستماع المتواصل للقرآن الكريم</h3>
+          <p class="muted-text sm" style="margin:0;">استماع صافٍ متواصل بدون تكرار تربيط أو وقفات صمت</p>
+        </div>
+        <button class="icon-btn sm" id="close-listen-sheet" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="sheet-body-pad">
+        <!-- Reciter Quick Picker -->
+        <div class="field-group">
+          <label for="listen-reciter-select">القارئ</label>
+          <select id="listen-reciter-select" class="select-input"></select>
+        </div>
+
+        <!-- 3 Listening Scope Modes -->
+        <div class="segmented-tabs" id="listen-mode-tabs">
+          <button class="seg-tab active" data-listen-mode="surah_range" type="button">سورة وآيات</button>
+          <button class="seg-tab" data-listen-mode="surah_span" type="button">من سورة لسورة</button>
+          <button class="seg-tab" data-listen-mode="full_quran" type="button">القرآن كاملاً</button>
+        </div>
+
+        <!-- Mode 1: Specific Surah (from ayah -> to ayah) -->
+        <div id="listen-pane-surah-range" class="listen-pane">
+          <div class="field-group">
+            <div class="sheet-row-between">
+              <label for="listen-single-surah" style="margin:0;">السورة</label>
+              <button class="pill-btn sm" id="listen-whole-surah-btn" type="button">السورة كاملة</button>
+            </div>
+            <select id="listen-single-surah" class="select-input"></select>
+          </div>
+          <div class="range-pair">
+            <div class="field-group">
+              <label for="listen-ayah-from">من آية</label>
+              <input type="number" id="listen-ayah-from" class="num-input" min="1" value="1" />
+            </div>
+            <div class="field-group">
+              <label for="listen-ayah-to">إلى آية</label>
+              <input type="number" id="listen-ayah-to" class="num-input" min="1" value="29" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Surah-to-Surah Span (e.g. At-Takwir 81 -> Al-Bayyinah 98) -->
+        <div id="listen-pane-surah-span" class="listen-pane hidden">
+          <div class="range-pair">
+            <div class="field-group">
+              <label for="listen-span-from">من سورة</label>
+              <select id="listen-span-from" class="select-input"></select>
+            </div>
+            <div class="field-group">
+              <label for="listen-span-to">إلى سورة</label>
+              <select id="listen-span-to" class="select-input"></select>
+            </div>
+          </div>
+          <div class="listen-summary-banner" id="listen-span-summary">١٨ سورة متتالية: من سورة التكوير حتى سورة البينة</div>
+        </div>
+
+        <!-- Mode 3: Full Quran (Al-Fatihah -> An-Nas) -->
+        <div id="listen-pane-full-quran" class="listen-pane hidden">
+          <div class="listen-full-card">
+            <strong>ختمة استماع كاملة للمصحف الشريف</strong>
+            <p class="muted-text sm" style="margin:4px 0 10px;">تلاوة متواصلة من أول سورة الفاتحة حتى آخر سورة الناس مع تقليب صفحات المصحف تلقائياً.</p>
+            <div class="segmented-mini" id="listen-full-start-toggle" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+              <button class="seg-btn active" data-full-start="fatihah" type="button">من أول الفاتحة (١)</button>
+              <button class="seg-btn" data-full-start="current" type="button">من موضعي الحالي</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Speed & Repeat Row -->
+        <div class="range-pair">
+          <div class="field-group">
+            <label for="listen-speed-select">سرعة التلاوة</label>
+            <select id="listen-speed-select" class="select-input">
+              <option value="0.85">0.85× بطيء</option>
+              <option value="1" selected>1.0× طبيعي</option>
+              <option value="1.15">1.15× أسرع</option>
+              <option value="1.25">1.25× سريع</option>
+              <option value="1.5">1.5× سريع جداً</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="listen-loop-select">التكرار</label>
+            <select id="listen-loop-select" class="select-input">
+              <option value="once" selected>مرة واحدة</option>
+              <option value="loop">تكرار مستمر</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-btn full-width lg" id="start-pure-listen-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:19px;height:19px"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>ابدأ الاستماع الآن</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
        AYAH EVALUATION & NOTE BOTTOM SHEET
        ================================================================ -->
   <div class="sheet-backdrop hidden" id="ayah-modal">
@@ -3602,6 +3939,15 @@ button {
     1, 22, 42, 62, 82, 102, 121, 142, 162, 182,
     201, 222, 242, 262, 282, 302, 322, 342, 362, 382,
     402, 422, 442, 462, 482, 502, 522, 542, 562, 582,
+  ];
+
+  const JUZ_ORDINAL_NAMES = [
+    'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس',
+    'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر',
+    'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر', 'الخامس عشر',
+    'السادس عشر', 'السابع عشر', 'الثامن عشر', 'التاسع عشر', 'العشرون',
+    'الحادي والعشرون', 'الثاني والعشرون', 'الثالث والعشرون', 'الرابع والعشرون', 'الخامس والعشرون',
+    'السادس والعشرون', 'السابع والعشرون', 'الثامن والعشرون', 'التاسع والعشرون', 'الثلاثون',
   ];
 
   // Standard 604-page Medina Mushaf Surah start pages (1..114)
@@ -3731,6 +4077,18 @@ button {
     maskMode: 'show',
     viewStyle: 'ornate', // 'ornate' | 'mushaf' | 'cards'
     seenSwipeHint: false,
+    listenPrefs: {
+      mode: 'surah_range',
+      reciter: '',
+      surah: 81,
+      fromAyah: 1,
+      toAyah: 29,
+      spanFrom: 81,
+      spanTo: 98,
+      fullStart: 'fatihah',
+      speed: 1,
+      loop: 'once',
+    },
     heatmap: {},
     srs: [],
   };
@@ -3756,6 +4114,8 @@ button {
   let isPlaying = false;
   let isPaused = false;
   let isSilencePhase = false;
+  let isPureListening = false;
+  let activeListenState = null;
   let playToken = 0;
   let silenceTimerId = null;
   let silenceRafId = null;
@@ -3826,6 +4186,7 @@ button {
       riwaya: ed === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
       marginTab: chosen.marginTab || 'wahidi',
       zoomPct: Number(chosen.zoomPct) || 100,
+      listenPrefs: { ...DEFAULT_STATE.listenPrefs, ...(chosen.listenPrefs || {}) },
       heatmap: { ...(serverData?.heatmap || {}), ...(localData?.heatmap || {}) },
       srs: Array.isArray(chosen.srs) ? chosen.srs : [],
     };
@@ -3981,6 +4342,20 @@ button {
         .map((s) => `<option value="${s.number}">${toArabicNum(s.number)}. ${s.name} (${toArabicNum(s.numberOfAyahs)} آية)</option>`)
         .join('');
     }
+
+    const allSurahOpts = surahsList
+      .map((s) => `<option value="${s.number}">${toArabicNum(s.number)}. ${formatSurahDisplayName(s.name)} (${toArabicNum(s.numberOfAyahs)} آية)</option>`)
+      .join('');
+    ['listen-single-surah', 'listen-span-from', 'listen-span-to'].forEach((id) => {
+      const sel = $(id);
+      if (sel && sel.options.length === 0) sel.innerHTML = allSurahOpts;
+    });
+    const listenRecSel = $('listen-reciter-select');
+    if (listenRecSel && listenRecSel.options.length === 0) {
+      listenRecSel.innerHTML = RECITERS_CATALOG
+        .map((r) => `<option value="${r.id}">${r.name} — ${r.badge}</option>`)
+        .join('') + '<option value="husary_warsh">الشيخ محمود خليل الحصري — ورش عن نافع (١١٤ سورة)</option>';
+    }
   }
 
   // ==================== WAHY SCREEN NAVIGATION & SHEETS ====================
@@ -4023,7 +4398,7 @@ button {
 
   function closeAllSheets() {
     let closed = false;
-    ['quick-reciter-curtain', 'index-sheet', 'appearance-sheet', 'ayah-modal', 'add-srs-modal', 'srs-review-modal'].forEach((id) => {
+    ['quick-reciter-curtain', 'listen-sheet', 'index-sheet', 'appearance-sheet', 'ayah-modal', 'add-srs-modal', 'srs-review-modal'].forEach((id) => {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) {
         el.classList.add('hidden');
@@ -4184,8 +4559,22 @@ button {
     return String(name || '').replace(/\u06E1/g, '\u0652');
   }
 
+  function stripSurahPrefix(name) {
+    return formatSurahDisplayName(name).replace(/^سُورَةُ\s+|^سورة\s+/, '').trim();
+  }
+
+  function formatJuzOrdinal(juzNum) {
+    const idx = Math.max(1, Math.min(30, Number(juzNum) || 1)) - 1;
+    return `الجزء ${JUZ_ORDINAL_NAMES[idx] || toArabicNum(juzNum || 1)}`;
+  }
+
+  function getSurahNameByNum(sNum) {
+    const sInfo = surahsList.find((s) => s.number === Number(sNum));
+    return sInfo ? sInfo.name : `سُورَةُ ${toArabicNum(sNum)}`;
+  }
+
   function getQcfFontFamily(pageNum, isTajweed) {
-    return isTajweed ? `QCF_V4_TAJ_${pageNum}` : `QCF_V2_PLN_${pageNum}`;
+    return isTajweed ? `QCF_V4_TAJ_${pageNum}` : `QCF_V1_PLN_${pageNum}`;
   }
 
   const injectedPalettePages = new Set();
@@ -4204,20 +4593,30 @@ button {
       const fam = getQcfFontFamily(currentDisplayPage, true);
       ensureDarkPaletteRule(currentDisplayPage, fam);
       pageEl.style.fontPalette = `--qcf-dark-${currentDisplayPage}`;
+      pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
+        const vp = Number(el.dataset.v2Page);
+        if (vp) {
+          ensureDarkPaletteRule(vp, getQcfFontFamily(vp, true));
+          el.style.fontPalette = `--qcf-dark-${vp}`;
+        }
+      });
     } else {
       pageEl.style.fontPalette = 'normal';
+      pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
+        el.style.fontPalette = 'normal';
+      });
     }
   }
 
   function ensurePageQcfFont(pageNum, isTajweed) {
-    const key = `${isTajweed ? 'v4' : 'v2'}:${pageNum}`;
+    const key = `${isTajweed ? 'v4' : 'v1'}:${pageNum}`;
     if (qcfFontPromises.has(key)) return qcfFontPromises.get(key);
 
     const family = getQcfFontFamily(pageNum, isTajweed);
     if (isTajweed) ensureDarkPaletteRule(pageNum, family);
     const url = isTajweed
       ? `https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p${pageNum}.woff2`
-      : `https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p${pageNum}.woff2`;
+      : `https://verses.quran.foundation/fonts/quran/hafs/v1/woff2/p${pageNum}.woff2`;
 
     const p = (async () => {
       if (typeof FontFace === 'undefined') throw new Error('FontFace unavailable');
@@ -4236,15 +4635,48 @@ button {
 
   async function getQcomPageData(pageNum) {
     if (qcomPageCache.has(pageNum)) return qcomPageCache.get(pageNum);
-    let res = IS_LOCAL_SERVER ? await fetch(`/api/qcom-page/${pageNum}`).catch(() => null) : null;
-    if (!res || !res.ok) {
-      res = await fetch(
-        `https://api.quran.com/api/v4/verses/by_page/${pageNum}?words=true&word_fields=code_v2,line_number,char_type_name&fields=text_uthmani_tajweed&per_page=50`
-      );
+    let verses = null;
+    if (IS_LOCAL_SERVER) {
+      try {
+        const res = await fetch(`/api/qcom-page/${pageNum}`);
+        if (res.ok) {
+          const json = await res.json();
+          verses = json.verses || [];
+        }
+      } catch (_) {}
     }
-    if (!res || !res.ok) throw new Error('تعذر تحميل بيانات الصفحة');
-    const json = await res.json();
-    const verses = json.verses || [];
+    if (!verses) {
+      const [v1Res, v2Res] = await Promise.all([
+        fetch(`https://api.quran.com/api/v4/verses/by_page/${pageNum}?mushaf=2&words=true&word_fields=code_v1,line_number,char_type_name,page_number&fields=text_uthmani_tajweed&per_page=50`),
+        fetch(`https://api.quran.com/api/v4/verses/by_page/${pageNum}?mushaf=1&words=true&word_fields=code_v2,v2_page,char_type_name&per_page=50`).catch(() => null),
+      ]);
+      if (!v1Res || !v1Res.ok) throw new Error('تعذر تحميل بيانات الصفحة');
+      const v1Json = await v1Res.json();
+      const v2Json = v2Res && v2Res.ok ? await v2Res.json().catch(() => ({})) : {};
+      const v2Map = new Map();
+      for (const v of v2Json.verses || []) {
+        for (const w of v.words || []) {
+          v2Map.set(w.id, { code_v2: w.code_v2, v2_page: w.v2_page || pageNum });
+        }
+      }
+      verses = (v1Json.verses || []).map((v) => ({
+        ...v,
+        words: (v.words || [])
+          .filter((w) => Number(w.page_number || pageNum) === pageNum)
+          .map((w) => {
+            const m = v2Map.get(w.id);
+            return {
+              id: w.id,
+              line_number: w.line_number,
+              page_number: w.page_number || pageNum,
+              char_type_name: w.char_type_name,
+              code_v1: w.code_v1 || '',
+              code_v2: m?.code_v2 || '',
+              v2_page: m?.v2_page || pageNum,
+            };
+          }),
+      }));
+    }
     for (const v of verses) {
       if (v.verse_key && v.text_uthmani_tajweed) {
         tajweedTextMap.set(v.verse_key, v.text_uthmani_tajweed);
@@ -4258,41 +4690,60 @@ button {
     const cleanTitle = formatSurahDisplayName(surahName);
     return `
       <div class="ottoman-surah-banner" role="heading" aria-level="2">
-        <svg class="ottoman-surah-svg" viewBox="0 0 420 56" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="otEmGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0A4730"/>
-              <stop offset="50%" stop-color="#157A54"/>
-              <stop offset="100%" stop-color="#0A4730"/>
-            </linearGradient>
-            <linearGradient id="otGoldGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#B8862D"/>
-              <stop offset="50%" stop-color="#ECCF7E"/>
-              <stop offset="100%" stop-color="#B8862D"/>
-            </linearGradient>
-          </defs>
-          <!-- Outer ornate emerald bar -->
-          <rect x="4" y="5" width="412" height="46" rx="10" fill="url(#otEmGrad)" stroke="url(#otGoldGrad)" stroke-width="2"/>
-          <rect x="8.5" y="9.5" width="403" height="37" rx="7" fill="none" stroke="#ECCF7E" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="3 2"/>
-          <!-- Side Ottoman floral medallions -->
-          <g transform="translate(26,28)">
-            <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#D4AA4F" fill-opacity="0.92"/>
-            <circle cx="0" cy="0" r="6" fill="#0E5A3E" stroke="#F6E2A4" stroke-width="1.2"/>
-            <circle cx="0" cy="0" r="2.4" fill="#F6E2A4"/>
+        <svg class="ottoman-surah-svg" viewBox="0 0 420 52" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <!-- Outer crisp Ottoman border & emerald floral band -->
+          <rect x="2" y="3" width="416" height="46" rx="4" fill="#1F8A4C" stroke="#163825" stroke-width="1.5"/>
+          <rect x="5" y="6" width="410" height="40" rx="2.5" fill="none" stroke="#FDFBF2" stroke-opacity="0.72" stroke-width="1"/>
+          <rect x="7.5" y="8.5" width="405" height="35" rx="2" fill="#187740" stroke="#163825" stroke-opacity="0.5" stroke-width="0.7"/>
+          <!-- Left & Right Ottoman rose-pink floral arabesque panels -->
+          <g fill="none" stroke="#FDFBF2" stroke-opacity="0.75" stroke-width="1">
+            <path d="M14 26 C24 12, 42 12, 54 26 C42 40, 24 40, 14 26 Z"/>
+            <path d="M56 26 C66 14, 82 14, 92 26 C82 38, 66 38, 56 26 Z"/>
+            <path d="M406 26 C396 12, 378 12, 366 26 C378 40, 396 40, 406 26 Z"/>
+            <path d="M364 26 C354 14, 338 14, 328 26 C338 38, 354 38, 364 26 Z"/>
           </g>
-          <g transform="translate(394,28)">
-            <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#D4AA4F" fill-opacity="0.92"/>
-            <circle cx="0" cy="0" r="6" fill="#0E5A3E" stroke="#F6E2A4" stroke-width="1.2"/>
-            <circle cx="0" cy="0" r="2.4" fill="#F6E2A4"/>
+          <!-- Left Rose-Pink Blossoms -->
+          <g transform="translate(34,26)">
+            <circle cx="0" cy="-6" r="3.4" fill="#F29CB4"/>
+            <circle cx="5.5" cy="-2" r="3.4" fill="#F29CB4"/>
+            <circle cx="3.5" cy="5" r="3.4" fill="#F29CB4"/>
+            <circle cx="-3.5" cy="5" r="3.4" fill="#F29CB4"/>
+            <circle cx="-5.5" cy="-2" r="3.4" fill="#F29CB4"/>
+            <circle cx="0" cy="0" r="3.2" fill="#FDFBF2" stroke="#163825" stroke-width="0.7"/>
+            <circle cx="0" cy="0" r="1.5" fill="#E6B84C"/>
           </g>
-          <!-- Botanical arabesque inner wings -->
-          <path d="M46 28 C58 14, 78 13, 94 28 C78 43, 58 42, 46 28 Z" fill="#0A422D" stroke="#D4AA4F" stroke-width="1.2"/>
-          <circle cx="70" cy="28" r="3" fill="#ECCF7E"/>
-          <path d="M374 28 C362 14, 342 13, 326 28 C342 43, 362 42, 374 28 Z" fill="#0A422D" stroke="#D4AA4F" stroke-width="1.2"/>
-          <circle cx="350" cy="28" r="3" fill="#ECCF7E"/>
-          <!-- Central scalloped luminous cartouche for Surah Name -->
-          <path class="surah-cartouche-bg" d="M106 9 H314 C318 16, 324 22, 332 28 C324 34, 318 40, 314 47 H106 C102 40, 96 34, 88 28 C96 22, 102 16, 106 9 Z" fill="#FAF5E8" stroke="url(#otGoldGrad)" stroke-width="2"/>
-          <path d="M111 13 H309 C312 18, 317 23, 324 28 C317 33, 312 38, 309 43 H111 C108 38, 103 33, 96 28 C103 23, 108 18, 111 13 Z" fill="none" stroke="#0E5A3E" stroke-opacity="0.32" stroke-width="1"/>
+          <g transform="translate(74,26)">
+            <circle cx="0" cy="-4.5" r="2.6" fill="#F29CB4"/>
+            <circle cx="4.5" cy="0" r="2.6" fill="#F29CB4"/>
+            <circle cx="0" cy="4.5" r="2.6" fill="#F29CB4"/>
+            <circle cx="-4.5" cy="0" r="2.6" fill="#F29CB4"/>
+            <circle cx="0" cy="0" r="2.2" fill="#FDFBF2"/>
+            <circle cx="0" cy="0" r="1.1" fill="#E6B84C"/>
+          </g>
+          <!-- Right Rose-Pink Blossoms -->
+          <g transform="translate(386,26)">
+            <circle cx="0" cy="-6" r="3.4" fill="#F29CB4"/>
+            <circle cx="5.5" cy="-2" r="3.4" fill="#F29CB4"/>
+            <circle cx="3.5" cy="5" r="3.4" fill="#F29CB4"/>
+            <circle cx="-3.5" cy="5" r="3.4" fill="#F29CB4"/>
+            <circle cx="-5.5" cy="-2" r="3.4" fill="#F29CB4"/>
+            <circle cx="0" cy="0" r="3.2" fill="#FDFBF2" stroke="#163825" stroke-width="0.7"/>
+            <circle cx="0" cy="0" r="1.5" fill="#E6B84C"/>
+          </g>
+          <g transform="translate(346,26)">
+            <circle cx="0" cy="-4.5" r="2.6" fill="#F29CB4"/>
+            <circle cx="4.5" cy="0" r="2.6" fill="#F29CB4"/>
+            <circle cx="0" cy="4.5" r="2.6" fill="#F29CB4"/>
+            <circle cx="-4.5" cy="0" r="2.6" fill="#F29CB4"/>
+            <circle cx="0" cy="0" r="2.2" fill="#FDFBF2"/>
+            <circle cx="0" cy="0" r="1.1" fill="#E6B84C"/>
+          </g>
+          <!-- Corner tiny rose accents -->
+          <circle cx="15" cy="14" r="2" fill="#F29CB4"/><circle cx="15" cy="38" r="2" fill="#F29CB4"/>
+          <circle cx="405" cy="14" r="2" fill="#F29CB4"/><circle cx="405" cy="38" r="2" fill="#F29CB4"/>
+          <!-- Central scalloped white/ivory cartouche for Surah Title -->
+          <path class="surah-cartouche-bg" d="M114 7 H306 C311 14, 319 20, 328 26 C319 32, 311 38, 306 45 H114 C109 38, 101 32, 92 26 C101 20, 109 14, 114 7 Z" fill="#FDFBF2" stroke="#163825" stroke-width="1.35"/>
+          <path d="M118 10.5 H302 C306 16, 313 21, 321 26 C313 31, 306 36, 302 41.5 H118 C114 36, 107 31, 99 26 C107 21, 114 16, 118 10.5 Z" fill="none" stroke="#1F8A4C" stroke-opacity="0.55" stroke-width="1"/>
         </svg>
         <span class="ottoman-surah-title">${escapeHtml(cleanTitle)}</span>
       </div>
@@ -4302,19 +4753,7 @@ button {
   function buildOttomanBasmalahHtml() {
     return `
       <div class="ottoman-basmalah">
-        <svg class="ottoman-basmalah-flourish" viewBox="0 0 54 16" fill="none" aria-hidden="true">
-          <path d="M52 8H14" stroke="#C89B3C" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M44 8C38 3 30 3 24 8C30 13 38 13 44 8Z" fill="#0E5A3E" fill-opacity="0.2" stroke="#0E5A3E" stroke-width="1"/>
-          <circle cx="34" cy="8" r="2" fill="#C89B3C"/>
-          <path d="M14 8L8 4.5L2 8L8 11.5L14 8Z" fill="#0E5A3E" stroke="#C89B3C" stroke-width="0.9"/>
-        </svg>
         <span class="ottoman-basmalah-text">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
-        <svg class="ottoman-basmalah-flourish" viewBox="0 0 54 16" fill="none" aria-hidden="true">
-          <path d="M2 8H40" stroke="#C89B3C" stroke-width="1.2" stroke-linecap="round"/>
-          <path d="M10 8C16 3 24 3 30 8C24 13 16 13 10 8Z" fill="#0E5A3E" fill-opacity="0.2" stroke="#0E5A3E" stroke-width="1"/>
-          <circle cx="20" cy="8" r="2" fill="#C89B3C"/>
-          <path d="M40 8L46 4.5L52 8L46 11.5L40 8Z" fill="#0E5A3E" stroke="#C89B3C" stroke-width="0.9"/>
-        </svg>
       </div>
     `;
   }
@@ -4326,9 +4765,9 @@ button {
     return `
       <span class="ottoman-ayah-rosette ${hmCls} ${actCls}" data-ayah-key="${key}" data-surah="${surahNum}" data-ayah="${ayahNum}" title="آية ${toArabicNum(ayahNum)}">
         <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path d="M18 1.5L21.8 6.4L28 5.2L29.6 11.2L34.5 15L31.4 20.4L34.5 25.8L29.6 29.6L28 35.6L21.8 34.4L18 39.3L14.2 34.4L8 35.6L6.4 29.6L1.5 25.8L4.6 20.4L1.5 15L6.4 11.2L8 5.2L14.2 6.4Z" transform="scale(0.88) translate(2.4, 0.2)" fill="#0E5A3E" fill-opacity="0.16" stroke="#0E5A3E" stroke-width="1.2"/>
-          <circle class="rosette-ring" cx="18" cy="18" r="11.6" fill="#0E5A3E" fill-opacity="0.1" stroke="#C89B3C" stroke-width="1.5"/>
-          <circle class="rosette-core" cx="18" cy="18" r="9.2" fill="#FAF5E8" fill-opacity="0.88" stroke="#0E5A3E" stroke-width="0.8"/>
+          <path d="M18 1.5L21.8 6.4L28 5.2L29.6 11.2L34.5 15L31.4 20.4L34.5 25.8L29.6 29.6L28 35.6L21.8 34.4L18 39.3L14.2 34.4L8 35.6L6.4 29.6L1.5 25.8L4.6 20.4L1.5 15L6.4 11.2L8 5.2L14.2 6.4Z" transform="scale(0.88) translate(2.4, 0.2)" fill="#1F8A4C" fill-opacity="0.28" stroke="#1F8A4C" stroke-width="1.25"/>
+          <circle class="rosette-ring" cx="18" cy="18" r="11.5" fill="#F29CB4" fill-opacity="0.28" stroke="#1F8A4C" stroke-width="1.3"/>
+          <circle class="rosette-core" cx="18" cy="18" r="9.0" fill="#FDFBF2" fill-opacity="0.96" stroke="#E6B84C" stroke-width="1"/>
         </svg>
         <span class="ottoman-ayah-num">${toArabicNum(ayahNum)}</span>
       </span>
@@ -4405,16 +4844,10 @@ button {
 
     persistState();
 
-    // Instant zero-shift font swap on active QCF Mushaf page!
-    const pageEl = $('kfqc-svg-canvas')?.querySelector('.qcf-mushaf-page');
-    if (state.viewStyle === 'ornate' && state.mushafEdition === 'hafs' && pageEl) {
+    // Seamless swap between QCF V1 Plain and QCF V4 COLRv1 Tajweed on exact 15-line Dar Al-Fajr layout!
+    if (state.viewStyle === 'ornate' && state.mushafEdition === 'hafs') {
       try {
-        const family = await ensurePageQcfFont(currentDisplayPage, next);
-        pageEl.style.fontFamily = `'${family}', 'Amiri Quran', serif`;
-        pageEl.classList.toggle('tajweed-active', next);
-        applyQcfDarkPaletteToCurrentPage();
-        fitQcfPageToViewport();
-        preloadNeighborPages(currentDisplayPage);
+        await renderQcfMushafPage(currentDisplayPage, svgRenderToken);
       } catch (_) {
         renderOrnateMushafPage(currentDisplayPage);
       }
@@ -4485,7 +4918,9 @@ button {
   async function renderQcfMushafPage(pageNum, token) {
     const canvas = $('kfqc-svg-canvas');
     const isTajweed = Boolean(state.tajweedEnabled);
-    canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف العثماني...</div>';
+    if (!canvas.querySelector('.qcf-mushaf-page')) {
+      canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف العثماني...</div>';
+    }
 
     const [verses, fontFamily] = await Promise.all([
       getQcomPageData(pageNum),
@@ -4494,24 +4929,32 @@ button {
     if (token !== svgRenderToken) return;
     if (!verses || verses.length === 0) throw new Error('صفحة فارغة');
 
-    // Group words by exact Medina Mushaf line_number and detect Surah headers
+    // If Tajweed V4 is ON, ensure any rare cross-page v2_page font (e.g. p588 words on V1 p587) is also loaded!
+    if (isTajweed) {
+      const extraV2Pages = new Set();
+      for (const v of verses) {
+        for (const w of v.words || []) {
+          const vp = Number(w.v2_page || pageNum);
+          if (vp !== pageNum && vp >= 1 && vp <= 604) extraV2Pages.add(vp);
+        }
+      }
+      if (extraV2Pages.size > 0) {
+        await Promise.all([...extraV2Pages].map((vp) => ensurePageQcfFont(vp, true).catch(() => {})));
+        if (token !== svgRenderToken) return;
+      }
+    }
+
+    // Group words strictly by exact Dar Al-Fajr / Medina 1405H 15-line Mushaf (V1) line_number
     const linesMap = new Map();
-    const surahStartsByLine = new Map();
+    let lastSurahOnPage = 1;
 
     for (const v of verses) {
       const [sStr, aStr] = String(v.verse_key || '1:1').split(':');
       const sNum = Number(sStr);
       const aNum = Number(aStr);
       const key = `${sNum}:${aNum}`;
-      const words = v.words || [];
-
-      if (aNum === 1 && words.length > 0) {
-        const firstLine = words[0].line_number;
-        const sInfo = surahsList.find((s) => s.number === sNum);
-        const sName = sInfo ? sInfo.name : `سورة ${toArabicNum(sNum)}`;
-        if (!surahStartsByLine.has(firstLine)) surahStartsByLine.set(firstLine, []);
-        surahStartsByLine.get(firstLine).push({ surahNum: sNum, surahName: sName });
-      }
+      const words = (v.words || []).filter((w) => Number(w.page_number || pageNum) === pageNum);
+      if (words.length > 0) lastSurahOnPage = sNum;
 
       for (const w of words) {
         const ln = w.line_number;
@@ -4520,27 +4963,15 @@ button {
           surahNum: sNum,
           ayahNum: aNum,
           key,
+          codeV1: w.code_v1 || w.code_v2 || '',
           codeV2: w.code_v2 || '',
+          v2Page: Number(w.v2_page || pageNum),
           charType: w.char_type_name || 'word',
         });
       }
     }
 
-    const sortedLines = [...linesMap.keys()].sort((a, b) => a - b);
-    const isOpeningPage = pageNum === 1 || pageNum === 2;
-    const rowsHtml = [];
-
-    for (const ln of sortedLines) {
-      const starts = surahStartsByLine.get(ln);
-      if (starts) {
-        for (const st of starts) {
-          rowsHtml.push(buildOttomanSurahBannerHtml(st.surahName));
-          if (st.surahNum !== 1 && st.surahNum !== 9) {
-            rowsHtml.push(buildOttomanBasmalahHtml());
-          }
-        }
-      }
-
+    const renderWordsLine = (ln) => {
       const wordsInLine = linesMap.get(ln) || [];
       const lineInner = wordsInLine
         .map((w) => {
@@ -4550,15 +4981,94 @@ button {
           const hm = state.heatmap[w.key];
           const hmCls = hm?.status ? `hm-${hm.status}` : '';
           const actCls = activeAyahKey === w.key ? 'active-playing' : '';
-          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}">${w.codeV2}</span>`;
+          const useV2 = isTajweed && Boolean(w.codeV2);
+          const glyph = useV2 ? w.codeV2 : w.codeV1;
+          let extraAttr = '';
+          if (useV2 && w.v2Page !== pageNum) {
+            const xFam = getQcfFontFamily(w.v2Page, true);
+            const pal = state.theme === 'dark' ? `font-palette:--qcf-dark-${w.v2Page};` : '';
+            extraAttr = ` data-v2-page="${w.v2Page}" style="font-family:'${xFam}',serif;${pal}"`;
+          }
+          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}"${extraAttr}>${glyph}</span>`;
         })
         .join('');
+      return `<div class="qcf-line" data-line="${ln}">${lineInner}</div>`;
+    };
 
-      rowsHtml.push(`<div class="qcf-line" data-line="${ln}">${lineInner}</div>`);
+    const isOpeningPage = pageNum === 1 || pageNum === 2;
+    const rowsHtml = [];
+    let bannerCount = 0;
+
+    if (isOpeningPage) {
+      const firstLine = Math.min(...linesMap.keys());
+      const firstSurahNum = linesMap.get(firstLine)?.[0]?.surahNum || pageNum;
+      rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(firstSurahNum)));
+      bannerCount += 1;
+      if (firstSurahNum !== 1 && firstSurahNum !== 9) {
+        rowsHtml.push(buildOttomanBasmalahHtml());
+      }
+      const sortedLines = [...linesMap.keys()].sort((a, b) => a - b);
+      for (const ln of sortedLines) {
+        rowsHtml.push(renderWordsLine(ln));
+      }
+    } else {
+      // Exact 15-line Dar Al-Fajr / Medina Mushaf slot algorithm (Lines 1..15)
+      // Preserves exact word breaks, cross-page Surah banners (e.g. Page 586 Line 15 = Al-Infitar),
+      // top-of-page Basmalah (e.g. Page 587 Line 1), and At-Tawbah without Basmalah (Page 187).
+      const lineCount = 15;
+      for (let line = 1; line <= lineCount; line++) {
+        if (linesMap.has(line)) {
+          rowsHtml.push(renderWordsLine(line));
+          continue;
+        }
+
+        // Empty line slot: find the next populated line on this page
+        let next = -1;
+        for (let k = line + 1; k <= lineCount; k++) {
+          if (linesMap.has(k)) {
+            next = k;
+            break;
+          }
+        }
+
+        if (next === -1) {
+          // Trailing empty line at the bottom of the page -> Cross-page Surah Banner for next Surah!
+          const nextSurahNum = lastSurahOnPage + 1;
+          if (nextSurahNum <= 114) {
+            if (line === lineCount - 1 && !linesMap.has(lineCount)) {
+              rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
+              bannerCount += 1;
+            } else if (line === lineCount && !linesMap.has(lineCount - 1)) {
+              if (nextSurahNum !== 9) rowsHtml.push(buildOttomanBasmalahHtml());
+            } else {
+              rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
+              bannerCount += 1;
+            }
+          } else {
+            rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
+          }
+        } else {
+          const nextEntry = linesMap.get(next)[0];
+          const nextSurah = nextEntry.surahNum;
+          const nextAyah = nextEntry.ayahNum;
+          const hasBasmalah = nextSurah !== 1 && nextSurah !== 9;
+
+          if (hasBasmalah && next === line + 1 && nextAyah === 1) {
+            rowsHtml.push(buildOttomanBasmalahHtml());
+          } else if (nextAyah === 1) {
+            rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurah)));
+            bannerCount += 1;
+          } else {
+            rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
+          }
+        }
+      }
     }
 
+    const densityCls = bannerCount >= 3 ? 'banners-dense-3' : bannerCount === 2 ? 'banners-dense-2' : '';
+
     canvas.innerHTML = `
-      <div class="qcf-mushaf-page ${isOpeningPage ? 'opening-page' : ''} ${isTajweed ? 'tajweed-active' : ''}" style="font-family: '${fontFamily}', 'Amiri Quran', serif;">
+      <div class="qcf-mushaf-page ${isOpeningPage ? 'opening-page' : ''} ${isTajweed ? 'tajweed-active' : ''} ${densityCls}" style="font-family: '${fontFamily}', 'Amiri Quran', serif;">
         ${rowsHtml.join('')}
       </div>
     `;
@@ -4606,19 +5116,27 @@ button {
       });
     }
 
-    // Update top header & native running page header from page data
+    // Update top header & classic Mushaf running header (Juz ordinal on right, Surah(s) on left)
     getPageData(currentDisplayPage).then((pd) => {
       if (token !== svgRenderToken || !pd?.ayahs?.length) return;
       const first = pd.ayahs[0];
       const last = pd.ayahs[pd.ayahs.length - 1];
+      const uniqueSurahs = [];
+      for (const a of pd.ayahs) {
+        const sClean = stripSurahPrefix(a.surah.name);
+        if (sClean && !uniqueSurahs.includes(sClean)) uniqueSurahs.push(sClean);
+      }
       const title = formatSurahDisplayName(
         first.surah.name === last.surah.name ? first.surah.name : `${first.surah.name} — ${last.surah.name}`
       );
-      const juzLabel = `الجزء ${toArabicNum(first.juz || 1)}`;
+      const runningSurahText = uniqueSurahs.slice(0, 2).join(' · ') || stripSurahPrefix(first.surah.name);
+      const juzShort = `الجزء ${toArabicNum(first.juz || 1)}`;
+      const juzOrdinal = formatJuzOrdinal(first.juz || 1);
+
       $('mushaf-surah-name').textContent = title;
-      $('mushaf-juz-badge').textContent = juzLabel;
-      if ($('running-surah-name')) $('running-surah-name').textContent = title;
-      if ($('running-juz-name')) $('running-juz-name').textContent = juzLabel;
+      $('mushaf-juz-badge').textContent = juzShort;
+      if ($('running-surah-name')) $('running-surah-name').textContent = runningSurahText;
+      if ($('running-juz-name')) $('running-juz-name').textContent = juzOrdinal;
       const marginInd = $('margin-page-indicator');
       if (marginInd) marginInd.textContent = `صفحة ${toArabicNum(currentDisplayPage)} · ${title}`;
     }).catch(() => {});
@@ -5559,11 +6077,11 @@ button {
     fetch(url).catch(() => {});
   }
 
-  function playSingleAyahAudio(ayahObj, token) {
+  function playSingleAyahAudio(ayahObj, token, reciterOverride = null, speedOverride = null) {
     return new Promise(async (resolve, reject) => {
       if (token !== playToken) return resolve({ duration: 0, aborted: true });
-      const reciter = state.reciter;
-      const speed = Number(state.speed) || 1;
+      const reciter = reciterOverride || state.reciter;
+      const speed = Number(speedOverride || state.speed) || 1;
 
       if (reciter === 'banna_mujawwad') {
         try {
@@ -5670,6 +6188,41 @@ button {
     });
   }
 
+  function playFullSurahMp3(url, speed, token) {
+    return new Promise((resolve, reject) => {
+      if (token !== playToken) return resolve({ aborted: true });
+      let finished = false;
+
+      const cleanup = () => {
+        audioEl.removeEventListener('ended', onEnded);
+        audioEl.removeEventListener('error', onError);
+      };
+      const onEnded = () => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        resolve({ aborted: token !== playToken });
+      };
+      const onError = () => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        reject(new Error('تعذر تشغيل السورة، تأكد من الاتصال بالإنترنت'));
+      };
+
+      audioEl.addEventListener('ended', onEnded);
+      audioEl.addEventListener('error', onError);
+      audioEl.src = url;
+      audioEl.playbackRate = speed;
+      audioEl.play().catch((err) => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        reject(err);
+      });
+    });
+  }
+
   function waitSilence(durationSec, token) {
     return new Promise((resolve) => {
       if (durationSec <= 0.1 || token !== playToken) return resolve();
@@ -5732,7 +6285,276 @@ button {
     }
   }
 
-  // ==================== SESSION RUNNER ====================
+  // ==================== PURE CONTINUOUS LISTENING ENGINE (مستقل عن التحفيظ) ====================
+  function setListenMode(mode) {
+    const m = ['surah_range', 'surah_span', 'full_quran'].includes(mode) ? mode : 'surah_range';
+    state.listenPrefs = { ...DEFAULT_STATE.listenPrefs, ...(state.listenPrefs || {}), mode: m };
+    document.querySelectorAll('#listen-mode-tabs .seg-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.listenMode === m);
+    });
+    $('listen-pane-surah-range')?.classList.toggle('hidden', m !== 'surah_range');
+    $('listen-pane-surah-span')?.classList.toggle('hidden', m !== 'surah_span');
+    $('listen-pane-full-quran')?.classList.toggle('hidden', m !== 'full_quran');
+  }
+
+  function syncListenSingleSurahBounds(resetToFull = false) {
+    const sNum = Number($('listen-single-surah')?.value) || state.surah || 1;
+    const sInfo = surahsList.find((s) => s.number === sNum);
+    const maxA = sInfo ? sInfo.numberOfAyahs : 286;
+    const fromEl = $('listen-ayah-from');
+    const toEl = $('listen-ayah-to');
+    if (fromEl) {
+      fromEl.max = String(maxA);
+      if (resetToFull) fromEl.value = '1';
+      else fromEl.value = String(Math.max(1, Math.min(Number(fromEl.value) || 1, maxA)));
+    }
+    if (toEl) {
+      toEl.max = String(maxA);
+      if (resetToFull) toEl.value = String(maxA);
+      else toEl.value = String(Math.max(Number(fromEl?.value || 1), Math.min(Number(toEl.value) || maxA, maxA)));
+    }
+  }
+
+  function updateListenSpanSummary() {
+    const el = $('listen-span-summary');
+    if (!el) return;
+    const f = Number($('listen-span-from')?.value) || 81;
+    const t = Number($('listen-span-to')?.value) || 98;
+    const lo = Math.min(f, t);
+    const hi = Math.max(f, t);
+    const count = hi - lo + 1;
+    const fromName = formatSurahDisplayName(getSurahNameByNum(lo));
+    const toName = formatSurahDisplayName(getSurahNameByNum(hi));
+    el.textContent = count === 1
+      ? `سورة واحدة كاملة: ${fromName}`
+      : `${toArabicNum(count)} سورة متتالية: من ${fromName} حتى ${toName}`;
+  }
+
+  function setListenFullStart(val) {
+    const v = val === 'current' ? 'current' : 'fatihah';
+    state.listenPrefs = { ...DEFAULT_STATE.listenPrefs, ...(state.listenPrefs || {}), fullStart: v };
+    document.querySelectorAll('#listen-full-start-toggle .seg-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.fullStart === v);
+    });
+  }
+
+  function openListenSheet() {
+    const prefs = { ...DEFAULT_STATE.listenPrefs, ...(state.listenPrefs || {}) };
+    if ($('listen-reciter-select')) {
+      $('listen-reciter-select').value = prefs.reciter || state.reciter || 'yasser_hadr';
+    }
+    const targetSurah = prefs.surah || state.surah || 81;
+    if ($('listen-single-surah')) $('listen-single-surah').value = String(targetSurah);
+    if ($('listen-ayah-from')) $('listen-ayah-from').value = String(prefs.fromAyah || 1);
+    if ($('listen-ayah-to')) $('listen-ayah-to').value = String(prefs.toAyah || 29);
+    syncListenSingleSurahBounds(false);
+
+    if ($('listen-span-from')) $('listen-span-from').value = String(prefs.spanFrom || 81);
+    if ($('listen-span-to')) $('listen-span-to').value = String(prefs.spanTo || 98);
+    updateListenSpanSummary();
+
+    if ($('listen-speed-select')) $('listen-speed-select').value = String(prefs.speed || state.speed || 1);
+    if ($('listen-loop-select')) $('listen-loop-select').value = prefs.loop || 'once';
+    setListenFullStart(prefs.fullStart || 'fatihah');
+    setListenMode(prefs.mode || 'surah_range');
+
+    openSheet('listen-sheet');
+  }
+
+  function stepPureListen(delta) {
+    if (!isPureListening || !activeListenState) return;
+    const ls = activeListenState;
+    if (ls.isFullSurahReciter) {
+      const nextS = Math.max(0, Math.min(ls.surahList.length - 1, ls.surahIdx + delta));
+      runPureListenSession(ls.cfg, nextS, 0);
+      return;
+    }
+    let nextS = ls.surahIdx;
+    let nextA = ls.ayahIdx + delta;
+    if (nextA < 0) {
+      if (nextS > 0) {
+        nextS -= 1;
+        nextA = 0;
+      } else {
+        nextA = 0;
+      }
+    } else if (nextA >= ls.currentSurahAyahCount) {
+      if (nextS < ls.surahList.length - 1) {
+        nextS += 1;
+        nextA = 0;
+      } else {
+        nextA = Math.max(0, ls.currentSurahAyahCount - 1);
+      }
+    }
+    runPureListenSession(ls.cfg, nextS, nextA);
+  }
+
+  async function runPureListenSession(cfg, startSurahIdx = 0, startAyahIdx = 0) {
+    stopSession();
+
+    const surahList = [];
+    if (cfg.mode === 'surah_range') {
+      surahList.push(Number(cfg.surah) || 1);
+    } else if (cfg.mode === 'surah_span') {
+      const lo = Math.min(Number(cfg.spanFrom) || 81, Number(cfg.spanTo) || 98);
+      const hi = Math.max(Number(cfg.spanFrom) || 81, Number(cfg.spanTo) || 98);
+      for (let s = lo; s <= hi; s++) surahList.push(s);
+    } else {
+      const startS = cfg.fullStart === 'current' ? Math.max(1, Math.min(114, Number(state.surah) || 1)) : 1;
+      for (let s = startS; s <= 114; s++) surahList.push(s);
+    }
+
+    if (surahList.length === 0) return;
+
+    playToken += 1;
+    const token = playToken;
+    isPureListening = true;
+    isPlaying = true;
+    isPaused = false;
+    isSilencePhase = false;
+
+    const useFullSurah = isContinuousSurahReciter(cfg.reciter);
+    activeListenState = {
+      cfg,
+      isFullSurahReciter: useFullSurah,
+      surahList,
+      surahIdx: Math.max(0, Math.min(startSurahIdx, surahList.length - 1)),
+      ayahIdx: Math.max(0, startAyahIdx),
+      currentSurahAyahCount: 1,
+    };
+
+    $('open-listen-btn')?.classList.add('active');
+    $('full-surah-bar')?.classList.toggle('hidden', !useFullSurah);
+    $('prev-step-btn')?.classList.toggle('hidden', useFullSurah && surahList.length <= 1);
+    $('next-step-btn')?.classList.toggle('hidden', useFullSurah && surahList.length <= 1);
+    closeSheet('listen-sheet');
+    switchScreen('mushaf');
+    updateTransportButtons();
+
+    const reciterShort = getReciterDisplayName(cfg.reciter);
+    const scopeLabel =
+      cfg.mode === 'full_quran'
+        ? 'ختمة القرآن كاملاً (الفاتحة ← الناس)'
+        : cfg.mode === 'surah_span'
+        ? `${stripSurahPrefix(getSurahNameByNum(surahList[0]))} ← ${stripSurahPrefix(getSurahNameByNum(surahList[surahList.length - 1]))}`
+        : `${formatSurahDisplayName(getSurahNameByNum(surahList[0]))} (${toArabicNum(cfg.fromAyah)}–${toArabicNum(cfg.toAyah)})`;
+
+    let warshFallbackNotified = false;
+
+    try {
+      let curSIdx = activeListenState.surahIdx;
+      let curAIdx = activeListenState.ayahIdx;
+
+      do {
+        for (let si = curSIdx; si < surahList.length; si++) {
+          if (token !== playToken) return;
+          await waitWhilePaused(token);
+          if (token !== playToken) return;
+
+          const sNum = surahList[si];
+          activeListenState.surahIdx = si;
+          const sName = formatSurahDisplayName(getSurahNameByNum(sNum));
+
+          if (useFullSurah) {
+            const startPage = SURAH_START_PAGES[sNum - 1] || 1;
+            if (state.viewStyle === 'ornate' && startPage !== currentDisplayPage) {
+              renderOrnateMushafPage(startPage, startPage > currentDisplayPage ? 1 : -1);
+            }
+
+            let recKey = cfg.reciter;
+            if (recKey === 'shafei_warsh') {
+              if (SHAFEI_WARSH_MP3_SURAHS.has(sNum)) {
+                recKey = 'shafei_warsh_mp3';
+              } else {
+                recKey = 'husary_warsh';
+                if (!warshFallbackNotified) {
+                  warshFallbackNotified = true;
+                  showToast('تم تشغيل مصحف الحصري (ورش) تلقائياً للاستماع المتواصل لجميع السور');
+                }
+              }
+            }
+
+            const pill = $('phase-pill');
+            pill.className = 'phase-pill listening';
+            pill.textContent = 'استماع';
+            $('session-step-title').textContent = `${sName} · ${reciterShort}`;
+            $('session-step-detail').textContent =
+              surahList.length > 1
+                ? `${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
+                : `استماع متواصل للسورة كاملة · ${reciterShort}`;
+            $('session-progress-fill').classList.remove('silence-bar');
+
+            const url = getSurahAudioUrl(recKey, sNum);
+            const res = await playFullSurahMp3(url, Number(cfg.speed) || 1, token);
+            if (token !== playToken || res.aborted) return;
+          } else {
+            const sData = await getSurahData(sNum);
+            if (token !== playToken) return;
+
+            let ayahs = (sData.ayahs || []).map((a) => ({
+              surah: sData.number,
+              surahName: sData.name,
+              numberInSurah: a.numberInSurah,
+              page: a.page,
+            }));
+
+            if (cfg.mode === 'surah_range') {
+              const fA = Math.max(1, Number(cfg.fromAyah) || 1);
+              const tA = Math.max(fA, Math.min(Number(cfg.toAyah) || ayahs.length, ayahs.length));
+              ayahs = ayahs.filter((a) => a.numberInSurah >= fA && a.numberInSurah <= tA);
+            }
+
+            activeListenState.currentSurahAyahCount = ayahs.length;
+            const startAi = si === curSIdx ? Math.min(curAIdx, Math.max(0, ayahs.length - 1)) : 0;
+
+            for (let ai = startAi; ai < ayahs.length; ai++) {
+              if (token !== playToken) return;
+              await waitWhilePaused(token);
+              if (token !== playToken) return;
+
+              activeListenState.ayahIdx = ai;
+              const ayahObj = ayahs[ai];
+              const key = `${ayahObj.surah}:${ayahObj.numberInSurah}`;
+              highlightActiveAyah(key, [], ayahObj.page);
+
+              const nextAyah = ayahs[ai + 1];
+              if (nextAyah) prefetchAyahAudio(cfg.reciter, nextAyah.surah, nextAyah.numberInSurah);
+
+              const pill = $('phase-pill');
+              pill.className = 'phase-pill listening';
+              pill.textContent = 'استماع';
+              $('session-step-title').textContent = `${sName} · آية ${toArabicNum(ayahObj.numberInSurah)} — ${reciterShort}`;
+              $('session-step-detail').textContent =
+                surahList.length > 1
+                  ? `${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
+                  : `استماع متواصل: آية ${toArabicNum(ayahObj.numberInSurah)} من ${toArabicNum(ayahs[ayahs.length - 1].numberInSurah)}`;
+
+              const pct = ((si + (ai + 1) / Math.max(1, ayahs.length)) / surahList.length) * 100;
+              $('session-progress-fill').classList.remove('silence-bar');
+              $('session-progress-fill').style.width = `${Math.min(100, pct).toFixed(1)}%`;
+
+              const res = await playSingleAyahAudio(ayahObj, token, cfg.reciter, cfg.speed);
+              if (token !== playToken || res.aborted) return;
+            }
+          }
+        }
+        curSIdx = 0;
+        curAIdx = 0;
+      } while (cfg.loop === 'loop' && token === playToken);
+
+      if (token === playToken) {
+        stopSession(true, 'بارك الله فيك! أتممت ورد الاستماع المتواصل');
+        showToast('تم إتمام الاستماع المتواصل بنجاح ✨');
+      }
+    } catch (err) {
+      if (token === playToken) {
+        showToast(err.message || 'تعذر تشغيل الاستماع المتواصل، تأكد من الاتصال بالإنترنت');
+        stopSession();
+      }
+    }
+  }
+
+  // ==================== SESSION RUNNER (MEMORIZATION LINKING) ====================
   async function runSessionFrom(stepIdx) {
     if (sessionPlan.length === 0) return;
 
@@ -5741,11 +6563,15 @@ button {
     cancelAnimationFrame(silenceRafId);
     clearTimeout(silenceTimerId);
 
+    isPureListening = false;
+    activeListenState = null;
+    $('open-listen-btn')?.classList.remove('active');
+
     isPlaying = true;
     isPaused = false;
     isSilencePhase = false;
     currentStepIdx = Math.max(0, Math.min(stepIdx, sessionPlan.length - 1));
-    updateTransportButtons();
+    updateReciterUI();
 
     if (isContinuousSurahReciter(state.reciter)) {
       const sNum = currentAyahs[0]?.surah || state.surah;
@@ -5840,7 +6666,7 @@ button {
     }
   }
 
-  function stopSession(completed = false) {
+  function stopSession(completed = false, completedTitle = '') {
     playToken += 1;
     cancelAnimationFrame(silenceRafId);
     clearTimeout(silenceTimerId);
@@ -5848,19 +6674,24 @@ button {
     isPlaying = false;
     isPaused = false;
     isSilencePhase = false;
+    isPureListening = false;
+    activeListenState = null;
+    $('open-listen-btn')?.classList.remove('active');
     activeAyahKey = null;
     activeGroupKeys = new Set();
     highlightActiveAyah(null, []);
     refreshPauseBlur();
-    updateTransportButtons();
+    updateReciterUI();
     renderPlanDrawer();
 
     if (completed) {
       const pill = $('phase-pill');
       pill.className = 'phase-pill listening';
       pill.textContent = 'اكتملت';
-      $('session-step-title').textContent = 'بارك الله فيك! أتممت التربيط';
-      $('session-step-detail').textContent = 'أضف المقطع للمراجعة المتباعدة لتثبيت حفظك';
+      $('session-step-title').textContent = completedTitle || 'بارك الله فيك! أتممت التربيط';
+      $('session-step-detail').textContent = completedTitle
+        ? 'اضغط «استماع» لاختيار سورة أو ختمة جديدة'
+        : 'أضف المقطع للمراجعة المتباعدة لتثبيت حفظك';
       $('session-progress-fill').style.width = '100%';
     } else {
       updateSessionHeaderIdle();
@@ -5911,20 +6742,28 @@ button {
     document.querySelectorAll('.reciter-card').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.reciter === state.reciter);
     });
-    const isFull = isContinuousSurahReciter(state.reciter);
+    const isFull = isPureListening
+      ? Boolean(activeListenState?.isFullSurahReciter)
+      : isContinuousSurahReciter(state.reciter);
     const sNum = currentAyahs[0]?.surah || state.surah;
-    const isWarshYt = state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum);
+    const isWarshYt = !isPureListening && state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum);
 
-    if ($('linking-settings-section')) $('linking-settings-section').style.opacity = isFull ? '0.55' : '1';
+    if ($('linking-settings-section')) $('linking-settings-section').style.opacity = isContinuousSurahReciter(state.reciter) ? '0.55' : '1';
     $('full-surah-bar')?.classList.toggle('hidden', !isFull || isWarshYt);
-    $('prev-step-btn')?.classList.toggle('hidden', isFull);
-    $('next-step-btn')?.classList.toggle('hidden', isFull);
+    const hideStepArrows = isPureListening
+      ? (isFull && (activeListenState?.surahList?.length || 0) <= 1)
+      : isFull;
+    $('prev-step-btn')?.classList.toggle('hidden', hideStepArrows);
+    $('next-step-btn')?.classList.toggle('hidden', hideStepArrows);
     renderWarshPanel();
     updateTransportButtons();
   }
 
   audioEl.addEventListener('timeupdate', () => {
-    if (!isContinuousSurahReciter(state.reciter)) return;
+    const showFullSeek = isPureListening
+      ? Boolean(activeListenState?.isFullSurahReciter)
+      : isContinuousSurahReciter(state.reciter);
+    if (!showFullSeek) return;
     $('full-time-current').textContent = formatTime(audioEl.currentTime);
     if (audioEl.duration) {
       $('full-time-total').textContent = formatTime(audioEl.duration);
@@ -6320,7 +7159,8 @@ button {
       btn.addEventListener('click', () => switchScreen(btn.dataset.goScreen));
     });
 
-    // Top bar actions (including 1-Tap Tajweed Toggle!)
+    // Top bar actions (Pure Listening + 1-Tap Tajweed Toggle!)
+    $('open-listen-btn')?.addEventListener('click', () => openListenSheet());
     $('tajweed-toggle-btn')?.addEventListener('click', () => toggleTajweed());
     $('tajweed-sheet-checkbox')?.addEventListener('change', (e) => toggleTajweed(Boolean(e.target.checked)));
 
@@ -6338,6 +7178,42 @@ button {
     $('theme-toggle')?.addEventListener('click', () => {
       applyTheme(state.theme === 'light' ? 'dark' : 'light');
       persistState();
+    });
+
+    // Pure Listening Sheet controls (استماع متواصل مستقل عن التحفيظ)
+    $('listen-mode-tabs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-tab');
+      if (btn) setListenMode(btn.dataset.listenMode);
+    });
+    $('listen-single-surah')?.addEventListener('change', () => syncListenSingleSurahBounds(true));
+    $('listen-whole-surah-btn')?.addEventListener('click', () => syncListenSingleSurahBounds(true));
+    $('listen-ayah-from')?.addEventListener('change', () => syncListenSingleSurahBounds(false));
+    $('listen-ayah-to')?.addEventListener('change', () => syncListenSingleSurahBounds(false));
+    $('listen-span-from')?.addEventListener('change', () => updateListenSpanSummary());
+    $('listen-span-to')?.addEventListener('change', () => updateListenSpanSummary());
+    $('listen-full-start-toggle')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (btn) setListenFullStart(btn.dataset.fullStart);
+    });
+    $('start-pure-listen-btn')?.addEventListener('click', () => {
+      const activeModeBtn = document.querySelector('#listen-mode-tabs .seg-tab.active');
+      const activeFullBtn = document.querySelector('#listen-full-start-toggle .seg-btn.active');
+      const cfg = {
+        mode: activeModeBtn?.dataset.listenMode || 'surah_range',
+        reciter: $('listen-reciter-select')?.value || state.reciter || 'yasser_hadr',
+        surah: Number($('listen-single-surah')?.value) || state.surah || 81,
+        fromAyah: Math.max(1, Number($('listen-ayah-from')?.value) || 1),
+        toAyah: Math.max(1, Number($('listen-ayah-to')?.value) || 1),
+        spanFrom: Number($('listen-span-from')?.value) || 81,
+        spanTo: Number($('listen-span-to')?.value) || 98,
+        fullStart: activeFullBtn?.dataset.fullStart || 'fatihah',
+        speed: Number($('listen-speed-select')?.value) || 1,
+        loop: $('listen-loop-select')?.value || 'once',
+      };
+      if (cfg.toAyah < cfg.fromAyah) cfg.toAyah = cfg.fromAyah;
+      state.listenPrefs = cfg;
+      persistState();
+      runPureListenSession(cfg, 0, 0);
     });
 
     // Back from text masking view to Mushaf image
@@ -6378,6 +7254,7 @@ button {
 
     // Close sheets on backdrop click or close button
     [
+      ['listen-sheet', 'close-listen-sheet'],
       ['index-sheet', 'close-index-sheet'],
       ['appearance-sheet', 'close-appearance-sheet'],
       ['ayah-modal', 'close-ayah-modal'],
@@ -6594,8 +7471,14 @@ button {
     // Audio transport buttons
     $('play-pause-btn')?.addEventListener('click', togglePlayPause);
     $('stop-reset-btn')?.addEventListener('click', () => { currentStepIdx = 0; stopSession(); });
-    $('prev-step-btn')?.addEventListener('click', () => { if (sessionPlan.length > 0) runSessionFrom(Math.max(0, currentStepIdx - 1)); });
-    $('next-step-btn')?.addEventListener('click', () => { if (sessionPlan.length > 0) runSessionFrom(Math.min(sessionPlan.length - 1, currentStepIdx + 1)); });
+    $('prev-step-btn')?.addEventListener('click', () => {
+      if (isPureListening) { stepPureListen(-1); return; }
+      if (sessionPlan.length > 0) runSessionFrom(Math.max(0, currentStepIdx - 1));
+    });
+    $('next-step-btn')?.addEventListener('click', () => {
+      if (isPureListening) { stepPureListen(1); return; }
+      if (sessionPlan.length > 0) runSessionFrom(Math.min(sessionPlan.length - 1, currentStepIdx + 1));
+    });
     $('full-seek-slider')?.addEventListener('input', (e) => {
       if (audioEl.duration) audioEl.currentTime = (Number(e.target.value) / 1000) * audioEl.duration;
     });
