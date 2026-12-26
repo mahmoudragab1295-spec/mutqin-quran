@@ -3097,7 +3097,7 @@ button, input, select {
 
   async function getPageData(pageNum) {
     if (pageCache.has(pageNum)) return pageCache.get(pageNum);
-    const res = await fetch(`/api/page/${pageNum}`);
+    const res = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
     const json = await res.json();
     pageCache.set(pageNum, json.data);
     return json.data;
