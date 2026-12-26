@@ -3304,10 +3304,10 @@ button, input, select {
 
       contentEl.innerHTML = entries
         .map((e) => {
-          // Strip unsafe tags while preserving clean <p> formatting from Wahidi dataset
+          // Strip unsafe tags while preserving clean <p> and <br> formatting
           const safeBody = isWahidi
-            ? e.text.replace(/<(?!\/?p\b)[^>]+>/gi, '')
-            : `<p>${escapeHtml(e.text)}</p>`;
+            ? e.text.replace(/<(?!\/?(?:p|br)\b)[^>]+>/gi, '')
+            : `<p>${escapeHtml(e.text).replace(/&lt;br\s*\/?&gt;/gi, '<br>')}</p>`;
           return `
             <div class="margin-entry">
               <div class="margin-entry-head">
