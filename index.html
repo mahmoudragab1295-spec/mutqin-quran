@@ -295,6 +295,41 @@ button {
   justify-content: center;
   overflow: hidden;
   touch-action: pan-y;
+  background: var(--bg-page);
+}
+
+/* Native Wahy-style subtle running page header (Surah on right, Juz on left) */
+.mushaf-page-running-head {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 16px 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.running-surah {
+  font-family: var(--font-quran);
+  font-size: 0.96rem;
+  color: var(--emerald);
+}
+
+.running-juz {
+  font-size: 0.76rem;
+  color: var(--gold);
+}
+
+.mobile-app.hud-hidden .mushaf-page-running-head {
+  padding-top: calc(10px + var(--safe-top));
+}
+
+.mobile-app.hud-hidden .mushaf-mini-footer {
+  padding-bottom: calc(8px + var(--safe-bottom));
 }
 
 .mushaf-swipe-track {
@@ -304,7 +339,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 4px 2px;
+  padding: 0;
   will-change: transform, opacity;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
@@ -319,50 +354,50 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
 }
 
 .kfqc-svg-canvas.zoomed {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
   align-items: flex-start;
   justify-content: flex-start;
 }
 
-/* Printed Dar Al-Fajr scan fits cleanly edge-to-edge without any cut-off */
+/* Optional Dar Al-Fajr scan — also seamless edge-to-edge without PDF box look */
 .dar-alfajr-img {
   display: block;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 0;
+  box-shadow: none;
   pointer-events: none;
-  background: #FFFDF8;
+  background: transparent;
 }
 
 [data-theme="dark"] .dar-alfajr-img {
   filter: brightness(0.88) contrast(1.04);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* KFQC Vector SVG */
+/* Seamless Full-Bleed Native Phone Vector Mushaf (Wahy style — ZERO PDF card!) */
 .kfqc-svg-canvas svg {
   display: block;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: 100%;
-  background: #FFFDF8;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-  padding: 6px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 2px;
 }
 
 [data-theme="dark"] .kfqc-svg-canvas svg {
-  background: #141C19;
-  filter: invert(0.92) hue-rotate(180deg);
+  background: transparent;
+  filter: invert(0.91) hue-rotate(180deg);
 }
 
 .ayahPolygon {
@@ -383,7 +418,7 @@ button {
 /* Subtle page number footer under Mushaf */
 .mushaf-mini-footer {
   flex-shrink: 0;
-  padding: 2px 0 4px;
+  padding: 0 0 4px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1117,6 +1152,8 @@ button {
   background: var(--surface);
   color: var(--ink-muted);
   border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .reciter-tag.emerald {
@@ -2126,12 +2163,12 @@ button {
 
 .toast {
   position: fixed;
-  bottom: calc(var(--bnav-h) + 64px + var(--safe-bottom));
+  top: calc(var(--topbar-h) + 10px + var(--safe-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 200;
   max-width: 90vw;
-  background: rgba(20, 32, 26, 0.94);
+  background: rgba(17, 94, 67, 0.95);
   color: #FFFFFF;
   font-size: 0.84rem;
   font-weight: 700;
@@ -2157,6 +2194,165 @@ button {
     max-width: 760px;
     margin: 0 auto;
   }
+}
+
+/* ==========================================================================
+   RECITER DROPDOWN CURTAIN (ستارة منسدلة لاختيار القارئ)
+   ========================================================================== */
+.reciter-dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.reciter-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--emerald-soft);
+  border: 1.5px solid var(--emerald);
+  text-align: right;
+  transition: background 0.15s ease;
+}
+
+.reciter-trigger-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reciter-trigger-info strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.reciter-trigger-info span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.dropdown-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--emerald);
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reciter-dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.reciter-curtain-menu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.25s ease;
+}
+
+.reciter-dropdown.open .reciter-curtain-menu {
+  max-height: 820px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+/* Quick Reciter Curtain directly on Mushaf screen above Mini Audio Dock */
+.mini-curtain-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--emerald);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+#screen-linking .screen-scroll-body {
+  padding-bottom: 84px;
+}
+
+.quick-reciter-curtain {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 72px;
+  z-index: 45;
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 58dvh;
+  animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curtain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--emerald);
+  background: var(--surface-soft);
+}
+
+.curtain-list {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.curtain-reciter-item {
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.curtain-reciter-item.active {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.curtain-reciter-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.curtain-reciter-left strong {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.curtain-reciter-left span {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.mobile-app.hud-hidden .quick-reciter-curtain {
+  display: none !important;
 }
 
 </style>
@@ -2211,8 +2407,13 @@ button {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
-        <!-- Mode A: Printed / Vector Mushaf Page (Swipeable!) -->
+        <!-- Mode A: Full-Bleed Native Phone Mushaf Page (Swipeable!) -->
         <div class="ornate-svg-stage" id="ornate-svg-stage">
+          <!-- Subtle native Mushaf running header (always visible like a real phone Mushaf!) -->
+          <div class="mushaf-page-running-head" id="mushaf-running-head">
+            <span class="running-surah" id="running-surah-name">سُورَةُ ٱلْمُلْكِ</span>
+            <span class="running-juz" id="running-juz-name">الجزء ٢٩</span>
+          </div>
           <div class="mushaf-swipe-track" id="mushaf-swipe-track">
             <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
               <div class="loading-state">جاري تحميل صفحة المصحف...</div>
@@ -2240,6 +2441,15 @@ button {
         </div>
       </div>
 
+      <!-- Quick Reciter Curtain Dropdown right above the Mini Audio Bar -->
+      <div class="quick-reciter-curtain hidden" id="quick-reciter-curtain">
+        <div class="curtain-head">
+          <span>اختر القارئ والمصحف</span>
+          <button class="icon-btn sm" id="close-quick-curtain-btn" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="curtain-list" id="quick-reciter-list"></div>
+      </div>
+
       <!-- Compact Floating Audio Mini-Bar (Wahy Style — right above Bottom Nav) -->
       <div class="mini-audio-dock" id="mini-audio-dock">
         <div class="mini-progress-track">
@@ -2251,10 +2461,11 @@ button {
             <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </button>
 
-          <button class="mini-audio-info" id="mini-audio-info-btn" title="إعدادات القارئ والتربيط">
+          <button class="mini-audio-info" id="mini-audio-info-btn" title="اضغط لاختيار القارئ من القائمة المنسدلة">
             <div class="mini-audio-top">
               <span class="phase-pill idle" id="phase-pill">جاهز</span>
               <strong class="mini-audio-title" id="session-step-title">الشيخ ياسر سلامة (حدر)</strong>
+              <svg class="mini-curtain-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
             <span class="mini-audio-sub" id="session-step-detail">اضغط تشغيل لبدء التربيط التراكمي</span>
           </button>
@@ -2300,60 +2511,89 @@ button {
         <!-- Warsh Stream Panel (appears cleanly here when Sheikh Ahmed Al-Shafi'i Warsh is chosen) -->
         <div class="warsh-stream-panel hidden" id="warsh-stream-panel"></div>
 
-        <!-- Group 1: Reciter Picker -->
+        <!-- Group 1: Reciter Dropdown Curtain (ستارة منسدلة لاختيار القارئ) -->
         <div class="app-card">
           <div class="card-section-head">
             <h3>القارئ والمصحف</h3>
-            <span class="muted-text sm" id="selected-reciter-badge">ياسر سلامة حدر</span>
+            <span class="muted-text sm">اضغط لاختيار الشيخ</span>
           </div>
-          <div class="reciter-cards" id="reciter-cards">
-            <button class="reciter-card" data-reciter="shafei_hafs" id="reciter-shafei-hafs">
-              <div class="reciter-head">
-                <span class="reciter-name">الشيخ أحمد الشافعي</span>
-                <span class="reciter-tag emerald">حفص · ١١٤ سورة</span>
+
+          <div class="reciter-dropdown" id="reciter-dropdown">
+            <button class="reciter-dropdown-trigger" id="reciter-dropdown-trigger" type="button" aria-expanded="false">
+              <div class="reciter-trigger-info">
+                <strong id="selected-reciter-name">الشيخ ياسر سلامة</strong>
+                <span id="selected-reciter-badge">مصحف الحدر · آية بآية</span>
               </div>
-              <span class="reciter-sub">المصحف المرتل الكامل برواية حفص عن عاصم</span>
+              <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
 
-            <button class="reciter-card" data-reciter="shafei_warsh" id="reciter-shafei-warsh">
-              <div class="reciter-head">
-                <span class="reciter-name">الشيخ أحمد الشافعي</span>
-                <span class="reciter-tag gold">ورش عن نافع</span>
-              </div>
-              <span class="reciter-sub">مصحف ورش بتوسط البدل (البقرة–الدخان + الصف والجمعة)</span>
-            </button>
+            <div class="reciter-curtain-menu" id="reciter-curtain-menu">
+              <div class="reciter-cards" id="reciter-cards">
+                <button class="reciter-card" data-reciter="minshawi_mujawwad" id="reciter-minshawi-mujawwad">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ محمد صديق المنشاوي</span>
+                    <span class="reciter-tag gold">مجود · فائق 192k</span>
+                  </div>
+                  <span class="reciter-sub">المصحف المجود بجودة استوديو فائقة · يدعم التربيط والتكرار</span>
+                </button>
 
-            <button class="reciter-card active" data-reciter="yasser_hadr" id="reciter-yasser-hadr">
-              <div class="reciter-head">
-                <span class="reciter-name">الشيخ ياسر سلامة</span>
-                <span class="reciter-tag gold">مصحف الحدر</span>
-              </div>
-              <span class="reciter-sub">حدر سريع آية بآية · مثالي للتربيط التراكمي</span>
-            </button>
+                <button class="reciter-card" data-reciter="abdulbasit_mujawwad" id="reciter-abdulbasit-mujawwad">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ عبد الباسط عبد الصمد</span>
+                    <span class="reciter-tag gold">مجود · عالي 128k</span>
+                  </div>
+                  <span class="reciter-sub">المصحف المجود بجودة عالية · يدعم التربيط والتكرار</span>
+                </button>
 
-            <button class="reciter-card" data-reciter="yasser_hadr_full" id="reciter-yasser-full">
-              <div class="reciter-head">
-                <span class="reciter-name">ياسر سلامة (متواصل)</span>
-                <span class="reciter-tag gold">حدر كامل</span>
-              </div>
-              <span class="reciter-sub">السورة كاملة متصلة بلا فواصل للمراجعة السريعة</span>
-            </button>
+                <button class="reciter-card active" data-reciter="yasser_hadr" id="reciter-yasser-hadr">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ ياسر سلامة</span>
+                    <span class="reciter-tag emerald">مصحف الحدر</span>
+                  </div>
+                  <span class="reciter-sub">حدر سريع آية بآية · مثالي للتربيط التراكمي</span>
+                </button>
 
-            <button class="reciter-card" data-reciter="banna_murattal" id="reciter-banna-murattal">
-              <div class="reciter-head">
-                <span class="reciter-name">الشيخ محمود علي البنا</span>
-                <span class="reciter-tag emerald">مرتل آية بآية</span>
-              </div>
-              <span class="reciter-sub">ترتيل خاشع متقن للتربيط التكراري والتثبيت</span>
-            </button>
+                <button class="reciter-card" data-reciter="yasser_hadr_full" id="reciter-yasser-full">
+                  <div class="reciter-head">
+                    <span class="reciter-name">ياسر سلامة (متواصل)</span>
+                    <span class="reciter-tag">حدر كامل</span>
+                  </div>
+                  <span class="reciter-sub">السورة كاملة متصلة بلا فواصل للمراجعة السريعة</span>
+                </button>
 
-            <button class="reciter-card" data-reciter="banna_mujawwad" id="reciter-banna-mujawwad">
-              <div class="reciter-head">
-                <span class="reciter-name">الشيخ محمود علي البنا</span>
-                <span class="reciter-tag">مجود</span>
+                <button class="reciter-card" data-reciter="banna_murattal" id="reciter-banna-murattal">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ محمود علي البنا</span>
+                    <span class="reciter-tag emerald">مرتل آية بآية</span>
+                  </div>
+                  <span class="reciter-sub">ترتيل خاشع متقن للتربيط التكراري والتثبيت</span>
+                </button>
+
+                <button class="reciter-card" data-reciter="banna_mujawwad" id="reciter-banna-mujawwad">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ محمود علي البنا</span>
+                    <span class="reciter-tag">مجود (مزامنة)</span>
+                  </div>
+                  <span class="reciter-sub">المصحف المجود بمزامنة دقيقة على مستوى الآيات</span>
+                </button>
+
+                <button class="reciter-card" data-reciter="shafei_hafs" id="reciter-shafei-hafs">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ أحمد الشافعي</span>
+                    <span class="reciter-tag emerald">حفص · ١١٤ سورة</span>
+                  </div>
+                  <span class="reciter-sub">المصحف المرتل الكامل برواية حفص عن عاصم</span>
+                </button>
+
+                <button class="reciter-card" data-reciter="shafei_warsh" id="reciter-shafei-warsh">
+                  <div class="reciter-head">
+                    <span class="reciter-name">الشيخ أحمد الشافعي</span>
+                    <span class="reciter-tag gold">ورش عن نافع</span>
+                  </div>
+                  <span class="reciter-sub">مصحف ورش بتوسط البدل (البقرة–الدخان + الصف والجمعة)</span>
+                </button>
               </div>
-              <span class="reciter-sub">المصحف المجود بمزامنة دقيقة على مستوى الآيات</span>
-            </button>
+            </div>
           </div>
         </div>
 
@@ -2721,17 +2961,17 @@ button {
         <div class="sheet-group">
           <label class="sheet-label">طبعة ورسم المصحف</label>
           <div class="edition-picker">
-            <button class="riwaya-btn active" data-edition="dar_alfajr" id="ed-dar-alfajr-btn">
-              <strong>دار الفجر الإسلامي</strong>
-              <span>التفصيل الموضوعي بالتدرج اللوني</span>
-            </button>
-            <button class="riwaya-btn" data-edition="hafs" id="ed-hafs-btn">
-              <strong>مصحف المدينة (حفص)</strong>
-              <span>رسم مجمع الملك فهد التفاعلي</span>
+            <button class="riwaya-btn active" data-edition="hafs" id="ed-hafs-btn">
+              <strong>مصحف المدينة (حفص — الافتراضي)</strong>
+              <span>صفحة هاتف أصلية بملء الشاشة · خط فائق الوضوح وآيات تفاعلية</span>
             </button>
             <button class="riwaya-btn" data-edition="warsh" id="ed-warsh-btn">
-              <strong>مصحف المدينة (ورش)</strong>
-              <span>رواية ورش عن نافع التفاعلي</span>
+              <strong>مصحف المدينة (ورش عن نافع)</strong>
+              <span>صفحة هاتف أصلية بملء الشاشة · رواية ورش التفاعلية</span>
+            </button>
+            <button class="riwaya-btn" data-edition="dar_alfajr" id="ed-dar-alfajr-btn">
+              <strong>طبعة دار الفجر (التفصيل الموضوعي)</strong>
+              <span>الطبعة المصورة بالتدرج اللوني وبهامشها التبيان</span>
             </button>
           </div>
         </div>
@@ -2946,6 +3186,8 @@ button {
   function getAyahAudioUrl(reciter, surah, ayah) {
     if (IS_LOCAL_SERVER) return `/api/audio/ayah/${reciter}/${surah}/${ayah}`;
     const code = `${pad3(surah)}${pad3(ayah)}`;
+    if (reciter === 'minshawi_mujawwad') return `https://everyayah.com/data/Minshawy_Mujawwad_192kbps/${code}.mp3`;
+    if (reciter === 'abdulbasit_mujawwad') return `https://everyayah.com/data/Abdul_Basit_Mujawwad_128kbps/${code}.mp3`;
     if (reciter === 'banna_murattal') return `https://everyayah.com/data/mahmoud_ali_al_banna_32kbps/${code}.mp3`;
     return `https://everyayah.com/data/Yaser_Salamah_128kbps/${code}.mp3`;
   }
@@ -2966,12 +3208,24 @@ button {
     return `https://tafsir.app/scans/m-mawdou/${pageNum - 1}.jpg`;
   }
 
+  const RECITERS_CATALOG = [
+    { id: 'minshawi_mujawwad', name: 'الشيخ محمد صديق المنشاوي', short: 'المنشاوي (مجود)', badge: 'مجود · جودة فائقة 192k', sub: 'المصحف المجود بجودة استوديو · يدعم التربيط والتكرار', tagCls: 'gold' },
+    { id: 'abdulbasit_mujawwad', name: 'الشيخ عبد الباسط عبد الصمد', short: 'عبد الباسط (مجود)', badge: 'مجود · جودة عالية 128k', sub: 'المصحف المجود بجودة عالية · يدعم التربيط والتكرار', tagCls: 'gold' },
+    { id: 'yasser_hadr', name: 'الشيخ ياسر سلامة', short: 'ياسر سلامة (حدر)', badge: 'مصحف الحدر · آية بآية', sub: 'حدر سريع آية بآية · مثالي للتربيط التراكمي', tagCls: 'emerald' },
+    { id: 'yasser_hadr_full', name: 'الشيخ ياسر سلامة (متواصل)', short: 'ياسر سلامة (متواصل)', badge: 'حدر كامل متصل', sub: 'السورة كاملة متصلة بلا فواصل للمراجعة السريعة', tagCls: '' },
+    { id: 'banna_murattal', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مرتل)', badge: 'مرتل آية بآية', sub: 'ترتيل خاشع متقن للتربيط التكراري والتثبيت', tagCls: 'emerald' },
+    { id: 'banna_mujawwad', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مجود)', badge: 'مجود (مزامنة آيات)', sub: 'المصحف المجود بمزامنة دقيقة على مستوى الآيات', tagCls: '' },
+    { id: 'shafei_hafs', name: 'الشيخ أحمد الشافعي', short: 'أحمد الشافعي (حفص)', badge: 'حفص · ١١٤ سورة', sub: 'المصحف المرتل الكامل برواية حفص عن عاصم', tagCls: 'emerald' },
+    { id: 'shafei_warsh', name: 'الشيخ أحمد الشافعي', short: 'أحمد الشافعي (ورش)', badge: 'ورش عن نافع', sub: 'مصحف ورش بتوسط البدل (البقرة–الدخان + الصف والجمعة)', tagCls: 'gold' },
+  ];
+
   // ==================== PERSISTENT USER STATE ====================
   const STORAGE_KEY = 'mutqin_quran_state_v3';
   const DEFAULT_STATE = {
     theme: 'light',
-    mushafEdition: 'dar_alfajr', // 'dar_alfajr' | 'hafs' | 'warsh'
+    mushafEdition: 'hafs', // 'hafs' (full-bleed native phone Mushaf) | 'warsh' | 'dar_alfajr'
     riwaya: 'hafs',
+    migratedV41: true,
     marginTab: 'wahidi', // 'wahidi' | 'maany' | 'ayahs'
     zoomPct: 100,
     reciter: 'yasser_hadr',
@@ -3066,17 +3320,24 @@ button {
     }
 
     const chosen = localData || serverData || {};
+    const needsV41Migration = !chosen.migratedV41;
+    const ed = needsV41Migration
+      ? (chosen.mushafEdition === 'warsh' ? 'warsh' : 'hafs')
+      : (chosen.mushafEdition || 'hafs');
+
     state = {
       ...DEFAULT_STATE,
       ...chosen,
-      mushafEdition: chosen.mushafEdition || 'dar_alfajr',
+      mushafEdition: ed,
+      migratedV41: true,
       viewStyle: chosen.viewStyle || 'ornate',
-      riwaya: chosen.mushafEdition === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
+      riwaya: ed === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
       marginTab: chosen.marginTab || 'wahidi',
       zoomPct: Number(chosen.zoomPct) || 100,
       heatmap: { ...(serverData?.heatmap || {}), ...(localData?.heatmap || {}) },
       srs: Array.isArray(chosen.srs) ? chosen.srs : [],
     };
+    if (needsV41Migration) persistState();
   }
 
   // ==================== TOAST & THEME ====================
@@ -3269,7 +3530,7 @@ button {
 
   function closeAllSheets() {
     let closed = false;
-    ['index-sheet', 'appearance-sheet', 'ayah-modal', 'add-srs-modal', 'srs-review-modal'].forEach((id) => {
+    ['quick-reciter-curtain', 'index-sheet', 'appearance-sheet', 'ayah-modal', 'add-srs-modal', 'srs-review-modal'].forEach((id) => {
       const el = $(id);
       if (el && !el.classList.contains('hidden')) {
         el.classList.add('hidden');
@@ -3419,10 +3680,10 @@ button {
   }
 
   function updateEditionShortLabel() {
-    const ed = state.mushafEdition || 'dar_alfajr';
+    const ed = state.mushafEdition || 'hafs';
     const shortEl = $('mushaf-edition-short');
     if (!shortEl) return;
-    shortEl.textContent = ed === 'warsh' ? 'ورش' : ed === 'hafs' ? 'حفص' : 'دار الفجر';
+    shortEl.textContent = ed === 'warsh' ? 'ورش' : ed === 'dar_alfajr' ? 'دار الفجر' : 'حفص';
   }
 
   let svgRenderToken = 0;
@@ -3432,10 +3693,11 @@ button {
 
     const canvas = $('kfqc-svg-canvas');
     const track = $('mushaf-swipe-track');
-    const ed = state.mushafEdition || 'dar_alfajr';
+    const ed = state.mushafEdition || 'hafs';
 
     $('page-medallion').textContent = `﴿ ${toArabicNum(currentDisplayPage)} ﴾`;
     $('mushaf-page-badge').textContent = `ص ${toArabicNum(currentDisplayPage)}`;
+    $('mushaf-running-head')?.classList.toggle('hidden', ed === 'dar_alfajr');
     updateEditionShortLabel();
 
     // Slide entrance animation when turning page by swipe/button
@@ -3450,14 +3712,17 @@ button {
       });
     }
 
-    // Update top header metadata from page data if needed
+    // Update top header & native running page header from page data
     getPageData(currentDisplayPage).then((pd) => {
       if (token !== svgRenderToken || !pd?.ayahs?.length) return;
       const first = pd.ayahs[0];
       const last = pd.ayahs[pd.ayahs.length - 1];
       const title = first.surah.name === last.surah.name ? first.surah.name : `${first.surah.name} — ${last.surah.name}`;
+      const juzLabel = `الجزء ${toArabicNum(first.juz || 1)}`;
       $('mushaf-surah-name').textContent = title;
-      $('mushaf-juz-badge').textContent = `الجزء ${toArabicNum(first.juz || 1)}`;
+      $('mushaf-juz-badge').textContent = juzLabel;
+      if ($('running-surah-name')) $('running-surah-name').textContent = title;
+      if ($('running-juz-name')) $('running-juz-name').textContent = juzLabel;
       const marginInd = $('margin-page-indicator');
       if (marginInd) marginInd.textContent = `صفحة ${toArabicNum(currentDisplayPage)} · ${title}`;
     }).catch(() => {});
@@ -3493,7 +3758,7 @@ button {
       return;
     }
 
-    // KFQC Vector SVG (Hafs or Warsh)
+    // KFQC Vector SVG (Hafs or Warsh) — Full-bleed native phone screen Mushaf!
     const riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
     canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف...</div>';
 
@@ -3506,23 +3771,33 @@ button {
       if (svgEl) {
         svgEl.removeAttribute('width');
         svgEl.removeAttribute('height');
+        svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        // Tighten viewBox to actual calligraphy bounds so Quran fills full phone width cleanly!
+        try {
+          const bb = svgEl.getBBox();
+          if (bb && bb.width > 50 && bb.height > 50) {
+            const padX = 6;
+            const padY = 8;
+            svgEl.setAttribute(
+              'viewBox',
+              `${(bb.x - padX).toFixed(1)} ${(bb.y - padY).toFixed(1)} ${(bb.width + padX * 2).toFixed(1)} ${(bb.height + padY * 2).toFixed(1)}`
+            );
+          }
+        } catch (_) {}
         applyZoomToCanvas();
         applySvgPolygonStates();
 
-        svgEl.addEventListener('click', async (e) => {
-          const poly = e.target.closest('.ayahPolygon');
-          if (!poly) return;
-          e.stopPropagation();
+        let longPressTimer = null;
+        let longPressed = false;
+        const openPolyAyah = async (poly) => {
           const sNum = Number(poly.getAttribute('surah'));
           const aNum = Number(poly.getAttribute('ayah'));
           if (!sNum || !aNum) return;
           const key = `${sNum}:${aNum}`;
-
           if ($('quick-rate-mode')?.checked) {
             cycleAyahRating(key);
             return;
           }
-
           try {
             const sData = await getSurahData(sNum);
             const raw = sData.ayahs.find((x) => x.numberInSurah === aNum) || sData.ayahs[0];
@@ -3533,6 +3808,40 @@ button {
               text: raw ? cleanAyahText(raw.text, sNum, aNum) : `آية ${toArabicNum(aNum)}`,
             });
           } catch (_) {}
+        };
+
+        const startLongPress = (target) => {
+          const poly = target.closest('.ayahPolygon');
+          if (!poly) return;
+          longPressed = false;
+          clearTimeout(longPressTimer);
+          longPressTimer = setTimeout(() => {
+            longPressed = true;
+            openPolyAyah(poly);
+          }, 420);
+        };
+        const cancelLongPress = () => clearTimeout(longPressTimer);
+
+        svgEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) startLongPress(e.target); }, { passive: true });
+        svgEl.addEventListener('touchmove', cancelLongPress, { passive: true });
+        svgEl.addEventListener('touchend', cancelLongPress, { passive: true });
+        svgEl.addEventListener('touchcancel', cancelLongPress, { passive: true });
+
+        svgEl.addEventListener('click', (e) => {
+          if (longPressed) {
+            longPressed = false;
+            e.stopPropagation();
+            return;
+          }
+          const poly = e.target.closest('.ayahPolygon');
+          if (poly && $('quick-rate-mode')?.checked) {
+            e.stopPropagation();
+            const sNum = Number(poly.getAttribute('surah'));
+            const aNum = Number(poly.getAttribute('ayah'));
+            if (sNum && aNum) cycleAyahRating(`${sNum}:${aNum}`);
+            return;
+          }
+          // Single tap anywhere on the Mushaf page toggles Wahy Full-Screen HUD!
         });
       }
       preloadNeighborPages(currentDisplayPage);
@@ -3689,7 +3998,7 @@ button {
 
     // Mouse drag support (for desktop/preview testing)
     stage.addEventListener('mousedown', (e) => {
-      if (e.button !== 0 || e.target.closest('button, .ayahPolygon')) return;
+      if (e.button !== 0 || e.target.closest('button')) return;
       onStart(e.clientX, e.clientY);
     });
     window.addEventListener('mousemove', (e) => {
@@ -3698,10 +4007,15 @@ button {
     });
     window.addEventListener('mouseup', onEnd);
 
-    // Tap center of Mushaf -> Toggle Wahy Immersive HUD!
+    // Tap anywhere on Mushaf -> close quick curtain if open, else toggle Wahy Immersive Full-Screen HUD!
     stage.addEventListener('click', (e) => {
       if (suppressNextClick) return;
-      if (e.target.closest('button, .ayahPolygon')) return;
+      if (e.target.closest('button')) return;
+      const curtain = $('quick-reciter-curtain');
+      if (curtain && !curtain.classList.contains('hidden')) {
+        curtain.classList.add('hidden');
+        return;
+      }
       $('mobile-app').classList.toggle('hud-hidden');
     });
 
@@ -3949,16 +4263,56 @@ button {
   }
 
   function getReciterDisplayName(id) {
-    const map = {
-      shafei_hafs: 'أحمد الشافعي (حفص)',
-      shafei_warsh: 'أحمد الشافعي (ورش)',
-      husary_warsh: 'الحصري (ورش)',
-      yasser_hadr: 'ياسر سلامة (حدر)',
-      yasser_hadr_full: 'ياسر سلامة (متواصل)',
-      banna_murattal: 'محمود علي البنا (مرتل)',
-      banna_mujawwad: 'محمود علي البنا (مجود)',
+    const found = RECITERS_CATALOG.find((r) => r.id === id);
+    if (found) return found.short;
+    if (id === 'husary_warsh') return 'الحصري (ورش)';
+    return id;
+  }
+
+  function getReciterMeta(id) {
+    return RECITERS_CATALOG.find((r) => r.id === id) || {
+      id,
+      name: getReciterDisplayName(id),
+      short: getReciterDisplayName(id),
+      badge: 'تلاوة قرآنية',
     };
-    return map[id] || id;
+  }
+
+  function renderQuickReciterCurtain() {
+    const list = $('quick-reciter-list');
+    if (!list) return;
+    list.innerHTML = RECITERS_CATALOG.map((r) => `
+      <button class="curtain-reciter-item ${state.reciter === r.id ? 'active' : ''}" data-curtain-reciter="${r.id}">
+        <div class="curtain-reciter-left">
+          <strong>${r.name}</strong>
+          <span>${r.sub}</span>
+        </div>
+        <span class="reciter-tag ${r.tagCls}">${r.badge}</span>
+      </button>
+    `).join('');
+  }
+
+  function selectReciter(reciterId) {
+    state.reciter = reciterId;
+    if (state.reciter === 'shafei_warsh') {
+      state.riwaya = 'warsh';
+      state.mushafEdition = 'warsh';
+    } else {
+      state.riwaya = 'hafs';
+      if (state.mushafEdition === 'warsh') state.mushafEdition = 'hafs';
+    }
+    populateSurahSelects($('surah-search')?.value || '');
+    syncControlsFromState();
+    persistState();
+    stopSession();
+    buildSessionPlan();
+    updateReciterUI();
+    renderQuickReciterCurtain();
+    $('reciter-dropdown')?.classList.remove('open');
+    $('reciter-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    $('quick-reciter-curtain')?.classList.add('hidden');
+    if (state.viewStyle === 'ornate') renderOrnateMushafPage(currentDisplayPage);
+    showToast(`تم اختيار: ${getReciterDisplayName(state.reciter)}`);
   }
 
   function buildSessionPlan() {
@@ -4066,11 +4420,13 @@ button {
       pill.className = 'phase-pill idle';
       pill.textContent = 'جاهز';
     }
-    const reciterLabel = getReciterDisplayName(state.reciter);
+    const meta = getReciterMeta(state.reciter);
+    const reciterLabel = meta.short;
     const sNum = currentAyahs[0]?.surah || state.surah;
     const sName = currentAyahs[0]?.surahName || '';
 
-    if ($('selected-reciter-badge')) $('selected-reciter-badge').textContent = reciterLabel;
+    if ($('selected-reciter-name')) $('selected-reciter-name').textContent = meta.name;
+    if ($('selected-reciter-badge')) $('selected-reciter-badge').textContent = meta.badge;
     $('session-step-title').textContent = `${reciterLabel}${sName ? ` · ${sName}` : ''}`;
 
     if (state.reciter === 'shafei_warsh' && !SHAFEI_WARSH_MP3_SURAHS.has(sNum)) {
@@ -4258,7 +4614,7 @@ button {
   // ==================== AUDIO PLAYBACK ENGINE ====================
   const prefetchedUrls = new Set();
   function prefetchAyahAudio(reciter, surah, ayah) {
-    if (reciter !== 'yasser_hadr' && reciter !== 'banna_murattal') return;
+    if (!['yasser_hadr', 'banna_murattal', 'minshawi_mujawwad', 'abdulbasit_mujawwad'].includes(reciter)) return;
     const url = getAyahAudioUrl(reciter, surah, ayah);
     if (prefetchedUrls.has(url)) return;
     prefetchedUrls.add(url);
@@ -5050,8 +5406,26 @@ button {
       renderViewMode();
     });
 
-    // Mini audio info tap -> opens Linking & Reciter screen
-    $('mini-audio-info-btn')?.addEventListener('click', () => switchScreen('linking'));
+    // Mini audio info tap -> opens Quick Reciter Curtain right on Mushaf!
+    $('mini-audio-info-btn')?.addEventListener('click', () => {
+      renderQuickReciterCurtain();
+      $('quick-reciter-curtain')?.classList.toggle('hidden');
+    });
+    $('close-quick-curtain-btn')?.addEventListener('click', () => {
+      $('quick-reciter-curtain')?.classList.add('hidden');
+    });
+    $('quick-reciter-list')?.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-curtain-reciter]');
+      if (item) selectReciter(item.dataset.curtainReciter);
+    });
+
+    // Linking screen: Reciter dropdown curtain trigger
+    $('reciter-dropdown-trigger')?.addEventListener('click', () => {
+      const dd = $('reciter-dropdown');
+      if (!dd) return;
+      const isOpen = dd.classList.toggle('open');
+      $('reciter-dropdown-trigger')?.setAttribute('aria-expanded', String(isOpen));
+    });
 
     // Start linking CTA inside Linking screen -> starts playback & returns to Mushaf!
     $('start-linking-from-page-btn')?.addEventListener('click', () => {
@@ -5202,26 +5576,10 @@ button {
       } catch (_) {}
     });
 
-    // Linking screen: Reciter cards
+    // Linking screen: Reciter cards inside dropdown curtain
     $('reciter-cards')?.addEventListener('click', (e) => {
       const card = e.target.closest('.reciter-card');
-      if (!card) return;
-      state.reciter = card.dataset.reciter;
-      if (state.reciter === 'shafei_warsh') {
-        state.riwaya = 'warsh';
-        state.mushafEdition = 'warsh';
-      } else {
-        state.riwaya = 'hafs';
-        if (state.mushafEdition === 'warsh') state.mushafEdition = 'dar_alfajr';
-      }
-      populateSurahSelects($('surah-search')?.value || '');
-      syncControlsFromState();
-      persistState();
-      stopSession();
-      buildSessionPlan();
-      updateReciterUI();
-      if (state.viewStyle === 'ornate') renderOrnateMushafPage(currentDisplayPage);
-      showToast(`تم اختيار: ${getReciterDisplayName(state.reciter)}`);
+      if (card) selectReciter(card.dataset.reciter);
     });
 
     // Linking screen: Scope controls
@@ -5505,6 +5863,7 @@ button {
     bindEvents();
     await fetchSurahsList();
     syncControlsFromState();
+    renderQuickReciterCurtain();
     await loadCurrentScope();
     renderHeatmapDashboard();
     renderSrsLists();
