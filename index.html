@@ -3343,6 +3343,111 @@ button {
   margin-top: 10px;
 }
 
+/* ==========================================================================
+   MUTQIN v4.6 — NATIVE MOBILE APP MUSHAF CANVAS (WAHY/AYAH CLEAN STYLE)
+   ========================================================================== */
+.ornate-svg-stage {
+  background: var(--bg-page);
+  padding: 0;
+}
+
+.ornate-svg-stage > .mushaf-page-running-head {
+  width: 100%;
+  max-width: 560px;
+  padding: 4px 16px 4px;
+  border-bottom: 1px solid rgba(17, 94, 67, 0.11);
+  color: var(--ink-muted);
+  opacity: 0.92;
+}
+
+[data-theme="dark"] .ornate-svg-stage > .mushaf-page-running-head {
+  border-bottom-color: rgba(212, 170, 79, 0.14);
+}
+
+.ornate-svg-stage > .mushaf-swipe-track {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.ornate-svg-stage .kfqc-svg-canvas {
+  padding: 0;
+}
+
+.ornate-svg-stage .qcf-mushaf-page {
+  width: 100%;
+  max-width: 560px;
+  padding: 3px 12px 2px;
+}
+
+/* Sleek Modern Mobile App Surah Header (Clean Native App Ottoman Banner) */
+.ottoman-surah-banner {
+  height: 40px;
+  margin: 2px 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ottoman-surah-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0D3D2B;
+}
+
+[data-theme="dark"] .ottoman-surah-title {
+  color: #FFF3D1;
+}
+
+/* Clean Centered Native App Page Number Footer */
+.ornate-svg-stage > .mushaf-mini-footer {
+  width: 100%;
+  max-width: 560px;
+  padding: 2px 14px 5px;
+  justify-content: center;
+  border-top: 1px solid rgba(17, 94, 67, 0.08);
+}
+
+[data-theme="dark"] .ornate-svg-stage > .mushaf-mini-footer {
+  border-top-color: rgba(212, 170, 79, 0.1);
+}
+
+.app-page-pill {
+  min-width: 54px;
+  height: 22px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(17, 94, 67, 0.08);
+  border: 1px solid rgba(17, 94, 67, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="dark"] .app-page-pill {
+  background: rgba(212, 170, 79, 0.12);
+  border-color: rgba(212, 170, 79, 0.34);
+}
+
+.app-page-pill .page-medallion-num {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--emerald);
+  line-height: 1;
+}
+
+[data-theme="dark"] .app-page-pill .page-medallion-num {
+  color: #F4DE9E;
+}
+
+/* Instant 1-Tap Context Sheet Inline Reciter Row */
+.ctx-inline-reciter-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+
 
 
 </style>
@@ -3404,39 +3509,22 @@ button {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
 
-        <!-- Mode A: Full-Bleed Native Ottoman 15-Line Mushaf Page (Swipeable!) -->
+        <!-- Mode A: Full-Bleed Native Mobile App 15-Line Mushaf Page (Wahy-Style!) -->
         <div class="ornate-svg-stage" id="ornate-svg-stage">
-          <div class="ottoman-page-frame" id="ottoman-page-frame">
-            <!-- 4 Ottoman Gold & Emerald Corner Arabesques -->
-            <svg class="ot-corner ot-tl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 26V8C2 4.7 4.7 2 8 2H26" stroke="#C89B3C" stroke-width="1.8"/><path d="M5 24V10C5 7.2 7.2 5 10 5H24" stroke="#166D3E" stroke-width="1.2"/><path d="M6 6C11 6 14 9 14 14C9 14 6 11 6 6Z" fill="#166D3E" fill-opacity="0.22" stroke="#C89B3C" stroke-width="1"/><circle cx="9.5" cy="9.5" r="2" fill="#C89B3C"/></svg>
-            <svg class="ot-corner ot-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M26 26V8C26 4.7 23.3 2 20 2H2" stroke="#C89B3C" stroke-width="1.8"/><path d="M23 24V10C23 7.2 20.8 5 18 5H4" stroke="#166D3E" stroke-width="1.2"/><path d="M22 6C17 6 14 9 14 14C19 14 22 11 22 6Z" fill="#166D3E" fill-opacity="0.22" stroke="#C89B3C" stroke-width="1"/><circle cx="18.5" cy="9.5" r="2" fill="#C89B3C"/></svg>
-            <svg class="ot-corner ot-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 2V20C2 23.3 4.7 26 8 26H26" stroke="#C89B3C" stroke-width="1.8"/><path d="M5 4V18C5 20.8 7.2 23 10 23H24" stroke="#166D3E" stroke-width="1.2"/><path d="M6 22C11 22 14 19 14 14C9 14 6 17 6 22Z" fill="#166D3E" fill-opacity="0.22" stroke="#C89B3C" stroke-width="1"/><circle cx="9.5" cy="18.5" r="2" fill="#C89B3C"/></svg>
-            <svg class="ot-corner ot-br" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M26 2V20C26 23.3 23.3 26 20 26H2" stroke="#C89B3C" stroke-width="1.8"/><path d="M23 4V18C23 20.8 20.8 23 18 23H4" stroke="#166D3E" stroke-width="1.2"/><path d="M22 22C17 22 14 19 14 14C19 14 22 17 22 22Z" fill="#166D3E" fill-opacity="0.22" stroke="#C89B3C" stroke-width="1"/><circle cx="18.5" cy="18.5" r="2" fill="#C89B3C"/></svg>
-
-            <!-- Classic Mushaf Running Header (Juz on right, Surah(s) on left) -->
-            <div class="mushaf-page-running-head" id="mushaf-running-head">
-              <span class="running-juz" id="running-juz-name">الجزء التاسع والعشرون</span>
-              <span class="running-surah" id="running-surah-name">المُلْكِ</span>
+          <!-- Clean Native App Running Header (Juz on right, Surah on left) -->
+          <div class="mushaf-page-running-head" id="mushaf-running-head">
+            <span class="running-juz" id="running-juz-name">الجزء التاسع والعشرون</span>
+            <span class="running-surah" id="running-surah-name">المُلْكِ</span>
+          </div>
+          <div class="mushaf-swipe-track" id="mushaf-swipe-track">
+            <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
+              <div class="loading-state">جاري تحميل صفحة المصحف...</div>
             </div>
-            <div class="mushaf-swipe-track" id="mushaf-swipe-track">
-              <div class="kfqc-svg-canvas" id="kfqc-svg-canvas">
-                <div class="loading-state">جاري تحميل صفحة المصحف...</div>
-              </div>
-            </div>
-            <!-- Classic Green-and-Gold Ottoman Page Number Tag -->
-            <div class="mushaf-mini-footer" id="mushaf-mini-footer">
-              <div class="ottoman-page-medallion" aria-label="رقم الصفحة">
-                <svg class="page-finial-svg" viewBox="0 0 38 22" fill="none" aria-hidden="true">
-                  <path d="M36 11C31 4 22 3 16 11C22 19 31 18 36 11Z" fill="#1F8A4C" stroke="#C89B3C" stroke-width="1.1"/>
-                  <circle cx="24" cy="11" r="4.2" fill="#F29CB4" stroke="#FFFDF7" stroke-width="1"/>
-                  <circle cx="24" cy="11" r="1.6" fill="#E6B84C"/>
-                  <path d="M16 11C12 6.5 6 7 2 11C6 15 12 15.5 16 11Z" fill="#1F8A4C" stroke="#C89B3C" stroke-width="0.9"/>
-                  <circle cx="8.5" cy="11" r="1.7" fill="#FFFDF7"/>
-                </svg>
-                <div class="ottoman-page-tag">
-                  <span class="page-medallion-num" id="page-medallion">٥٦٢</span>
-                </div>
-              </div>
+          </div>
+          <!-- Clean Centered Native App Page Number Pill -->
+          <div class="mushaf-mini-footer" id="mushaf-mini-footer">
+            <div class="app-page-pill" aria-label="رقم الصفحة">
+              <span class="page-medallion-num" id="page-medallion">٥٦٢</span>
             </div>
           </div>
         </div>
@@ -4061,7 +4149,6 @@ button {
           <div class="listen-bound-card">
             <div class="listen-bound-head">
               <span class="listen-bound-badge from">بداية الاستماع (من)</span>
-              <span class="muted-text sm" id="listen-from-max-hint">آيات السورة: ١–٣٠</span>
             </div>
             <div class="listen-bound-grid">
               <div class="field-group">
@@ -4070,7 +4157,7 @@ button {
               </div>
               <div class="field-group">
                 <label for="listen-from-ayah">من آية</label>
-                <input type="number" id="listen-from-ayah" class="num-input" min="1" value="1" />
+                <input type="number" id="listen-from-ayah" class="num-input" min="1" value="1" placeholder="رقم الآية" />
               </div>
             </div>
           </div>
@@ -4090,10 +4177,9 @@ button {
               </div>
               <div class="field-group">
                 <label for="listen-to-ayah">إلى آية</label>
-                <input type="number" id="listen-to-ayah" class="num-input" min="1" value="30" />
+                <input type="number" id="listen-to-ayah" class="num-input" min="1" value="1" placeholder="رقم الآية" />
               </div>
             </div>
-            <div class="muted-text sm" id="listen-to-max-hint" style="text-align:left; margin-top:2px;">آيات السورة: ١–٣٠</div>
           </div>
 
           <div class="listen-summary-banner" id="listen-range-summary">من سورة الملك (آية ١) ← إلى سورة الملك (آية ٣٠)</div>
@@ -4150,7 +4236,7 @@ button {
   </div>
 
   <!-- ================================================================
-       LONG-PRESS WORD & AYAH MULTI-OPTION ACTION SHEET
+       LONG-PRESS WORD & AYAH INSTANT 1-TAP ACTION SHEET
        ================================================================ -->
   <div class="sheet-backdrop hidden" id="ayah-modal">
     <div class="bottom-sheet ctx-word-sheet" role="dialog" aria-modal="true" aria-labelledby="ayah-modal-title">
@@ -4158,12 +4244,12 @@ button {
       <div class="sheet-header">
         <div>
           <h3 id="ayah-modal-title">خيارات الآية والكلمة</h3>
-          <p class="muted-text sm" id="ctx-ayah-subtitle" style="margin:0;">اختر الاستماع للآية أو الكلمة أو التفسير أو المعنى</p>
+          <p class="muted-text sm" id="ctx-ayah-subtitle" style="margin:0;">اضغط «الآية» أو «الكلمة» للتشغيل الفوري أو اختر التفسير والمعنى</p>
         </div>
         <button class="icon-btn sm" id="close-ayah-modal" aria-label="إغلاق">✕</button>
       </div>
       <div class="sheet-body-pad ctx-sheet-body">
-        <!-- Pressed Word Pill Banner (when long-pressing a specific word) -->
+        <!-- Pressed Word Pill Banner -->
         <div class="ctx-word-pill-row hidden" id="ctx-word-banner">
           <span class="ctx-word-label">الكلمة المحددة:</span>
           <span class="ctx-word-chip quran-text" id="ctx-word-text"></span>
@@ -4173,57 +4259,56 @@ button {
         <!-- Full Ayah Preview -->
         <div class="modal-ayah-preview quran-text" id="ayah-modal-text"></div>
 
-        <!-- 4 Multi-Choice Action Tabs -->
+        <!-- 4 Instant 1-Tap Action Buttons (Tapping Ayah or Word plays IMMEDIATELY!) -->
         <div class="ctx-action-grid" id="ctx-action-tabs">
-          <button class="ctx-tab-btn active" data-ctx-tab="ayah_audio" type="button">
+          <button class="ctx-tab-btn" data-ctx-tab="ayah_audio" type="button" id="ctx-tab-ayah-audio">
             <span class="ctx-tab-ico">🔊</span>
-            <span>استماع للآية</span>
+            <span>الآية</span>
           </button>
           <button class="ctx-tab-btn" data-ctx-tab="word_audio" type="button" id="ctx-tab-word-audio">
             <span class="ctx-tab-ico">🗣️</span>
-            <span>استماع للكلمة</span>
+            <span>الكلمة</span>
           </button>
           <button class="ctx-tab-btn" data-ctx-tab="tafsir" type="button">
             <span class="ctx-tab-ico">📖</span>
-            <span>تفسير الآية</span>
+            <span>التفسير</span>
           </button>
           <button class="ctx-tab-btn" data-ctx-tab="meaning" type="button">
             <span class="ctx-tab-ico">🔤</span>
-            <span>معنى الكلمة</span>
+            <span>المعنى</span>
           </button>
         </div>
 
-        <!-- Panel 1: Listen to Full Ayah with Chosen Sheikh -->
-        <div class="ctx-panel" id="ctx-pane-ayah_audio">
-          <div class="field-group">
-            <label for="ctx-ayah-reciter">اختر القارئ للاستماع للآية كاملة</label>
-            <select id="ctx-ayah-reciter" class="select-input"></select>
+        <!-- Panel 1: Instant Ayah Playback Reciter Switcher (No redundant Play button!) -->
+        <div class="ctx-panel hidden" id="ctx-pane-ayah_audio">
+          <div class="ctx-inline-reciter-row">
+            <div class="field-group" style="flex:1; margin:0;">
+              <label for="ctx-ayah-reciter">القارئ (تغييره يُعيد التشغيل فوراً)</label>
+              <select id="ctx-ayah-reciter" class="select-input"></select>
+            </div>
+            <button class="ghost-btn sm" id="ctx-stop-ayah-btn" type="button" style="align-self:end; height:40px;">■ إيقاف</button>
           </div>
-          <div class="ctx-play-row">
-            <button class="primary-btn full-width" id="play-single-ayah-btn" type="button">▶ استمع للآية كاملة</button>
-            <button class="ghost-btn" id="ctx-stop-ayah-btn" type="button">■ إيقاف</button>
-          </div>
+          <p class="muted-text sm" id="ctx-ayah-audio-hint" style="margin:6px 0 0; text-align:center;">اضغط «الآية» في الأعلى لإعادة التشغيل الفوري</p>
         </div>
 
-        <!-- Panel 2: Listen to Single Word Only with Chosen Sheikh -->
+        <!-- Panel 2: Instant Single-Word Playback Reciter Switcher (No redundant Play button!) -->
         <div class="ctx-panel hidden" id="ctx-pane-word_audio">
-          <div class="field-group">
-            <label for="ctx-word-reciter">اختر القارئ للاستماع للكلمة فقط</label>
-            <select id="ctx-word-reciter" class="select-input">
-              <option value="wbw">النطق التعليمي الدقيق (كلمة بكلمة — استوديو)</option>
-              <option value="seg:8">الشيخ محمد صديق المنشاوي (مجود)</option>
-              <option value="seg:9">الشيخ محمد صديق المنشاوي (مرتل)</option>
-              <option value="seg:1">الشيخ عبد الباسط عبد الصمد (مجود)</option>
-              <option value="seg:2">الشيخ عبد الباسط عبد الصمد (مرتل)</option>
-              <option value="seg:6">الشيخ محمود خليل الحصري (مرتل)</option>
-              <option value="seg:7">الشيخ مشاري راشد العفاسي</option>
-            </select>
+          <div class="ctx-inline-reciter-row">
+            <div class="field-group" style="flex:1; margin:0;">
+              <label for="ctx-word-reciter">القارئ للكلمة فقط (تغييره يُعيد النطق فوراً)</label>
+              <select id="ctx-word-reciter" class="select-input">
+                <option value="wbw">النطق التعليمي الدقيق (كلمة بكلمة)</option>
+                <option value="seg:8">الشيخ محمد صديق المنشاوي (مجود)</option>
+                <option value="seg:9">الشيخ محمد صديق المنشاوي (مرتل)</option>
+                <option value="seg:1">الشيخ عبد الباسط عبد الصمد (مجود)</option>
+                <option value="seg:2">الشيخ عبد الباسط عبد الصمد (مرتل)</option>
+                <option value="seg:6">الشيخ محمود خليل الحصري (مرتل)</option>
+                <option value="seg:7">الشيخ مشاري راشد العفاسي</option>
+              </select>
+            </div>
+            <button class="ghost-btn sm" id="ctx-stop-word-btn" type="button" style="align-self:end; height:40px;">■ إيقاف</button>
           </div>
-          <div class="ctx-play-row">
-            <button class="primary-btn full-width" id="play-single-word-btn" type="button">🗣️ استمع للكلمة المحددة</button>
-            <button class="ghost-btn" id="ctx-stop-word-btn" type="button">■ إيقاف</button>
-          </div>
-          <p class="muted-text sm" id="ctx-word-audio-hint" style="margin:6px 0 0; text-align:center;">يُشغّل الكلمة وحدها بدقة تامة بصوت الشيخ الذي تختاره</p>
+          <p class="muted-text sm" id="ctx-word-audio-hint" style="margin:6px 0 0; text-align:center;">اضغط «الكلمة» في الأعلى لإعادة النطق الفوري</p>
         </div>
 
         <!-- Panel 3: Ayah Tafsir (Muyassar / Saadi / Wahidi) -->
@@ -4241,7 +4326,7 @@ button {
           <div class="ctx-text-box" id="ctx-meaning-body">جاري تحميل معاني الكلمات...</div>
         </div>
 
-        <!-- Collapsible Heatmap Rating & Note (preserves memorization tracking cleanly!) -->
+        <!-- Collapsible Heatmap Rating & Note -->
         <details class="ctx-eval-details" id="ctx-eval-details">
           <summary>تقييم حفظ الآية وملاحظات خريطة الذاكرة</summary>
           <div class="ctx-eval-inner">
@@ -4756,12 +4841,12 @@ button {
         .join('');
     }
 
-    const allSurahOpts = surahsList
-      .map((s) => `<option value="${s.number}">${toArabicNum(s.number)}. ${formatSurahDisplayName(s.name)} (${toArabicNum(s.numberOfAyahs)} آية)</option>`)
+    const listenSurahOpts = surahsList
+      .map((s) => `<option value="${s.number}">${toArabicNum(s.number)}. ${formatSurahDisplayName(s.name)}</option>`)
       .join('');
     ['listen-from-surah', 'listen-to-surah'].forEach((id) => {
       const sel = $(id);
-      if (sel && sel.options.length === 0) sel.innerHTML = allSurahOpts;
+      if (sel && sel.options.length === 0) sel.innerHTML = listenSurahOpts;
     });
     const listenRecSel = $('listen-reciter-select');
     if (listenRecSel && listenRecSel.options.length === 0) {
@@ -5118,60 +5203,24 @@ button {
     const cleanTitle = formatSurahDisplayName(surahName);
     return `
       <div class="ottoman-surah-banner" role="heading" aria-level="2">
-        <svg class="ottoman-surah-svg" viewBox="0 0 420 52" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <!-- Outer crisp Ottoman border & emerald floral band -->
-          <rect x="2" y="3" width="416" height="46" rx="4" fill="#1F8A4C" stroke="#163825" stroke-width="1.5"/>
-          <rect x="5" y="6" width="410" height="40" rx="2.5" fill="none" stroke="#FDFBF2" stroke-opacity="0.72" stroke-width="1"/>
-          <rect x="7.5" y="8.5" width="405" height="35" rx="2" fill="#187740" stroke="#163825" stroke-opacity="0.5" stroke-width="0.7"/>
-          <!-- Left & Right Ottoman rose-pink floral arabesque panels -->
-          <g fill="none" stroke="#FDFBF2" stroke-opacity="0.75" stroke-width="1">
-            <path d="M14 26 C24 12, 42 12, 54 26 C42 40, 24 40, 14 26 Z"/>
-            <path d="M56 26 C66 14, 82 14, 92 26 C82 38, 66 38, 56 26 Z"/>
-            <path d="M406 26 C396 12, 378 12, 366 26 C378 40, 396 40, 406 26 Z"/>
-            <path d="M364 26 C354 14, 338 14, 328 26 C338 38, 354 38, 364 26 Z"/>
+        <svg class="ottoman-surah-svg" viewBox="0 0 420 48" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <rect class="surah-cartouche-bg" x="2" y="3" width="416" height="42" rx="10" fill="#EDF6F0" stroke="#166D3E" stroke-opacity="0.45" stroke-width="1.3"/>
+          <rect x="6" y="6.5" width="408" height="35" rx="7.5" fill="none" stroke="#C89B3C" stroke-opacity="0.72" stroke-width="1"/>
+          <!-- Left sleek Ottoman medallion -->
+          <g transform="translate(28,24)">
+            <polygon points="0,-10 3.2,-3.2 10,0 3.2,3.2 0,10 -3.2,3.2 -10,0 -3.2,-3.2" fill="#166D3E" fill-opacity="0.18" stroke="#166D3E" stroke-width="1"/>
+            <circle cx="0" cy="0" r="3.4" fill="#C89B3C"/>
           </g>
-          <!-- Left Rose-Pink Blossoms -->
-          <g transform="translate(34,26)">
-            <circle cx="0" cy="-6" r="3.4" fill="#F29CB4"/>
-            <circle cx="5.5" cy="-2" r="3.4" fill="#F29CB4"/>
-            <circle cx="3.5" cy="5" r="3.4" fill="#F29CB4"/>
-            <circle cx="-3.5" cy="5" r="3.4" fill="#F29CB4"/>
-            <circle cx="-5.5" cy="-2" r="3.4" fill="#F29CB4"/>
-            <circle cx="0" cy="0" r="3.2" fill="#FDFBF2" stroke="#163825" stroke-width="0.7"/>
-            <circle cx="0" cy="0" r="1.5" fill="#E6B84C"/>
+          <!-- Right sleek Ottoman medallion -->
+          <g transform="translate(392,24)">
+            <polygon points="0,-10 3.2,-3.2 10,0 3.2,3.2 0,10 -3.2,3.2 -10,0 -3.2,-3.2" fill="#166D3E" fill-opacity="0.18" stroke="#166D3E" stroke-width="1"/>
+            <circle cx="0" cy="0" r="3.4" fill="#C89B3C"/>
           </g>
-          <g transform="translate(74,26)">
-            <circle cx="0" cy="-4.5" r="2.6" fill="#F29CB4"/>
-            <circle cx="4.5" cy="0" r="2.6" fill="#F29CB4"/>
-            <circle cx="0" cy="4.5" r="2.6" fill="#F29CB4"/>
-            <circle cx="-4.5" cy="0" r="2.6" fill="#F29CB4"/>
-            <circle cx="0" cy="0" r="2.2" fill="#FDFBF2"/>
-            <circle cx="0" cy="0" r="1.1" fill="#E6B84C"/>
-          </g>
-          <!-- Right Rose-Pink Blossoms -->
-          <g transform="translate(386,26)">
-            <circle cx="0" cy="-6" r="3.4" fill="#F29CB4"/>
-            <circle cx="5.5" cy="-2" r="3.4" fill="#F29CB4"/>
-            <circle cx="3.5" cy="5" r="3.4" fill="#F29CB4"/>
-            <circle cx="-3.5" cy="5" r="3.4" fill="#F29CB4"/>
-            <circle cx="-5.5" cy="-2" r="3.4" fill="#F29CB4"/>
-            <circle cx="0" cy="0" r="3.2" fill="#FDFBF2" stroke="#163825" stroke-width="0.7"/>
-            <circle cx="0" cy="0" r="1.5" fill="#E6B84C"/>
-          </g>
-          <g transform="translate(346,26)">
-            <circle cx="0" cy="-4.5" r="2.6" fill="#F29CB4"/>
-            <circle cx="4.5" cy="0" r="2.6" fill="#F29CB4"/>
-            <circle cx="0" cy="4.5" r="2.6" fill="#F29CB4"/>
-            <circle cx="-4.5" cy="0" r="2.6" fill="#F29CB4"/>
-            <circle cx="0" cy="0" r="2.2" fill="#FDFBF2"/>
-            <circle cx="0" cy="0" r="1.1" fill="#E6B84C"/>
-          </g>
-          <!-- Corner tiny rose accents -->
-          <circle cx="15" cy="14" r="2" fill="#F29CB4"/><circle cx="15" cy="38" r="2" fill="#F29CB4"/>
-          <circle cx="405" cy="14" r="2" fill="#F29CB4"/><circle cx="405" cy="38" r="2" fill="#F29CB4"/>
-          <!-- Central scalloped white/ivory cartouche for Surah Title -->
-          <path class="surah-cartouche-bg" d="M114 7 H306 C311 14, 319 20, 328 26 C319 32, 311 38, 306 45 H114 C109 38, 101 32, 92 26 C101 20, 109 14, 114 7 Z" fill="#FDFBF2" stroke="#163825" stroke-width="1.35"/>
-          <path d="M118 10.5 H302 C306 16, 313 21, 321 26 C313 31, 306 36, 302 41.5 H118 C114 36, 107 31, 99 26 C107 21, 114 16, 118 10.5 Z" fill="none" stroke="#1F8A4C" stroke-opacity="0.55" stroke-width="1"/>
+          <!-- Delicate gold horizontal accent lines -->
+          <line x1="48" y1="24" x2="104" y2="24" stroke="#C89B3C" stroke-opacity="0.6" stroke-width="1.1"/>
+          <circle cx="107" cy="24" r="2.2" fill="#166D3E" fill-opacity="0.65"/>
+          <line x1="316" y1="24" x2="372" y2="24" stroke="#C89B3C" stroke-opacity="0.6" stroke-width="1.1"/>
+          <circle cx="313" cy="24" r="2.2" fill="#166D3E" fill-opacity="0.65"/>
         </svg>
         <span class="ottoman-surah-title">${escapeHtml(cleanTitle)}</span>
       </div>
@@ -6794,11 +6843,7 @@ button {
     const fSurah = Math.max(1, Math.min(114, Number(fromSurahEl.value) || state.surah || 1));
     let tSurah = Math.max(1, Math.min(114, Number(toSurahEl.value) || fSurah));
 
-    // When user changes start surah and end surah was earlier, move end surah forward cleanly
-    if (changedField === 'fromSurah' && tSurah < fSurah) {
-      tSurah = fSurah;
-      toSurahEl.value = String(tSurah);
-    } else if (changedField === 'toSurah' && tSurah < fSurah) {
+    if ((changedField === 'fromSurah' || changedField === 'toSurah') && tSurah < fSurah) {
       tSurah = fSurah;
       toSurahEl.value = String(tSurah);
     }
@@ -6806,41 +6851,37 @@ button {
     const fMax = getSurahMaxAyah(fSurah);
     const tMax = getSurahMaxAyah(tSurah);
 
-    if ($('listen-from-max-hint')) $('listen-from-max-hint').textContent = `آيات السورة: ١–${toArabicNum(fMax)}`;
-    if ($('listen-to-max-hint')) $('listen-to-max-hint').textContent = `آيات السورة: ١–${toArabicNum(tMax)}`;
-
     if (fromAyahEl) {
       fromAyahEl.max = String(fMax);
       if (changedField === 'fromSurah') {
         fromAyahEl.value = '1';
-      } else {
+      } else if (changedField !== 'fromAyahInput') {
         fromAyahEl.value = String(Math.max(1, Math.min(Number(fromAyahEl.value) || 1, fMax)));
       }
     }
 
-    const curFromAyah = Number(fromAyahEl?.value) || 1;
+    const curFromAyah = Math.max(1, Math.min(Number(fromAyahEl?.value) || 1, fMax));
     if (toAyahEl) {
       toAyahEl.max = String(tMax);
       if (changedField === 'toSurah' || (changedField === 'fromSurah' && tSurah === fSurah)) {
         toAyahEl.value = String(tMax);
-      } else {
+      } else if (changedField !== 'toAyahInput') {
         let val = Math.max(1, Math.min(Number(toAyahEl.value) || tMax, tMax));
         if (fSurah === tSurah && val < curFromAyah) val = curFromAyah;
         toAyahEl.value = String(val);
       }
     }
 
-    const curToAyah = Number(toAyahEl?.value) || tMax;
+    const rawTo = Number(toAyahEl?.value);
+    const curToAyah = Number.isFinite(rawTo) && rawTo > 0 ? Math.min(rawTo, tMax) : tMax;
     const summaryEl = $('listen-range-summary');
     if (summaryEl) {
       const fName = formatSurahDisplayName(getSurahNameByNum(fSurah));
       const tName = formatSurahDisplayName(getSurahNameByNum(tSurah));
       if (fSurah === tSurah) {
-        const ayahCount = curToAyah - curFromAyah + 1;
-        summaryEl.textContent = `من ${fName} (آية ${toArabicNum(curFromAyah)}) ← إلى آية ${toArabicNum(curToAyah)} · ${toArabicNum(ayahCount)} آية`;
+        summaryEl.textContent = `من ${fName} (آية ${toArabicNum(curFromAyah)}) ← إلى آية ${toArabicNum(Math.max(curFromAyah, curToAyah))}`;
       } else {
-        const surahCount = tSurah - fSurah + 1;
-        summaryEl.textContent = `من ${fName} (آية ${toArabicNum(curFromAyah)}) ← إلى ${tName} (آية ${toArabicNum(curToAyah)}) · ${toArabicNum(surahCount)} سور`;
+        summaryEl.textContent = `من ${fName} (آية ${toArabicNum(curFromAyah)}) ← إلى ${tName} (آية ${toArabicNum(curToAyah)})`;
       }
     }
   }
@@ -7347,16 +7388,28 @@ button {
     return escapeHtml(ayahText);
   }
 
-  function setCtxTab(tabName) {
+  function setCtxTab(tabName, triggerPlay = true) {
     activeCtxTab = tabName;
     document.querySelectorAll('#ctx-action-tabs .ctx-tab-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.ctxTab === tabName);
+      btn.classList.toggle('active', Boolean(tabName) && btn.dataset.ctxTab === tabName);
     });
     ['ayah_audio', 'word_audio', 'tafsir', 'meaning'].forEach((t) => {
-      $(`ctx-pane-${t}`)?.classList.toggle('hidden', t !== tabName);
+      $(`ctx-pane-${t}`)?.classList.toggle('hidden', !tabName || t !== tabName);
     });
-    if (tabName === 'tafsir' && modalAyahObj) loadCtxTafsir(modalAyahObj, activeTafsirSrc);
-    if (tabName === 'meaning' && modalAyahObj) loadCtxWordMeaning(modalAyahObj, modalWordInfo);
+    if (!tabName || !modalAyahObj) return;
+
+    if (tabName === 'ayah_audio' && triggerPlay) {
+      const chosenRec = $('ctx-ayah-reciter')?.value || null;
+      if ($('ctx-ayah-audio-hint')) $('ctx-ayah-audio-hint').textContent = 'جاري تشغيل الآية كاملة...';
+      playJustOneAyah(modalAyahObj, chosenRec);
+    } else if (tabName === 'word_audio' && triggerPlay) {
+      const chosenWordRec = $('ctx-word-reciter')?.value || 'wbw';
+      playSingleWordAudio(modalAyahObj, modalWordInfo, chosenWordRec);
+    } else if (tabName === 'tafsir') {
+      loadCtxTafsir(modalAyahObj, activeTafsirSrc);
+    } else if (tabName === 'meaning') {
+      loadCtxWordMeaning(modalAyahObj, modalWordInfo);
+    }
   }
 
   async function loadCtxTafsir(ayahObj, src = 'muyassar') {
@@ -7552,11 +7605,9 @@ button {
       banner?.classList.remove('hidden');
       if ($('ctx-word-text')) $('ctx-word-text').textContent = wordInfo.text;
       if ($('ctx-word-pos-label')) $('ctx-word-pos-label').textContent = `الكلمة رقم ${toArabicNum(wordInfo.position)}`;
-      if ($('play-single-word-btn')) $('play-single-word-btn').textContent = `🗣️ استمع لكلمة «${wordInfo.text}»`;
       wordTabBtn?.removeAttribute('disabled');
     } else {
       banner?.classList.add('hidden');
-      if ($('play-single-word-btn')) $('play-single-word-btn').textContent = '🗣️ استمع للكلمة الأولى من الآية';
     }
 
     // Sync default reciter in Ayah Reciter dropdown
@@ -7572,7 +7623,7 @@ button {
     });
     if ($('ctx-eval-details')) $('ctx-eval-details').open = false;
 
-    setCtxTab('ayah_audio');
+    setCtxTab('', false);
     openSheet('ayah-modal');
   }
 
@@ -7954,9 +8005,9 @@ button {
     });
     $('listen-from-surah')?.addEventListener('change', () => syncListenRangeBounds('fromSurah'));
     $('listen-to-surah')?.addEventListener('change', () => syncListenRangeBounds('toSurah'));
-    $('listen-from-ayah')?.addEventListener('input', () => syncListenRangeBounds('fromAyah'));
+    $('listen-from-ayah')?.addEventListener('input', () => syncListenRangeBounds('fromAyahInput'));
     $('listen-from-ayah')?.addEventListener('change', () => syncListenRangeBounds('fromAyah'));
-    $('listen-to-ayah')?.addEventListener('input', () => syncListenRangeBounds('toAyah'));
+    $('listen-to-ayah')?.addEventListener('input', () => syncListenRangeBounds('toAyahInput'));
     $('listen-to-ayah')?.addEventListener('change', () => syncListenRangeBounds('toAyah'));
     $('listen-same-surah-btn')?.addEventListener('click', () => {
       const fS = $('listen-from-surah')?.value || '1';
@@ -8308,10 +8359,21 @@ button {
       addSrsItem(first.surah, first.numberInSurah, last.numberInSurah, label);
     });
 
-    // Long-Press Word & Ayah Multi-Option Action Sheet
+    // Long-Press Word & Ayah Instant 1-Tap Action Sheet
     $('ctx-action-tabs')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.ctx-tab-btn');
-      if (btn) setCtxTab(btn.dataset.ctxTab);
+      if (btn) setCtxTab(btn.dataset.ctxTab, true);
+    });
+    $('ctx-ayah-reciter')?.addEventListener('change', () => {
+      if (modalAyahObj) {
+        if ($('ctx-ayah-audio-hint')) $('ctx-ayah-audio-hint').textContent = 'جاري تشغيل الآية بصوت القارئ المختار...';
+        playJustOneAyah(modalAyahObj, $('ctx-ayah-reciter').value);
+      }
+    });
+    $('ctx-word-reciter')?.addEventListener('change', () => {
+      if (modalAyahObj) {
+        playSingleWordAudio(modalAyahObj, modalWordInfo, $('ctx-word-reciter').value);
+      }
     });
     $('ctx-tafsir-source-toggle')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.seg-btn');
@@ -8329,18 +8391,6 @@ button {
       closeSheet('ayah-modal');
       if (activeScreen === 'heatmap' && hmShowingDetail) loadHeatmapDetail(hmSelectedSurah);
       showToast('تم حفظ تقييم الآية في خريطة الذاكرة');
-    });
-    $('play-single-ayah-btn')?.addEventListener('click', () => {
-      if (modalAyahObj) {
-        const chosenRec = $('ctx-ayah-reciter')?.value || null;
-        playJustOneAyah(modalAyahObj, chosenRec);
-      }
-    });
-    $('play-single-word-btn')?.addEventListener('click', () => {
-      if (modalAyahObj) {
-        const chosenWordRec = $('ctx-word-reciter')?.value || 'wbw';
-        playSingleWordAudio(modalAyahObj, modalWordInfo, chosenWordRec);
-      }
     });
     $('ctx-stop-ayah-btn')?.addEventListener('click', () => stopSession());
     $('ctx-stop-word-btn')?.addEventListener('click', () => stopSession());
