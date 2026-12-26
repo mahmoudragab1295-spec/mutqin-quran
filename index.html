@@ -364,25 +364,7 @@ button {
   justify-content: flex-start;
 }
 
-/* Optional Dar Al-Fajr scan — also seamless edge-to-edge without PDF box look */
-.dar-alfajr-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 0;
-  box-shadow: none;
-  pointer-events: none;
-  background: transparent;
-}
-
-[data-theme="dark"] .dar-alfajr-img {
-  filter: brightness(0.88) contrast(1.04);
-}
-
-/* Seamless Full-Bleed Native Phone Vector Mushaf (Warsh KFQC SVG — direct child only) */
+/* Seamless Full-Bleed Native Phone Vector Mushaf (KFQC Hafs SVG fallback — direct child only) */
 .kfqc-svg-canvas > svg {
   display: block;
   width: 100%;
@@ -3383,6 +3365,181 @@ button {
   background: rgba(212, 170, 79, 0.28);
 }
 
+/* ==========================================================================
+   MUTQIN v4.8 — TWO-PAGE LANDSCAPE MUSHAF SPREAD (صفحتان في الوضع الأفقي)
+   ========================================================================== */
+.ornate-svg-stage.is-spread-mode > .mushaf-page-running-head,
+.ornate-svg-stage.is-spread-mode > .mushaf-mini-footer {
+  display: none;
+}
+
+.mushaf-spread-grid {
+  direction: rtl;
+  width: 100%;
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.mushaf-spread-pane {
+  flex: 1 1 50%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 6px;
+}
+
+.mushaf-spread-spine {
+  width: 10px;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: linear-gradient(
+    to left,
+    rgba(17, 94, 67, 0.01) 0%,
+    rgba(17, 94, 67, 0.11) 46%,
+    rgba(200, 155, 60, 0.24) 50%,
+    rgba(17, 94, 67, 0.11) 54%,
+    rgba(17, 94, 67, 0.01) 100%
+  );
+  pointer-events: none;
+}
+
+[data-theme="dark"] .mushaf-spread-spine {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.02) 0%,
+    rgba(0, 0, 0, 0.42) 46%,
+    rgba(212, 170, 79, 0.22) 50%,
+    rgba(0, 0, 0, 0.42) 54%,
+    rgba(0, 0, 0, 0.02) 100%
+  );
+}
+
+.spread-pane-head {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 10px 3px;
+  border-bottom: 1px solid rgba(17, 94, 67, 0.11);
+  color: var(--ink-muted);
+  opacity: 0.92;
+}
+
+[data-theme="dark"] .spread-pane-head {
+  border-bottom-color: rgba(212, 170, 79, 0.14);
+}
+
+.spread-pane-body {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.spread-pane-body .qcf-mushaf-page {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  padding: 2px 6px;
+}
+
+.spread-pane-foot {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px 4px;
+  border-top: 1px solid rgba(17, 94, 67, 0.08);
+}
+
+[data-theme="dark"] .spread-pane-foot {
+  border-top-color: rgba(212, 170, 79, 0.1);
+}
+
+/* Compact Landscape Phone HUD + Smooth Scrollable 2-Page Spread on Short Screens */
+@media (orientation: landscape) and (max-height: 520px) {
+  .mushaf-topbar {
+    padding: 4px 12px;
+    min-height: 42px;
+  }
+  .surah-index-trigger {
+    padding: 3px 10px;
+  }
+  .surah-trigger-name {
+    font-size: 0.96rem;
+  }
+  .mini-audio-dock {
+    padding: 3px 12px 4px;
+  }
+  .mini-play-fab {
+    width: 36px;
+    height: 36px;
+  }
+  .bottom-nav {
+    height: 46px;
+    padding: 2px 8px;
+  }
+  .bnav-item {
+    flex-direction: row;
+    gap: 5px;
+    padding: 4px 10px;
+  }
+  .bnav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mushaf-spread-grid {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start;
+  }
+  .mushaf-spread-pane {
+    height: auto;
+    min-height: 100%;
+  }
+  .spread-pane-body {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
+  .spread-pane-body .qcf-mushaf-page {
+    height: auto;
+    min-height: 100%;
+    gap: 2px;
+    padding: 4px 6px;
+  }
+  .spread-pane-body .qcf-line {
+    flex: 0 0 auto;
+    line-height: 1.5;
+  }
+  .spread-pane-body .ottoman-surah-banner {
+    height: 34px;
+  }
+  .spread-pane-body .ottoman-surah-title {
+    font-size: 1.05rem;
+  }
+  .spread-pane-body .ottoman-basmalah {
+    height: 24px;
+  }
+  .spread-pane-body .ottoman-basmalah-text {
+    font-size: 1.04rem;
+  }
+}
+
+
 </style>
 </head>
 <body>
@@ -4006,8 +4163,8 @@ button {
           <label class="sheet-label">المصحف الشريف</label>
           <div class="edition-picker">
             <button class="riwaya-btn active" data-edition="hafs" id="ed-hafs-btn">
-              <strong>مصحف المدينة العثماني (حفص عن عاصم)</strong>
-              <span>١٥ سطراً بنفس بدايات ونهايات صفحات وسور وآيات دار الفجر · ألوان تجويد بضغطة</span>
+              <strong>مصحف المدينة المنورة (حفص عن عاصم)</strong>
+              <span>مجمع الملك فهد لطباعة المصحف الشريف · ١٥ سطراً · ألوان تجويد بضغطة · صفحتان بالوضع الأفقي</span>
             </button>
           </div>
         </div>
@@ -4500,6 +4657,8 @@ button {
   let activeScreen = 'mushaf';
   let currentAyahs = [];
   let currentDisplayPage = 562;
+  let currentVisiblePages = [562];
+  let lastRenderedSpreadMode = null;
   let customDrillOnly = null;
   let sessionPlan = [];
   let currentStepIdx = 0;
@@ -4916,9 +5075,29 @@ button {
     $('index-pages-pane').classList.toggle('hidden', tabName !== 'pages');
   }
 
-  // ==================== MUSHAF RENDERING & PRELOADING ====================
+  // ==================== MUSHAF RENDERING, LANDSCAPE SPREAD & PRELOADING ====================
+  function isTwoPageSpreadMode() {
+    return window.innerWidth > window.innerHeight && window.innerWidth >= 560;
+  }
+
+  function getSpreadPages(pageNum) {
+    const p = Math.max(1, Math.min(604, Number(pageNum) || 1));
+    if (!isTwoPageSpreadMode()) return [p];
+    // Authentic RTL Mushaf spread: odd page on the RIGHT, even page on the LEFT (e.g. 1|2, 585|586, 603|604)
+    const rightPage = p % 2 === 1 ? p : Math.max(1, p - 1);
+    const leftPage = Math.min(604, rightPage + 1);
+    return rightPage === leftPage ? [rightPage] : [rightPage, leftPage];
+  }
+
   function preloadNeighborPages(pageNum) {
-    for (const p of [pageNum + 1, pageNum - 1]) {
+    const spread = isTwoPageSpreadMode();
+    const pages = getSpreadPages(pageNum);
+    const first = pages[0];
+    const last = pages[pages.length - 1];
+    const targets = spread
+      ? [last + 1, last + 2, first - 1, first - 2]
+      : [last + 1, first - 1];
+    for (const p of targets) {
       if (p < 1 || p > 604) continue;
       getQcomPageData(p).catch(() => {});
       ensurePageQcfFont(p, Boolean(state.tajweedEnabled)).catch(() => {});
@@ -4940,20 +5119,6 @@ button {
       return;
     }
 
-    const img = canvas.querySelector('.dar-alfajr-img');
-    if (img) {
-      if (pct <= 102) {
-        img.style.width = '';
-        img.style.height = '';
-        img.style.maxWidth = '100%';
-        img.style.maxHeight = '100%';
-      } else {
-        img.style.maxWidth = 'none';
-        img.style.maxHeight = 'none';
-        img.style.width = `${pct}%`;
-        img.style.height = 'auto';
-      }
-    }
     const svg = canvas.querySelector('svg');
     if (svg) {
       if (pct <= 102) {
@@ -4970,7 +5135,7 @@ button {
     }
   }
 
-  // ==================== QCF V2/V4 TAJWEED & OTTOMAN ILLUMINATION ENGINE ====================
+  // ==================== QCF V2/V4 MEDINA MUSHAF & TAJWEED ENGINE ====================
   function formatSurahDisplayName(name) {
     return String(name || '').replace(/\u06E1/g, '\u0652');
   }
@@ -5003,25 +5168,18 @@ button {
   }
 
   function applyQcfDarkPaletteToCurrentPage() {
-    const pageEl = $('kfqc-svg-canvas')?.querySelector('.qcf-mushaf-page');
-    if (!pageEl) return;
-    if (state.theme === 'dark' && state.tajweedEnabled) {
-      const fam = getQcfFontFamily(currentDisplayPage, true);
-      ensureDarkPaletteRule(currentDisplayPage, fam);
-      pageEl.style.fontPalette = `--qcf-dark-${currentDisplayPage}`;
-      pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
-        const vp = Number(el.dataset.v2Page);
-        if (vp) {
-          ensureDarkPaletteRule(vp, getQcfFontFamily(vp, true));
-          el.style.fontPalette = `--qcf-dark-${vp}`;
-        }
-      });
-    } else {
-      pageEl.style.fontPalette = 'normal';
-      pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
-        el.style.fontPalette = 'normal';
-      });
-    }
+    const pageEls = $('kfqc-svg-canvas')?.querySelectorAll('.qcf-mushaf-page');
+    if (!pageEls || pageEls.length === 0) return;
+    pageEls.forEach((pageEl) => {
+      const pNum = Number(pageEl.dataset.pageNum) || currentDisplayPage;
+      if (state.theme === 'dark' && state.tajweedEnabled) {
+        const fam = getQcfFontFamily(pNum, true);
+        ensureDarkPaletteRule(pNum, fam);
+        pageEl.style.fontPalette = `--qcf-dark-${pNum}`;
+      } else {
+        pageEl.style.fontPalette = 'normal';
+      }
+    });
   }
 
   function ensurePageQcfFont(pageNum, isTajweed) {
@@ -5062,38 +5220,27 @@ button {
       } catch (_) {}
     }
     if (!verses) {
-      const [v1Res, v2Res] = await Promise.all([
-        fetch(`https://api.quran.com/api/v4/verses/by_page/${pageNum}?mushaf=2&words=true&word_fields=code_v1,line_number,char_type_name,page_number,text_uthmani,position,audio_url&fields=text_uthmani_tajweed&per_page=50`),
-        fetch(`https://api.quran.com/api/v4/verses/by_page/${pageNum}?mushaf=1&words=true&word_fields=code_v2,v2_page,char_type_name&per_page=50`).catch(() => null),
-      ]);
-      if (!v1Res || !v1Res.ok) throw new Error('تعذر تحميل بيانات الصفحة');
-      const v1Json = await v1Res.json();
-      const v2Json = v2Res && v2Res.ok ? await v2Res.json().catch(() => ({})) : {};
-      const v2Map = new Map();
-      for (const v of v2Json.verses || []) {
-        for (const w of v.words || []) {
-          v2Map.set(w.id, { code_v2: w.code_v2, v2_page: w.v2_page || pageNum });
-        }
-      }
-      verses = (v1Json.verses || []).map((v) => ({
+      // Official King Fahd Complex Medina Mushaf (mushaf=1, 15 lines, 604 pages)
+      const res = await fetch(
+        `https://api.quran.com/api/v4/verses/by_page/${pageNum}?mushaf=1&words=true&word_fields=code_v2,v2_page,line_number,char_type_name,page_number,text_uthmani,position,audio_url&fields=text_uthmani_tajweed&per_page=50`
+      );
+      if (!res || !res.ok) throw new Error('تعذر تحميل بيانات الصفحة');
+      const json = await res.json();
+      verses = (json.verses || []).map((v) => ({
         ...v,
         words: (v.words || [])
-          .filter((w) => Number(w.page_number || pageNum) === pageNum)
-          .map((w) => {
-            const m = v2Map.get(w.id);
-            return {
-              id: w.id,
-              position: w.position || 0,
-              text_uthmani: w.text_uthmani || '',
-              audio_url: w.audio_url || '',
-              line_number: w.line_number,
-              page_number: w.page_number || pageNum,
-              char_type_name: w.char_type_name,
-              code_v1: w.code_v1 || '',
-              code_v2: m?.code_v2 || '',
-              v2_page: m?.v2_page || pageNum,
-            };
-          }),
+          .filter((w) => Number(w.v2_page || w.page_number || pageNum) === pageNum)
+          .map((w) => ({
+            id: w.id,
+            position: w.position || 0,
+            text_uthmani: w.text_uthmani || '',
+            audio_url: w.audio_url || '',
+            line_number: w.line_number,
+            page_number: pageNum,
+            char_type_name: w.char_type_name,
+            code_v2: w.code_v2 || '',
+            v2_page: Number(w.v2_page || pageNum),
+          })),
       }));
     }
     for (const v of verses) {
@@ -5159,64 +5306,76 @@ button {
 
   function fitQcfPageToViewport() {
     const canvas = $('kfqc-svg-canvas');
-    const pageEl = canvas?.querySelector('.qcf-mushaf-page');
-    if (!canvas || !pageEl) return;
+    if (!canvas) return;
+    const pageEls = canvas.querySelectorAll('.qcf-mushaf-page');
+    if (!pageEls.length) return;
 
-    const cw = Math.max(240, canvas.clientWidth - 20);
-    const ch = Math.max(340, canvas.clientHeight - 4);
-    const isOpening = pageEl.classList.contains('opening-page');
     const zoomFactor = (Number(state.zoomPct) || 100) / 100;
+    const inSpread = isTwoPageSpreadMode() && pageEls.length > 1;
+    const isShortLandscape = inSpread && window.innerHeight <= 520;
 
-    const lines = pageEl.querySelectorAll('.qcf-line');
-    lines.forEach((ln) => { ln.style.fontSize = ''; });
+    pageEls.forEach((pageEl) => {
+      const container = pageEl.closest('.spread-pane-body') || canvas;
+      const cw = Math.max(200, container.clientWidth - (inSpread ? 14 : 20));
+      const ch = Math.max(240, container.clientHeight - 4);
+      const isOpening = pageEl.classList.contains('opening-page');
 
-    let fs = isOpening
-      ? Math.min(cw / 10.8, ch / 13.5)
-      : Math.min(cw / 13.2, ch / 20.5);
-    fs = Math.max(15, Math.min(34, fs)) * zoomFactor;
-    pageEl.style.fontSize = `${fs.toFixed(1)}px`;
+      const lines = pageEl.querySelectorAll('.qcf-line');
+      lines.forEach((ln) => { ln.style.fontSize = ''; });
 
-    // Tight natural Medina Mushaf fitting with ZERO artificial gaps between words
-    if (zoomFactor <= 1.03) {
-      const measureLineWidths = () => {
-        const widths = [];
-        lines.forEach((ln) => {
-          let sumW = 0;
-          const kids = ln.children;
-          for (let i = 0; i < kids.length; i++) {
-            sumW += kids[i].getBoundingClientRect().width;
-          }
-          widths.push({ ln, sumW });
-        });
-        return widths;
-      };
-
-      let measured = measureLineWidths();
-      const nonZero = measured.map((x) => x.sumW).filter((w) => w > 10).sort((a, b) => a - b);
-      const maxW = nonZero.length ? nonZero[nonZero.length - 1] : 0;
-      const p85W = nonZero.length ? nonZero[Math.min(nonZero.length - 1, Math.floor(nonZero.length * 0.85))] : 0;
-      const refW = Math.max(p85W, maxW * 0.94);
-
-      if (refW > cw) {
-        fs = Math.max(13, fs * (cw / refW) * 0.985);
-        pageEl.style.fontSize = `${fs.toFixed(1)}px`;
-        measured = measureLineWidths();
+      let fs;
+      if (isShortLandscape) {
+        // Short phone in landscape: size comfortably to half-screen width so text stays large & crisp while scrolling smoothly
+        fs = isOpening ? cw / 11.2 : cw / 13.4;
+        fs = Math.max(14.5, Math.min(26, fs)) * zoomFactor;
+      } else {
+        fs = isOpening
+          ? Math.min(cw / 10.8, ch / 13.5)
+          : Math.min(cw / 13.2, ch / 20.5);
+        fs = Math.max(14, Math.min(34, fs)) * zoomFactor;
       }
+      pageEl.style.fontSize = `${fs.toFixed(1)}px`;
 
-      if (pageEl.scrollHeight > ch + 4) {
-        fs = Math.max(12.6, fs * (ch / pageEl.scrollHeight) * 0.985);
-        pageEl.style.fontSize = `${fs.toFixed(1)}px`;
-        measured = measureLineWidths();
-      }
+      if (zoomFactor <= 1.03) {
+        const measureLineWidths = () => {
+          const widths = [];
+          lines.forEach((ln) => {
+            let sumW = 0;
+            const kids = ln.children;
+            for (let i = 0; i < kids.length; i++) {
+              sumW += kids[i].getBoundingClientRect().width;
+            }
+            widths.push({ ln, sumW });
+          });
+          return widths;
+        };
 
-      // Gently fit any single extra-dense line without shrinking the rest of the page
-      measured.forEach(({ ln, sumW }) => {
-        if (sumW > cw) {
-          const lineFs = Math.max(11.8, fs * (cw / sumW) * 0.988);
-          ln.style.fontSize = `${lineFs.toFixed(2)}px`;
+        let measured = measureLineWidths();
+        const nonZero = measured.map((x) => x.sumW).filter((w) => w > 10).sort((a, b) => a - b);
+        const maxW = nonZero.length ? nonZero[nonZero.length - 1] : 0;
+        const p85W = nonZero.length ? nonZero[Math.min(nonZero.length - 1, Math.floor(nonZero.length * 0.85))] : 0;
+        const refW = Math.max(p85W, maxW * 0.94);
+
+        if (refW > cw) {
+          fs = Math.max(12.8, fs * (cw / refW) * 0.985);
+          pageEl.style.fontSize = `${fs.toFixed(1)}px`;
+          measured = measureLineWidths();
         }
-      });
-    }
+
+        if (!isShortLandscape && pageEl.scrollHeight > ch + 4) {
+          fs = Math.max(12.4, fs * (ch / pageEl.scrollHeight) * 0.985);
+          pageEl.style.fontSize = `${fs.toFixed(1)}px`;
+          measured = measureLineWidths();
+        }
+
+        measured.forEach(({ ln, sumW }) => {
+          if (sumW > cw) {
+            const lineFs = Math.max(11.6, fs * (cw / sumW) * 0.988);
+            ln.style.fontSize = `${lineFs.toFixed(2)}px`;
+          }
+        });
+      }
+    });
   }
 
   function syncTajweedUI() {
@@ -5236,25 +5395,17 @@ button {
     syncTajweedUI();
     persistState();
 
-    // Pure color-only in-place swap on the EXACT SAME Mushaf page (QCF V2 plain <-> QCF V4 COLRv1 colors)!
-    const pageEl = $('kfqc-svg-canvas')?.querySelector('.qcf-mushaf-page');
-    if (state.viewStyle === 'ornate' && pageEl) {
+    // Pure color-only in-place swap on ALL visible Medina Mushaf pages (1 in portrait, 2 in landscape!)
+    const pageEls = $('kfqc-svg-canvas')?.querySelectorAll('.qcf-mushaf-page');
+    if (state.viewStyle === 'ornate' && pageEls && pageEls.length > 0) {
       try {
-        const extraPages = new Set();
-        pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
-          const vp = Number(el.dataset.v2Page);
-          if (vp && vp !== currentDisplayPage) extraPages.add(vp);
+        const visibleNums = [...pageEls].map((el) => Number(el.dataset.pageNum) || currentDisplayPage);
+        await Promise.all(visibleNums.map((p) => ensurePageQcfFont(p, next)));
+        pageEls.forEach((pageEl) => {
+          const pNum = Number(pageEl.dataset.pageNum) || currentDisplayPage;
+          pageEl.style.fontFamily = `'${getQcfFontFamily(pNum, next)}', 'Amiri Quran', serif`;
+          pageEl.classList.toggle('tajweed-active', next);
         });
-        const [mainFamily] = await Promise.all([
-          ensurePageQcfFont(currentDisplayPage, next),
-          ...[...extraPages].map((vp) => ensurePageQcfFont(vp, next).catch(() => {})),
-        ]);
-        pageEl.style.fontFamily = `'${mainFamily}', 'Amiri Quran', serif`;
-        pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
-          const vp = Number(el.dataset.v2Page);
-          if (vp) el.style.fontFamily = `'${getQcfFontFamily(vp, next)}', serif`;
-        });
-        pageEl.classList.toggle('tajweed-active', next);
         applyQcfDarkPaletteToCurrentPage();
         preloadNeighborPages(currentDisplayPage);
       } catch (_) {
@@ -5270,8 +5421,13 @@ button {
   function getCachedAyahWords(surahNum, ayahNum) {
     const key = `${surahNum}:${ayahNum}`;
     const byPos = new Map();
-    const scanPages = [currentDisplayPage, currentDisplayPage - 1, currentDisplayPage + 1];
-    for (const p of scanPages) {
+    const scanSet = new Set([
+      ...currentVisiblePages,
+      currentDisplayPage,
+      currentDisplayPage - 1,
+      currentDisplayPage + 1,
+    ]);
+    for (const p of scanSet) {
       const verses = qcomPageCache.get(p);
       if (!Array.isArray(verses)) continue;
       for (const v of verses) {
@@ -5447,34 +5603,7 @@ button {
     });
   }
 
-  async function renderQcfMushafPage(pageNum, token) {
-    const canvas = $('kfqc-svg-canvas');
-    const isTajweed = Boolean(state.tajweedEnabled);
-    if (!canvas.querySelector('.qcf-mushaf-page')) {
-      canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف العثماني...</div>';
-    }
-
-    const [verses, fontFamily] = await Promise.all([
-      getQcomPageData(pageNum),
-      ensurePageQcfFont(pageNum, isTajweed),
-    ]);
-    if (token !== svgRenderToken) return;
-    if (!verses || verses.length === 0) throw new Error('صفحة فارغة');
-
-    // Load any rare cross-page v2_page font (e.g. p588 words appearing on Dar Al-Fajr V1 p587) in BOTH plain & Tajweed modes!
-    const extraV2Pages = new Set();
-    for (const v of verses) {
-      for (const w of v.words || []) {
-        const vp = Number(w.v2_page || pageNum);
-        if (vp !== pageNum && vp >= 1 && vp <= 604) extraV2Pages.add(vp);
-      }
-    }
-    if (extraV2Pages.size > 0) {
-      await Promise.all([...extraV2Pages].map((vp) => ensurePageQcfFont(vp, isTajweed).catch(() => {})));
-      if (token !== svgRenderToken) return;
-    }
-
-    // Group words strictly by exact Dar Al-Fajr / Medina 1405H 15-line Mushaf (V1) line_number
+  function buildQcfPageMarkup(pageNum, verses, fontFamily, isTajweed) {
     const linesMap = new Map();
     let lastSurahOnPage = 1;
 
@@ -5483,7 +5612,7 @@ button {
       const sNum = Number(sStr);
       const aNum = Number(aStr);
       const key = `${sNum}:${aNum}`;
-      const words = (v.words || []).filter((w) => Number(w.page_number || pageNum) === pageNum);
+      const words = (v.words || []).filter((w) => Number(w.v2_page || w.page_number || pageNum) === pageNum);
       if (words.length > 0) lastSurahOnPage = sNum;
 
       for (const w of words) {
@@ -5497,7 +5626,6 @@ button {
           textUthmani: w.text_uthmani || '',
           audioUrl: w.audio_url || '',
           codeV2: w.code_v2 || w.code_v1 || '',
-          v2Page: Number(w.v2_page || pageNum),
           charType: w.char_type_name || 'word',
         });
       }
@@ -5515,23 +5643,13 @@ button {
           const hm = state.heatmap[w.key];
           const hmCls = hm?.status ? `hm-${hm.status}` : '';
           const actCls = activeAyahKey === w.key ? 'active-playing' : '';
-          let extraAttr = '';
-          if (w.v2Page !== pageNum) {
-            const xFam = getQcfFontFamily(w.v2Page, isTajweed);
-            const pal = isTajweed && state.theme === 'dark' ? `font-palette:--qcf-dark-${w.v2Page};` : '';
-            extraAttr = ` data-v2-page="${w.v2Page}" style="font-family:'${xFam}',serif;${pal}"`;
-          }
           const wordMeta = ` data-word-pos="${w.position}" data-word-text="${escapeHtml(w.textUthmani)}" data-word-audio="${escapeHtml(w.audioUrl)}"`;
-          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}"${wordMeta}${extraAttr}>${w.codeV2}</span>`;
+          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}"${wordMeta}>${w.codeV2}</span>`;
         })
         .join('');
       const alignCls = isOpeningPage || wordsInLine.length <= 3 ? 'short-line' : 'justified';
       return `<div class="qcf-line ${alignCls}" data-line="${ln}">${lineInner}</div>`;
     };
-
-    // Silently pre-warm the opposite plain/Tajweed font for instant 0ms color toggle!
-    ensurePageQcfFont(pageNum, !isTajweed).catch(() => {});
-    extraV2Pages.forEach((vp) => ensurePageQcfFont(vp, !isTajweed).catch(() => {}));
 
     const rowsHtml = [];
     let bannerCount = 0;
@@ -5549,9 +5667,7 @@ button {
         rowsHtml.push(renderWordsLine(ln));
       }
     } else {
-      // Exact 15-line Dar Al-Fajr / Medina Mushaf slot algorithm (Lines 1..15)
-      // Preserves exact word breaks, cross-page Surah banners (e.g. Page 586 Line 15 = Al-Infitar),
-      // top-of-page Basmalah (e.g. Page 587 Line 1), and At-Tawbah without Basmalah (Page 187).
+      // Pure King Fahd Complex Medina Mushaf 15-line slot layout (Lines 1..15)
       const lineCount = 15;
       for (let line = 1; line <= lineCount; line++) {
         if (linesMap.has(line)) {
@@ -5559,7 +5675,7 @@ button {
           continue;
         }
 
-        // Empty line slot: find the next populated line on this page
+        // Find the next populated line on this page
         let next = -1;
         for (let k = line + 1; k <= lineCount; k++) {
           if (linesMap.has(k)) {
@@ -5569,18 +5685,17 @@ button {
         }
 
         if (next === -1) {
-          // Trailing empty line at the bottom of the page -> Cross-page Surah Banner for next Surah!
+          // Trailing empty slot(s) at the bottom of the page
           const nextSurahNum = lastSurahOnPage + 1;
-          if (nextSurahNum <= 114) {
-            if (line === lineCount - 1 && !linesMap.has(lineCount)) {
-              rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
-              bannerCount += 1;
-            } else if (line === lineCount && !linesMap.has(lineCount - 1)) {
-              if (nextSurahNum !== 9) rowsHtml.push(buildOttomanBasmalahHtml());
-            } else {
-              rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
-              bannerCount += 1;
-            }
+          const remaining = lineCount - line + 1;
+          if (nextSurahNum <= 114 && remaining === 1) {
+            rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
+            bannerCount += 1;
+          } else if (nextSurahNum <= 114 && remaining === 2 && !linesMap.has(line + 1)) {
+            rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurahNum)));
+            bannerCount += 1;
+            if (nextSurahNum !== 9) rowsHtml.push(buildOttomanBasmalahHtml());
+            line += 1;
           } else {
             rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
           }
@@ -5590,11 +5705,16 @@ button {
           const nextAyah = nextEntry.ayahNum;
           const hasBasmalah = nextSurah !== 1 && nextSurah !== 9;
 
-          if (hasBasmalah && next === line + 1 && nextAyah === 1) {
-            rowsHtml.push(buildOttomanBasmalahHtml());
-          } else if (nextAyah === 1) {
-            rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurah)));
-            bannerCount += 1;
+          if (nextAyah === 1) {
+            const dist = next - line;
+            if (hasBasmalah && dist === 1) {
+              rowsHtml.push(buildOttomanBasmalahHtml());
+            } else if ((hasBasmalah && dist === 2) || (!hasBasmalah && dist === 1)) {
+              rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurah)));
+              bannerCount += 1;
+            } else {
+              rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
+            }
           } else {
             rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
           }
@@ -5603,26 +5723,106 @@ button {
     }
 
     const densityCls = bannerCount >= 3 ? 'banners-dense-3' : bannerCount === 2 ? 'banners-dense-2' : '';
-
-    canvas.innerHTML = `
-      <div class="qcf-mushaf-page ${isOpeningPage ? 'opening-page' : ''} ${isTajweed ? 'tajweed-active' : ''} ${densityCls}" style="font-family: '${fontFamily}', 'Amiri Quran', serif;">
+    return `
+      <div class="qcf-mushaf-page ${isOpeningPage ? 'opening-page' : ''} ${isTajweed ? 'tajweed-active' : ''} ${densityCls}" data-page-num="${pageNum}" style="font-family: '${fontFamily}', 'Amiri Quran', serif;">
         ${rowsHtml.join('')}
       </div>
     `;
+  }
 
-    const pageEl = canvas.querySelector('.qcf-mushaf-page');
-    if (pageEl) {
+  async function renderQcfMushafPage(pageNum, token) {
+    const canvas = $('kfqc-svg-canvas');
+    const stage = $('ornate-svg-stage');
+    const isTajweed = Boolean(state.tajweedEnabled);
+    const spreadMode = isTwoPageSpreadMode();
+    const pagesToRender = getSpreadPages(pageNum);
+    currentVisiblePages = pagesToRender;
+    lastRenderedSpreadMode = spreadMode;
+    stage?.classList.toggle('is-spread-mode', spreadMode && pagesToRender.length > 1);
+
+    if (!canvas.querySelector('.qcf-mushaf-page')) {
+      canvas.innerHTML = '<div class="loading-state">جاري تحميل مصحف المدينة المنورة...</div>';
+    }
+
+    const loadedPages = await Promise.all(
+      pagesToRender.map(async (p) => {
+        const [verses, fontFamily] = await Promise.all([
+          getQcomPageData(p),
+          ensurePageQcfFont(p, isTajweed),
+        ]);
+        // Silently pre-warm opposite plain/Tajweed font for instant 0ms color toggle
+        ensurePageQcfFont(p, !isTajweed).catch(() => {});
+        return { pageNum: p, verses, fontFamily };
+      })
+    );
+    if (token !== svgRenderToken) return;
+    if (!loadedPages[0]?.verses?.length) throw new Error('صفحة فارغة');
+
+    if (spreadMode && loadedPages.length === 2) {
+      const [rightData, leftData] = loadedPages;
+      const rightMarkup = buildQcfPageMarkup(rightData.pageNum, rightData.verses, rightData.fontFamily, isTajweed);
+      const leftMarkup = buildQcfPageMarkup(leftData.pageNum, leftData.verses, leftData.fontFamily, isTajweed);
+
+      canvas.innerHTML = `
+        <div class="mushaf-spread-grid" data-spread="${rightData.pageNum}-${leftData.pageNum}">
+          <div class="mushaf-spread-pane pane-right" data-spread-page="${rightData.pageNum}">
+            <div class="spread-pane-head">
+              <span class="running-juz" data-pane-juz="${rightData.pageNum}"></span>
+              <span class="running-surah" data-pane-surah="${rightData.pageNum}"></span>
+            </div>
+            <div class="spread-pane-body">${rightMarkup}</div>
+            <div class="spread-pane-foot">
+              <div class="app-page-pill" aria-label="رقم الصفحة"><span class="page-medallion-num">${toArabicNum(rightData.pageNum)}</span></div>
+            </div>
+          </div>
+          <div class="mushaf-spread-spine" aria-hidden="true"></div>
+          <div class="mushaf-spread-pane pane-left" data-spread-page="${leftData.pageNum}">
+            <div class="spread-pane-head">
+              <span class="running-juz" data-pane-juz="${leftData.pageNum}"></span>
+              <span class="running-surah" data-pane-surah="${leftData.pageNum}"></span>
+            </div>
+            <div class="spread-pane-body">${leftMarkup}</div>
+            <div class="spread-pane-foot">
+              <div class="app-page-pill" aria-label="رقم الصفحة"><span class="page-medallion-num">${toArabicNum(leftData.pageNum)}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const single = loadedPages[0];
+      canvas.innerHTML = buildQcfPageMarkup(single.pageNum, single.verses, single.fontFamily, isTajweed);
+    }
+
+    const pageEls = canvas.querySelectorAll('.qcf-mushaf-page');
+    if (pageEls.length > 0) {
       applyQcfDarkPaletteToCurrentPage();
-      bindQcfPageInteractions(pageEl);
+      pageEls.forEach((pEl) => bindQcfPageInteractions(pEl));
+      syncSpreadPaneHeaders(pagesToRender);
       fitQcfPageToViewport();
       requestAnimationFrame(() => fitQcfPageToViewport());
     }
     preloadNeighborPages(pageNum);
   }
 
+  function syncSpreadPaneHeaders(pages) {
+    pages.forEach((p) => {
+      const pd = pageCache.get(p);
+      if (!pd?.ayahs?.length) return;
+      const pSurahs = [];
+      for (const a of pd.ayahs) {
+        const sClean = stripSurahPrefix(a.surah.name);
+        if (sClean && !pSurahs.includes(sClean)) pSurahs.push(sClean);
+      }
+      const jEl = document.querySelector(`[data-pane-juz="${p}"]`);
+      const sEl = document.querySelector(`[data-pane-surah="${p}"]`);
+      if (jEl) jEl.textContent = formatJuzOrdinal(pd.ayahs[0].juz || 1);
+      if (sEl) sEl.textContent = pSurahs.slice(0, 2).join(' · ') || stripSurahPrefix(pd.ayahs[0].surah.name);
+    });
+  }
+
   function updateEditionShortLabel() {
     const shortEl = $('mushaf-edition-short');
-    if (shortEl) shortEl.textContent = 'حفص';
+    if (shortEl) shortEl.textContent = 'المدينة';
   }
 
   let svgRenderToken = 0;
@@ -5632,9 +5832,16 @@ button {
 
     const canvas = $('kfqc-svg-canvas');
     const track = $('mushaf-swipe-track');
+    const spreadMode = isTwoPageSpreadMode();
+    const pages = getSpreadPages(currentDisplayPage);
+    currentVisiblePages = pages;
+    lastRenderedSpreadMode = spreadMode;
+    $('ornate-svg-stage')?.classList.toggle('is-spread-mode', spreadMode && pages.length > 1);
 
     $('page-medallion').textContent = toArabicNum(currentDisplayPage);
-    $('mushaf-page-badge').textContent = `ص ${toArabicNum(currentDisplayPage)}`;
+    $('mushaf-page-badge').textContent = pages.length === 2
+      ? `ص ${toArabicNum(pages[0])}–${toArabicNum(pages[1])}`
+      : `ص ${toArabicNum(currentDisplayPage)}`;
     $('mushaf-running-head')?.classList.remove('hidden');
     updateEditionShortLabel();
 
@@ -5650,27 +5857,49 @@ button {
       });
     }
 
-    // Update top header & classic Mushaf running header (Juz ordinal on right, Surah(s) on left)
-    getPageData(currentDisplayPage).then((pd) => {
-      if (token !== svgRenderToken || !pd?.ayahs?.length) return;
-      const first = pd.ayahs[0];
-      const last = pd.ayahs[pd.ayahs.length - 1];
-      const uniqueSurahs = [];
-      for (const a of pd.ayahs) {
-        const sClean = stripSurahPrefix(a.surah.name);
-        if (sClean && !uniqueSurahs.includes(sClean)) uniqueSurahs.push(sClean);
-      }
+    // Update top HUD header & per-page running headers (Juz ordinal on right, Surah(s) on left)
+    Promise.all(pages.map((p) => getPageData(p).catch(() => null))).then((pdList) => {
+      if (token !== svgRenderToken) return;
+      const validPds = pdList.filter((pd) => pd?.ayahs?.length);
+      if (validPds.length === 0) return;
+
+      const allAyahs = validPds.flatMap((pd) => pd.ayahs);
+      const first = allAyahs[0];
+      const last = allAyahs[allAyahs.length - 1];
       const title = formatSurahDisplayName(
         first.surah.name === last.surah.name ? first.surah.name : `${first.surah.name} — ${last.surah.name}`
       );
-      const runningSurahText = uniqueSurahs.slice(0, 2).join(' · ') || stripSurahPrefix(first.surah.name);
       const juzShort = `الجزء ${toArabicNum(first.juz || 1)}`;
-      const juzOrdinal = formatJuzOrdinal(first.juz || 1);
 
       $('mushaf-surah-name').textContent = title;
       $('mushaf-juz-badge').textContent = juzShort;
-      if ($('running-surah-name')) $('running-surah-name').textContent = runningSurahText;
-      if ($('running-juz-name')) $('running-juz-name').textContent = juzOrdinal;
+
+      const primaryPd = pdList[0] || validPds[0];
+      if (primaryPd?.ayahs?.length) {
+        const uSurahs = [];
+        for (const a of primaryPd.ayahs) {
+          const sClean = stripSurahPrefix(a.surah.name);
+          if (sClean && !uSurahs.includes(sClean)) uSurahs.push(sClean);
+        }
+        if ($('running-surah-name')) $('running-surah-name').textContent = uSurahs.slice(0, 2).join(' · ') || stripSurahPrefix(primaryPd.ayahs[0].surah.name);
+        if ($('running-juz-name')) $('running-juz-name').textContent = formatJuzOrdinal(primaryPd.ayahs[0].juz || 1);
+      }
+
+      // Populate individual right/left spread headers when in 2-page landscape spread
+      pages.forEach((p, idx) => {
+        const pd = pdList[idx];
+        if (!pd?.ayahs?.length) return;
+        const pSurahs = [];
+        for (const a of pd.ayahs) {
+          const sClean = stripSurahPrefix(a.surah.name);
+          if (sClean && !pSurahs.includes(sClean)) pSurahs.push(sClean);
+        }
+        const jEl = document.querySelector(`[data-pane-juz="${p}"]`);
+        const sEl = document.querySelector(`[data-pane-surah="${p}"]`);
+        if (jEl) jEl.textContent = formatJuzOrdinal(pd.ayahs[0].juz || 1);
+        if (sEl) sEl.textContent = pSurahs.slice(0, 2).join(' · ') || stripSurahPrefix(pd.ayahs[0].surah.name);
+      });
+
       const marginInd = $('margin-page-indicator');
       if (marginInd) marginInd.textContent = `صفحة ${toArabicNum(currentDisplayPage)} · ${title}`;
     }).catch(() => {});
@@ -5679,7 +5908,7 @@ button {
       renderPageMargin(currentDisplayPage);
     }
 
-    // 15-Line QCF Medina Mushaf (Hafs) with Ottoman Ornaments & 1-Tap Tajweed!
+    // King Fahd Complex Medina Mushaf (1 page in portrait, 2 pages side-by-side in landscape!)
     try {
       await renderQcfMushafPage(currentDisplayPage, token);
       return;
@@ -5689,7 +5918,7 @@ button {
     }
 
     const riwaya = 'hafs';
-    canvas.innerHTML = '<div class="loading-state">جاري تحميل صفحة المصحف...</div>';
+    canvas.innerHTML = '<div class="loading-state">جاري تحميل مصحف المدينة المنورة...</div>';
 
     try {
       const svgMarkup = await getMushafSvg(riwaya, currentDisplayPage);
@@ -5811,10 +6040,25 @@ button {
   }
 
   // ==================== FINGER SWIPE GESTURES (WAHY PAGE FLIP) ====================
+  function stepMushafPage(dir) {
+    const spread = isTwoPageSpreadMode();
+    if (!spread) {
+      const target = Math.max(1, Math.min(604, currentDisplayPage + dir));
+      if (target !== currentDisplayPage) goToPage(target, dir);
+      return;
+    }
+    const pages = getSpreadPages(currentDisplayPage);
+    const baseRight = pages[0];
+    const targetRight = dir > 0 ? Math.min(603, baseRight + 2) : Math.max(1, baseRight - 2);
+    if (targetRight !== baseRight) {
+      goToPage(targetRight, dir);
+    }
+  }
+
   function goToPage(pageNum, slideDir = 0) {
     const track = $('mushaf-swipe-track');
     const target = Math.max(1, Math.min(604, Number(pageNum) || 1));
-    if (target === currentDisplayPage && state.scopeMode === 'page') {
+    if (target === currentDisplayPage && state.scopeMode === 'page' && lastRenderedSpreadMode === isTwoPageSpreadMode()) {
       if (track) track.style.transform = 'translateX(0)';
       return;
     }
@@ -5869,21 +6113,32 @@ button {
       if (e && e.cancelable) e.preventDefault();
 
       lastDx = dx;
-      // Arabic RTL Mushaf: drag RIGHT (dx > 0) = Next Page (+1); drag LEFT (dx < 0) = Prev Page (-1)
+      // Arabic RTL Mushaf: drag RIGHT (dx > 0) = Next Page/Spread; drag LEFT (dx < 0) = Prev Page/Spread
       const goingNext = dx > 0;
-      const atBoundary = (goingNext && currentDisplayPage >= 604) || (!goingNext && currentDisplayPage <= 1);
+      const spread = isTwoPageSpreadMode();
+      const pages = getSpreadPages(currentDisplayPage);
+      const firstVis = pages[0];
+      const lastVis = pages[pages.length - 1];
+      const atBoundary = (goingNext && lastVis >= 604) || (!goingNext && firstVis <= 1);
       const resistedDx = atBoundary ? dx * 0.22 : dx * 0.72;
       track.style.transform = `translateX(${resistedDx}px)`;
 
       if (indicator && Math.abs(dx) > 22) {
-        const nextNum = goingNext ? currentDisplayPage + 1 : currentDisplayPage - 1;
-        if (nextNum >= 1 && nextNum <= 604) {
+        if (atBoundary) {
+          indicator.textContent = goingNext ? 'نهاية المصحف الشريف' : 'بداية المصحف الشريف';
+          indicator.classList.remove('hidden');
+        } else if (spread) {
+          const nextRight = goingNext ? Math.min(603, firstVis + 2) : Math.max(1, firstVis - 2);
+          const nextLeft = Math.min(604, nextRight + 1);
+          indicator.textContent = goingNext
+            ? `الصفحتان التاليتان ${toArabicNum(nextRight)}–${toArabicNum(nextLeft)} ›`
+            : `‹ الصفحتان السابقتان ${toArabicNum(nextRight)}–${toArabicNum(nextLeft)}`;
+          indicator.classList.remove('hidden');
+        } else {
+          const nextNum = goingNext ? currentDisplayPage + 1 : currentDisplayPage - 1;
           indicator.textContent = goingNext
             ? `الصفحة التالية ${toArabicNum(nextNum)} ›`
             : `‹ الصفحة السابقة ${toArabicNum(nextNum)}`;
-          indicator.classList.remove('hidden');
-        } else {
-          indicator.textContent = goingNext ? 'نهاية المصحف الشريف' : 'بداية المصحف الشريف';
           indicator.classList.remove('hidden');
         }
       }
@@ -5903,12 +6158,13 @@ button {
         suppressNextClick = true;
         setTimeout(() => { suppressNextClick = false; }, 220);
         const goingNext = lastDx > 0;
-        if (goingNext && currentDisplayPage < 604) {
-          goToPage(currentDisplayPage + 1, 1);
+        const pages = getSpreadPages(currentDisplayPage);
+        if (goingNext && pages[pages.length - 1] < 604) {
+          stepMushafPage(1);
           return;
         }
-        if (!goingNext && currentDisplayPage > 1) {
-          goToPage(currentDisplayPage - 1, -1);
+        if (!goingNext && pages[0] > 1) {
+          stepMushafPage(-1);
           return;
         }
       }
@@ -5954,18 +6210,31 @@ button {
       setTimeout(fitQcfPageToViewport, 280);
     });
 
-    window.addEventListener('resize', () => {
-      if (activeScreen === 'mushaf' && state.viewStyle === 'ornate') {
+    let resizeTimer = null;
+    const handleViewportChange = () => {
+      if (activeScreen !== 'mushaf' || state.viewStyle !== 'ornate') return;
+      const nowSpread = isTwoPageSpreadMode();
+      if (nowSpread !== lastRenderedSpreadMode) {
+        renderOrnateMushafPage(currentDisplayPage);
+      } else {
         fitQcfPageToViewport();
       }
+    };
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleViewportChange, 80);
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(handleViewportChange, 120);
+      setTimeout(handleViewportChange, 320);
     });
 
     // Keyboard arrow navigation
     window.addEventListener('keydown', (e) => {
       if (activeScreen !== 'mushaf') return;
       if (e.target.matches('input, select, textarea')) return;
-      if (e.key === 'ArrowLeft') goToPage(currentDisplayPage + 1, 1);
-      else if (e.key === 'ArrowRight') goToPage(currentDisplayPage - 1, -1);
+      if (e.key === 'ArrowLeft') stepMushafPage(1);
+      else if (e.key === 'ArrowRight') stepMushafPage(-1);
     });
   }
 
@@ -6456,7 +6725,7 @@ button {
     activeGroupKeys = new Set(groupKeys);
 
     if (state.viewStyle === 'ornate') {
-      if (ayahPage && ayahPage !== currentDisplayPage) {
+      if (ayahPage && !currentVisiblePages.includes(ayahPage)) {
         renderOrnateMushafPage(ayahPage, ayahPage > currentDisplayPage ? 1 : -1);
       } else {
         applySvgPolygonStates();
@@ -8148,7 +8417,7 @@ button {
         persistState();
         renderViewMode();
         closeSheet('appearance-sheet');
-        showToast('مصحف المدينة العثماني (حفص عن عاصم)');
+        showToast('مصحف المدينة المنورة (حفص عن عاصم)');
       });
     });
 
@@ -8173,9 +8442,9 @@ button {
       persistState();
     });
 
-    // Edge page buttons & Margin page arrows
-    $('mushaf-prev-page-btn')?.addEventListener('click', (e) => { e.stopPropagation(); goToPage(currentDisplayPage - 1, -1); });
-    $('mushaf-next-page-btn')?.addEventListener('click', (e) => { e.stopPropagation(); goToPage(currentDisplayPage + 1, 1); });
+    // Edge page buttons (1 page in portrait, 2-page spread in landscape) & Margin page arrows
+    $('mushaf-prev-page-btn')?.addEventListener('click', (e) => { e.stopPropagation(); stepMushafPage(-1); });
+    $('mushaf-next-page-btn')?.addEventListener('click', (e) => { e.stopPropagation(); stepMushafPage(1); });
     $('margin-prev-page-btn')?.addEventListener('click', () => goToPage(currentDisplayPage - 1));
     $('margin-next-page-btn')?.addEventListener('click', () => goToPage(currentDisplayPage + 1));
 
