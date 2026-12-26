@@ -2992,22 +2992,27 @@ button {
   gap: 6px;
 }
 
-@media (max-width: 390px) {
+@media (max-width: 420px) {
   .listen-pill-btn, .tajweed-pill-btn {
     padding: 0 7px;
     font-size: 0.72rem;
     height: 34px;
   }
   .surah-index-trigger {
-    max-width: 40%;
+    max-width: 42%;
     min-width: 0;
     overflow: hidden;
-    padding: 4px 7px;
+    padding: 4px 8px;
   }
   .surah-trigger-meta {
+    max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  #mushaf-edition-short,
+  .surah-trigger-meta .meta-dot:last-of-type {
+    display: none;
   }
 }
 
@@ -3679,19 +3684,15 @@ button {
         </div>
 
         <div class="sheet-group">
-          <label class="sheet-label">طبعة ورسم المصحف</label>
+          <label class="sheet-label">رواية المصحف</label>
           <div class="edition-picker">
             <button class="riwaya-btn active" data-edition="hafs" id="ed-hafs-btn">
-              <strong>مصحف المدينة (حفص — الافتراضي)</strong>
-              <span>صفحة هاتف أصلية بملء الشاشة · خط فائق الوضوح وآيات تفاعلية</span>
+              <strong>مصحف المدينة العثماني (حفص — الافتراضي)</strong>
+              <span>١٥ سطراً بنفس بدايات ونهايات صفحات وسور وآيات دار الفجر · ألوان تجويد بضغطة</span>
             </button>
             <button class="riwaya-btn" data-edition="warsh" id="ed-warsh-btn">
               <strong>مصحف المدينة (ورش عن نافع)</strong>
               <span>صفحة هاتف أصلية بملء الشاشة · رواية ورش التفاعلية</span>
-            </button>
-            <button class="riwaya-btn" data-edition="dar_alfajr" id="ed-dar-alfajr-btn">
-              <strong>طبعة دار الفجر (التفصيل الموضوعي)</strong>
-              <span>الطبعة المصورة بالتدرج اللوني وبهامشها التبيان</span>
             </button>
           </div>
         </div>
@@ -3810,8 +3811,17 @@ button {
           <div class="field-group">
             <label for="listen-loop-select">التكرار</label>
             <select id="listen-loop-select" class="select-input">
-              <option value="once" selected>مرة واحدة</option>
-              <option value="loop">تكرار مستمر</option>
+              <option value="1" selected>١ مرة (مرة واحدة)</option>
+              <option value="2">٢ مرتان</option>
+              <option value="3">٣ مرات</option>
+              <option value="4">٤ مرات</option>
+              <option value="5">٥ مرات</option>
+              <option value="6">٦ مرات</option>
+              <option value="7">٧ مرات</option>
+              <option value="8">٨ مرات</option>
+              <option value="9">٩ مرات</option>
+              <option value="10">١٠ مرات</option>
+              <option value="loop">تكرار مستمر (∞)</option>
             </select>
           </div>
         </div>
@@ -4087,7 +4097,7 @@ button {
       spanTo: 98,
       fullStart: 'fatihah',
       speed: 1,
-      loop: 'once',
+      loop: '1',
     },
     heatmap: {},
     srs: [],
@@ -4172,10 +4182,9 @@ button {
     }
 
     const chosen = localData || serverData || {};
-    const needsV41Migration = !chosen.migratedV41;
-    const ed = needsV41Migration
-      ? (chosen.mushafEdition === 'warsh' ? 'warsh' : 'hafs')
-      : (chosen.mushafEdition || 'hafs');
+    const ed = chosen.mushafEdition === 'warsh' ? 'warsh' : 'hafs';
+    const mergedListen = { ...DEFAULT_STATE.listenPrefs, ...(chosen.listenPrefs || {}) };
+    if (mergedListen.loop === 'once' || !mergedListen.loop) mergedListen.loop = '1';
 
     state = {
       ...DEFAULT_STATE,
@@ -4186,11 +4195,11 @@ button {
       riwaya: ed === 'warsh' ? 'warsh' : chosen.riwaya || 'hafs',
       marginTab: chosen.marginTab || 'wahidi',
       zoomPct: Number(chosen.zoomPct) || 100,
-      listenPrefs: { ...DEFAULT_STATE.listenPrefs, ...(chosen.listenPrefs || {}) },
+      listenPrefs: mergedListen,
       heatmap: { ...(serverData?.heatmap || {}), ...(localData?.heatmap || {}) },
       srs: Array.isArray(chosen.srs) ? chosen.srs : [],
     };
-    if (needsV41Migration) persistState();
+    if (chosen.mushafEdition === 'dar_alfajr' || !chosen.migratedV41) persistState();
   }
 
   // ==================== TOAST & THEME ====================
@@ -4574,7 +4583,7 @@ button {
   }
 
   function getQcfFontFamily(pageNum, isTajweed) {
-    return isTajweed ? `QCF_V4_TAJ_${pageNum}` : `QCF_V1_PLN_${pageNum}`;
+    return isTajweed ? `QCF_V4_TAJ_${pageNum}` : `QCF_V2_PLN_${pageNum}`;
   }
 
   const injectedPalettePages = new Set();
@@ -4609,14 +4618,14 @@ button {
   }
 
   function ensurePageQcfFont(pageNum, isTajweed) {
-    const key = `${isTajweed ? 'v4' : 'v1'}:${pageNum}`;
+    const key = `${isTajweed ? 'v4' : 'v2'}:${pageNum}`;
     if (qcfFontPromises.has(key)) return qcfFontPromises.get(key);
 
     const family = getQcfFontFamily(pageNum, isTajweed);
     if (isTajweed) ensureDarkPaletteRule(pageNum, family);
     const url = isTajweed
       ? `https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/woff2/p${pageNum}.woff2`
-      : `https://verses.quran.foundation/fonts/quran/hafs/v1/woff2/p${pageNum}.woff2`;
+      : `https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p${pageNum}.woff2`;
 
     const p = (async () => {
       if (typeof FontFace === 'undefined') throw new Error('FontFace unavailable');
@@ -4844,10 +4853,27 @@ button {
 
     persistState();
 
-    // Seamless swap between QCF V1 Plain and QCF V4 COLRv1 Tajweed on exact 15-line Dar Al-Fajr layout!
-    if (state.viewStyle === 'ornate' && state.mushafEdition === 'hafs') {
+    // Pure color-only in-place swap on the EXACT SAME Mushaf page (QCF V2 plain <-> QCF V4 COLRv1 colors)!
+    const pageEl = $('kfqc-svg-canvas')?.querySelector('.qcf-mushaf-page');
+    if (state.viewStyle === 'ornate' && state.mushafEdition === 'hafs' && pageEl) {
       try {
-        await renderQcfMushafPage(currentDisplayPage, svgRenderToken);
+        const extraPages = new Set();
+        pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
+          const vp = Number(el.dataset.v2Page);
+          if (vp && vp !== currentDisplayPage) extraPages.add(vp);
+        });
+        const [mainFamily] = await Promise.all([
+          ensurePageQcfFont(currentDisplayPage, next),
+          ...[...extraPages].map((vp) => ensurePageQcfFont(vp, next).catch(() => {})),
+        ]);
+        pageEl.style.fontFamily = `'${mainFamily}', 'Amiri Quran', serif`;
+        pageEl.querySelectorAll('[data-v2-page]').forEach((el) => {
+          const vp = Number(el.dataset.v2Page);
+          if (vp) el.style.fontFamily = `'${getQcfFontFamily(vp, next)}', serif`;
+        });
+        pageEl.classList.toggle('tajweed-active', next);
+        applyQcfDarkPaletteToCurrentPage();
+        preloadNeighborPages(currentDisplayPage);
       } catch (_) {
         renderOrnateMushafPage(currentDisplayPage);
       }
@@ -4855,7 +4881,7 @@ button {
       renderMushafAyahs();
     }
 
-    showToast(next ? 'تم إظهار علامات التجويد الملونة ✨' : 'تم إخفاء علامات التجويد');
+    showToast(next ? 'تم إظهار ألوان التجويد على نفس الصفحة ✨' : 'تم إخفاء ألوان التجويد');
   }
 
   function bindQcfPageInteractions(pageEl) {
@@ -4929,19 +4955,17 @@ button {
     if (token !== svgRenderToken) return;
     if (!verses || verses.length === 0) throw new Error('صفحة فارغة');
 
-    // If Tajweed V4 is ON, ensure any rare cross-page v2_page font (e.g. p588 words on V1 p587) is also loaded!
-    if (isTajweed) {
-      const extraV2Pages = new Set();
-      for (const v of verses) {
-        for (const w of v.words || []) {
-          const vp = Number(w.v2_page || pageNum);
-          if (vp !== pageNum && vp >= 1 && vp <= 604) extraV2Pages.add(vp);
-        }
+    // Load any rare cross-page v2_page font (e.g. p588 words appearing on Dar Al-Fajr V1 p587) in BOTH plain & Tajweed modes!
+    const extraV2Pages = new Set();
+    for (const v of verses) {
+      for (const w of v.words || []) {
+        const vp = Number(w.v2_page || pageNum);
+        if (vp !== pageNum && vp >= 1 && vp <= 604) extraV2Pages.add(vp);
       }
-      if (extraV2Pages.size > 0) {
-        await Promise.all([...extraV2Pages].map((vp) => ensurePageQcfFont(vp, true).catch(() => {})));
-        if (token !== svgRenderToken) return;
-      }
+    }
+    if (extraV2Pages.size > 0) {
+      await Promise.all([...extraV2Pages].map((vp) => ensurePageQcfFont(vp, isTajweed).catch(() => {})));
+      if (token !== svgRenderToken) return;
     }
 
     // Group words strictly by exact Dar Al-Fajr / Medina 1405H 15-line Mushaf (V1) line_number
@@ -4963,8 +4987,7 @@ button {
           surahNum: sNum,
           ayahNum: aNum,
           key,
-          codeV1: w.code_v1 || w.code_v2 || '',
-          codeV2: w.code_v2 || '',
+          codeV2: w.code_v2 || w.code_v1 || '',
           v2Page: Number(w.v2_page || pageNum),
           charType: w.char_type_name || 'word',
         });
@@ -4981,19 +5004,21 @@ button {
           const hm = state.heatmap[w.key];
           const hmCls = hm?.status ? `hm-${hm.status}` : '';
           const actCls = activeAyahKey === w.key ? 'active-playing' : '';
-          const useV2 = isTajweed && Boolean(w.codeV2);
-          const glyph = useV2 ? w.codeV2 : w.codeV1;
           let extraAttr = '';
-          if (useV2 && w.v2Page !== pageNum) {
-            const xFam = getQcfFontFamily(w.v2Page, true);
-            const pal = state.theme === 'dark' ? `font-palette:--qcf-dark-${w.v2Page};` : '';
+          if (w.v2Page !== pageNum) {
+            const xFam = getQcfFontFamily(w.v2Page, isTajweed);
+            const pal = isTajweed && state.theme === 'dark' ? `font-palette:--qcf-dark-${w.v2Page};` : '';
             extraAttr = ` data-v2-page="${w.v2Page}" style="font-family:'${xFam}',serif;${pal}"`;
           }
-          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}"${extraAttr}>${glyph}</span>`;
+          return `<span class="qcf-word ${hmCls} ${actCls}" data-ayah-key="${w.key}" data-surah="${w.surahNum}" data-ayah="${w.ayahNum}"${extraAttr}>${w.codeV2}</span>`;
         })
         .join('');
       return `<div class="qcf-line" data-line="${ln}">${lineInner}</div>`;
     };
+
+    // Silently pre-warm the opposite plain/Tajweed font for instant 0ms color toggle!
+    ensurePageQcfFont(pageNum, !isTajweed).catch(() => {});
+    extraV2Pages.forEach((vp) => ensurePageQcfFont(vp, !isTajweed).catch(() => {}));
 
     const isOpeningPage = pageNum === 1 || pageNum === 2;
     const rowsHtml = [];
@@ -6354,7 +6379,8 @@ button {
     updateListenSpanSummary();
 
     if ($('listen-speed-select')) $('listen-speed-select').value = String(prefs.speed || state.speed || 1);
-    if ($('listen-loop-select')) $('listen-loop-select').value = prefs.loop || 'once';
+    const normLoop = prefs.loop === 'loop' ? 'loop' : String(Math.max(1, Math.min(10, Number(prefs.loop) || 1)));
+    if ($('listen-loop-select')) $('listen-loop-select').value = normLoop;
     setListenFullStart(prefs.fullStart || 'fatihah');
     setListenMode(prefs.mode || 'surah_range');
 
@@ -6406,6 +6432,9 @@ button {
 
     if (surahList.length === 0) return;
 
+    const isInfinite = cfg.loop === 'loop';
+    const totalRepeats = isInfinite ? Infinity : Math.max(1, Math.min(10, Number(cfg.loop) || 1));
+
     playToken += 1;
     const token = playToken;
     isPureListening = true;
@@ -6445,7 +6474,14 @@ button {
       let curSIdx = activeListenState.surahIdx;
       let curAIdx = activeListenState.ayahIdx;
 
-      do {
+      for (let rep = 1; rep <= totalRepeats; rep++) {
+        if (token !== playToken) return;
+        const repPrefix = isInfinite
+          ? `تكرار ${toArabicNum(rep)} (∞) · `
+          : totalRepeats > 1
+          ? `تكرار ${toArabicNum(rep)}/${toArabicNum(totalRepeats)} · `
+          : '';
+
         for (let si = curSIdx; si < surahList.length; si++) {
           if (token !== playToken) return;
           await waitWhilePaused(token);
@@ -6480,8 +6516,8 @@ button {
             $('session-step-title').textContent = `${sName} · ${reciterShort}`;
             $('session-step-detail').textContent =
               surahList.length > 1
-                ? `${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
-                : `استماع متواصل للسورة كاملة · ${reciterShort}`;
+                ? `${repPrefix}${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
+                : `${repPrefix}استماع متواصل للسورة كاملة · ${reciterShort}`;
             $('session-progress-fill').classList.remove('silence-bar');
 
             const url = getSurahAudioUrl(recKey, sNum);
@@ -6505,7 +6541,7 @@ button {
             }
 
             activeListenState.currentSurahAyahCount = ayahs.length;
-            const startAi = si === curSIdx ? Math.min(curAIdx, Math.max(0, ayahs.length - 1)) : 0;
+            const startAi = rep === 1 && si === curSIdx ? Math.min(curAIdx, Math.max(0, ayahs.length - 1)) : 0;
 
             for (let ai = startAi; ai < ayahs.length; ai++) {
               if (token !== playToken) return;
@@ -6526,8 +6562,8 @@ button {
               $('session-step-title').textContent = `${sName} · آية ${toArabicNum(ayahObj.numberInSurah)} — ${reciterShort}`;
               $('session-step-detail').textContent =
                 surahList.length > 1
-                  ? `${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
-                  : `استماع متواصل: آية ${toArabicNum(ayahObj.numberInSurah)} من ${toArabicNum(ayahs[ayahs.length - 1].numberInSurah)}`;
+                  ? `${repPrefix}${scopeLabel} · سورة ${toArabicNum(si + 1)}/${toArabicNum(surahList.length)}`
+                  : `${repPrefix}استماع متواصل: آية ${toArabicNum(ayahObj.numberInSurah)} من ${toArabicNum(ayahs[ayahs.length - 1].numberInSurah)}`;
 
               const pct = ((si + (ai + 1) / Math.max(1, ayahs.length)) / surahList.length) * 100;
               $('session-progress-fill').classList.remove('silence-bar');
@@ -6540,7 +6576,7 @@ button {
         }
         curSIdx = 0;
         curAIdx = 0;
-      } while (cfg.loop === 'loop' && token === playToken);
+      }
 
       if (token === playToken) {
         stopSession(true, 'بارك الله فيك! أتممت ورد الاستماع المتواصل');
@@ -7208,7 +7244,7 @@ button {
         spanTo: Number($('listen-span-to')?.value) || 98,
         fullStart: activeFullBtn?.dataset.fullStart || 'fatihah',
         speed: Number($('listen-speed-select')?.value) || 1,
-        loop: $('listen-loop-select')?.value || 'once',
+        loop: $('listen-loop-select')?.value || '1',
       };
       if (cfg.toAyah < cfg.fromAyah) cfg.toAyah = cfg.fromAyah;
       state.listenPrefs = cfg;
@@ -7317,7 +7353,7 @@ button {
     // Appearance sheet: Edition switcher
     document.querySelectorAll('.riwaya-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const ed = btn.dataset.edition || 'dar_alfajr';
+        const ed = btn.dataset.edition === 'warsh' ? 'warsh' : 'hafs';
         state.mushafEdition = ed;
         state.riwaya = ed === 'warsh' ? 'warsh' : 'hafs';
         state.viewStyle = 'ornate';
@@ -7325,7 +7361,7 @@ button {
         persistState();
         renderViewMode();
         closeSheet('appearance-sheet');
-        showToast(ed === 'dar_alfajr' ? 'تم اختيار مصحف دار الفجر الموضوعي' : ed === 'warsh' ? 'تم اختيار مصحف ورش' : 'تم اختيار مصحف حفص');
+        showToast(ed === 'warsh' ? 'تم اختيار مصحف ورش عن نافع' : 'تم اختيار مصحف المدينة العثماني (حفص)');
       });
     });
 
