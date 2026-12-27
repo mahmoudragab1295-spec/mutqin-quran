@@ -3843,13 +3843,13 @@ button {
 }
 
 /* ==========================================================================
-   MUTQIN v4.9.3 — WIDER, TALLER, RICHLY ORNATE OTTOMAN SURAH BANNER
+   MUTQIN v4.9.4 — LARGER MEDINA MUSHAF SURAH TITLE INSIDE ORNATE CARTOUCHE
    ========================================================================== */
 .ottoman-surah-banner {
   position: relative;
   width: 100%;
-  height: 52px;
-  min-height: 46px;
+  height: 56px;
+  min-height: 50px;
   margin: 1px 0 2px;
   border-radius: 12px;
   overflow: visible;
@@ -3874,16 +3874,23 @@ button {
   align-items: center;
   justify-content: center;
   font-family: 'KFGQPCUthmanicHafs', 'Amiri Quran', serif;
-  font-size: 1.12em;
+  font-size: 1.38em;
   font-weight: 400;
   color: #131B16;
-  line-height: 1.5;
+  line-height: 1.16;
   letter-spacing: 0;
   white-space: nowrap;
-  padding: 2px 14px 4px;
-  max-width: 68%;
+  padding: 0 10px 2px;
+  max-width: 72%;
   transform: translateY(-1px);
   text-shadow: none;
+}
+
+.running-surah {
+  font-family: 'KFGQPCUthmanicHafs', 'Amiri Quran', serif;
+  font-size: 1.16rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 [data-theme="dark"] .surah-cartouche-bg {
@@ -3901,29 +3908,32 @@ button {
 }
 
 .qcf-mushaf-page.banners-dense-2 .ottoman-surah-banner {
-  height: 44px;
-  min-height: 40px;
+  height: 48px;
+  min-height: 44px;
 }
 .qcf-mushaf-page.banners-dense-2 .ottoman-surah-title {
-  font-size: 1.0em;
-  padding: 1px 10px 3px;
+  font-size: 1.24em;
+  line-height: 1.14;
+  padding: 0 8px 1px;
 }
 
 .qcf-mushaf-page.banners-dense-3 .ottoman-surah-banner {
-  height: 38px;
-  min-height: 35px;
+  height: 42px;
+  min-height: 38px;
 }
 .qcf-mushaf-page.banners-dense-3 .ottoman-surah-title {
-  font-size: 0.90em;
-  padding: 1px 8px 2px;
+  font-size: 1.10em;
+  line-height: 1.12;
+  padding: 0 6px 1px;
 }
 
 .spread-pane-body .ottoman-surah-banner {
-  height: 44px;
-  min-height: 40px;
+  height: 46px;
+  min-height: 42px;
 }
 .spread-pane-body .ottoman-surah-title {
-  font-size: 1.0em;
+  font-size: 1.22em;
+  line-height: 1.14;
 }
 
 </style>
@@ -5745,9 +5755,9 @@ button {
             <circle cx="230" cy="56.5" r="2.2" fill="#166D3E" stroke="#C89B3C" stroke-width="0.9"/>
           </g>
 
-          <!-- Central Wide & Tall Illuminated Ogee Title Cartouche (x: 68..392, y: 9..53) -->
-          <path class="surah-cartouche-inner" d="M84 9.5 H376 C384 9.5 388 15 391 22 C394 27 397 29.5 400 31 C397 32.5 394 35 391 40 C388 47 384 52.5 376 52.5 H84 C76 52.5 72 47 69 40 C66 35 63 32.5 60 31 C63 29.5 66 27 69 22 C72 15 76 9.5 84 9.5 Z" fill="#FCF9EE" fill-opacity="0.94" stroke="#166D3E" stroke-opacity="0.58" stroke-width="1.25"/>
-          <path d="M86 12 H374 C381 12 384.5 16.5 387.5 23 C390 27.5 392.5 29.8 395 31 C392.5 32.2 390 34.5 387.5 39 C384.5 45.5 381 50 374 50 H86 C79 50 75.5 45.5 72.5 39 C70 34.5 67.5 32.2 65 31 C67.5 29.8 70 27.5 72.5 23 C75.5 16.5 79 12 86 12 Z" fill="none" stroke="#C89B3C" stroke-opacity="0.72" stroke-width="0.95"/>
+          <!-- Central Wide & Tall Illuminated Ogee Title Cartouche (x: 64..396, y: 6.5..55.5) -->
+          <path class="surah-cartouche-inner" d="M84 6.5 H376 C384 6.5 388 12.5 391 20.5 C394 26.5 397 29.5 400 31 C397 32.5 394 35.5 391 41.5 C388 49.5 384 55.5 376 55.5 H84 C76 55.5 72 49.5 69 41.5 C66 35.5 63 32.5 60 31 C63 29.5 66 26.5 69 20.5 C72 12.5 76 6.5 84 6.5 Z" fill="#FCF9EE" fill-opacity="0.96" stroke="#166D3E" stroke-opacity="0.58" stroke-width="1.2"/>
+          <path d="M86 8.8 H374 C381 8.8 384.5 14 387.5 21.5 C390 27 392.5 29.6 395 31 C392.5 32.4 390 35 387.5 40.5 C384.5 48 381 53.2 374 53.2 H86 C79 53.2 75.5 48 72.5 40.5 C70 35 67.5 32.4 65 31 C67.5 29.6 70 27 72.5 21.5 C75.5 14 79 8.8 86 8.8 Z" fill="none" stroke="#C89B3C" stroke-opacity="0.72" stroke-width="0.9"/>
 
           <!-- Left Ornate Ottoman 8-Pointed Shamsah Medallion -->
           <g transform="translate(36,31)">
@@ -5879,25 +5889,17 @@ button {
         });
       }
 
-      // Guarantee Surah title & all diacritics stay strictly inside the inner illuminated cartouche window
+      // Guarantee very long Surah titles stay strictly inside the inner illuminated cartouche width
       pageEl.querySelectorAll('.ottoman-surah-banner').forEach((bannerEl) => {
         const titleEl = bannerEl.querySelector('.ottoman-surah-title');
         if (!titleEl) return;
         titleEl.style.fontSize = '';
-        const availW = bannerEl.clientWidth * 0.64;
-        const availH = bannerEl.clientHeight * 0.72;
-        if (availW <= 40 || availH <= 16) return;
+        const availW = bannerEl.clientWidth * 0.66;
+        if (availW <= 40) return;
         const curFs = parseFloat(getComputedStyle(titleEl).fontSize) || fs;
-        let targetFs = curFs;
-        const tRect = titleEl.getBoundingClientRect();
         if (titleEl.scrollWidth > availW) {
-          targetFs = Math.min(targetFs, curFs * (availW / titleEl.scrollWidth) * 0.96);
-        }
-        if (tRect.height > availH) {
-          targetFs = Math.min(targetFs, curFs * (availH / tRect.height) * 0.96);
-        }
-        if (targetFs < curFs - 0.3) {
-          titleEl.style.fontSize = `${Math.max(13, targetFs).toFixed(1)}px`;
+          const targetFs = curFs * (availW / titleEl.scrollWidth) * 0.96;
+          titleEl.style.fontSize = `${Math.max(15, targetFs).toFixed(1)}px`;
         }
       });
     });
