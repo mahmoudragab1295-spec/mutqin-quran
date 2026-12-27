@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#115E43" />
+  <meta name="theme-color" content="#FCF9EE" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>مُتْقِن — المصحف الشريف للحفظ الترابطي والمراجعة</title>
-  <meta name="description" content="تطبيق مُتْقِن للقرآن الكريم: مصحف المدينة العثماني (حفص) بعلامات التجويد وتقليب الصفحات بالمسح، الحفظ الترابطي، الاستماع المتواصل، تذييل أسباب النزول للواحدي، خريطة الذاكرة، والمراجعة المتباعدة." />
+  <meta name="description" content="تطبيق مُتْقِن للقرآن الكريم: مصحف المدينة المنورة (حفص) بعلامات التجويد وتقليب الصفحات بالمسح، الحفظ الترابطي، الاستماع المتواصل، تذييل أسباب النزول للواحدي، خريطة الذاكرة، والمراجعة المتباعدة." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -49,10 +49,12 @@
   --font-ui: 'Tajawal', system-ui, -apple-system, sans-serif;
   --font-quran: 'Amiri Quran', 'Amiri', serif;
 
-  --topbar-h: 58px;
-  --bnav-h: 62px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --topbar-h: 50px;
+  --bnav-h: 56px;
+  --android-safe-top: 0px;
+  --android-safe-bottom: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--android-safe-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-safe-bottom, 0px));
 }
 
 [data-theme="dark"] {
@@ -3539,6 +3541,175 @@ button {
   }
 }
 
+/* ==========================================================================
+   MUTQIN v4.9 — NATIVE ANDROID MUSHAF QUALITY & REALISTIC FULL-SCREEN
+   ========================================================================== */
+[data-theme="light"] {
+  --bg-page: #FCF9EE;
+  --surface-hud: rgba(252, 249, 238, 0.94);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0B110E;
+  --surface-hud: rgba(11, 17, 14, 0.94);
+}
+
+/* Natural Printed Medina Mushaf Paper Atmosphere (subtle book-page warmth & edge depth) */
+.ornate-svg-stage {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 253, 244, 0.75) 0%, rgba(248, 242, 224, 0.55) 100%),
+    var(--bg-page);
+  box-shadow:
+    inset -12px 0 22px -18px rgba(105, 82, 38, 0.22),
+    inset 12px 0 22px -18px rgba(105, 82, 38, 0.16);
+}
+
+[data-theme="dark"] .ornate-svg-stage {
+  background:
+    radial-gradient(ellipse at 50% 42%, #0F1713 0%, #090E0C 100%);
+  box-shadow:
+    inset -12px 0 22px -18px rgba(0, 0, 0, 0.65),
+    inset 12px 0 22px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Crisp High-Clarity King Fahd Medina Mushaf Calligraphy & Vector Ornaments */
+.qcf-mushaf-page {
+  color: #131B16;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] .qcf-mushaf-page {
+  color: #F5F0E3;
+}
+
+.ornate-svg-stage .qcf-mushaf-page {
+  padding: 2px 8px 2px;
+}
+
+.ottoman-surah-svg,
+.ottoman-ayah-rosette svg {
+  shape-rendering: geometricPrecision;
+}
+
+/* Slimmer, Natural Native Android Chrome (Paper-Matched Material-3 Feel) */
+.mushaf-topbar {
+  padding: calc(5px + var(--safe-top)) 10px 6px;
+  min-height: calc(48px + var(--safe-top));
+  background: var(--surface-hud);
+  border-bottom: 1px solid rgba(17, 94, 67, 0.09);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.topbar-icon-actions {
+  gap: 5px;
+}
+
+.hud-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(17, 94, 67, 0.05);
+  border: 1px solid rgba(17, 94, 67, 0.10);
+}
+
+[data-theme="dark"] .hud-icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(217, 178, 95, 0.14);
+}
+
+.hud-icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mini-audio-dock {
+  background: var(--surface-hud);
+  border-top: 1px solid rgba(17, 94, 67, 0.09);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.mini-audio-row {
+  padding: 5px 10px;
+  gap: 8px;
+}
+
+.mini-play-fab {
+  width: 36px;
+  height: 36px;
+}
+
+.bottom-nav {
+  height: calc(54px + var(--safe-bottom));
+  padding: 3px 6px calc(3px + var(--safe-bottom));
+  background: var(--surface-hud);
+  border-top: 1px solid rgba(17, 94, 67, 0.09);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+@media (max-width: 420px) {
+  .surah-index-trigger {
+    max-width: 37%;
+    padding: 3px 7px;
+  }
+  .surah-trigger-name {
+    font-size: 0.96rem;
+  }
+  .surah-trigger-meta {
+    font-size: 0.68rem;
+  }
+  .listen-pill-btn,
+  .tajweed-pill-btn {
+    padding: 0 6px;
+    font-size: 0.69rem;
+    height: 32px;
+    gap: 3px;
+  }
+  .hud-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .hud-icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .topbar-icon-actions {
+    gap: 4px;
+  }
+}
+
+/* True Realistic Edge-to-Edge Immersive Full-Screen Mode (.hud-hidden) */
+.mobile-app.hud-hidden #screen-mushaf {
+  background: var(--bg-page);
+}
+
+.mobile-app.hud-hidden .mushaf-viewport {
+  height: 100%;
+}
+
+.mobile-app.hud-hidden .ornate-svg-stage > .mushaf-page-running-head {
+  padding-top: calc(8px + var(--safe-top));
+  padding-bottom: 4px;
+  border-bottom-color: rgba(17, 94, 67, 0.08);
+}
+
+.mobile-app.hud-hidden .ornate-svg-stage > .mushaf-mini-footer {
+  padding-top: 3px;
+  padding-bottom: calc(8px + var(--safe-bottom));
+  border-top-color: rgba(17, 94, 67, 0.06);
+}
+
+.mobile-app.hud-hidden .ornate-svg-stage .qcf-mushaf-page {
+  padding: 4px 10px 4px;
+}
+
+.mobile-app.hud-hidden .mushaf-spread-grid {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+
 
 </style>
 </head>
@@ -3561,7 +3732,7 @@ button {
             <span class="meta-dot">•</span>
             <span id="mushaf-page-badge">ص ٥٦٢</span>
             <span class="meta-dot edition-dot">•</span>
-            <span id="mushaf-edition-short">حفص</span>
+            <span id="mushaf-edition-short">المدينة</span>
           </div>
         </button>
 
@@ -3576,7 +3747,10 @@ button {
             </span>
             <span>تجويد</span>
           </button>
-          <button class="hud-icon-btn" id="open-appearance-btn" title="طبعة المصحف والمظهر" aria-label="المظهر وطبعة المصحف">
+          <button class="hud-icon-btn" id="fullscreen-toggle-btn" title="ملء الشاشة الكامل" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button class="hud-icon-btn" id="open-appearance-btn" title="المصحف والمظهر" aria-label="المظهر والمصحف">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </button>
           <button class="hud-icon-btn" id="theme-toggle" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">
@@ -4773,6 +4947,11 @@ button {
   function applyTheme(theme) {
     state.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = $('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0B110E' : '#FCF9EE');
+    try {
+      window.MutqinAndroid?.setTheme(theme === 'dark');
+    } catch (_) {}
     const sun = document.querySelector('.sun-icon');
     const moon = document.querySelector('.moon-icon');
     if (sun && moon) {
@@ -4942,10 +5121,47 @@ button {
     }
   }
 
-  // ==================== WAHY SCREEN NAVIGATION & SHEETS ====================
+  // ==================== WAHY SCREEN NAVIGATION, IMMERSIVE FULLSCREEN & SHEETS ====================
+  let shownFullscreenTip = false;
+  function setImmersiveFullscreen(enable, { useWebFs = false, silent = false } = {}) {
+    const app = $('mobile-app');
+    if (!app) return;
+    const isNow = Boolean(enable);
+    app.classList.toggle('hud-hidden', isNow);
+    const fsBtn = $('fullscreen-toggle-btn');
+    if (fsBtn) fsBtn.setAttribute('aria-pressed', String(isNow));
+
+    // Real Native Android Immersive Full-Screen (hides Android Status Bar + Navigation Bar!)
+    try {
+      window.MutqinAndroid?.setImmersive(isNow);
+    } catch (_) {}
+
+    // Real Browser Fullscreen API when requested on web/tablet browsers
+    if (useWebFs && typeof document !== 'undefined') {
+      try {
+        if (isNow && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else if (!isNow && document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (_) {}
+    } else if (!isNow && document.fullscreenElement && document.exitFullscreen) {
+      try { document.exitFullscreen().catch(() => {}); } catch (_) {}
+    }
+
+    if (isNow && !silent && !shownFullscreenTip) {
+      shownFullscreenTip = true;
+      showToast('وضع ملء الشاشة الكامل · اضغط على الصفحة لإظهار الأدوات', 2200);
+    }
+
+    requestAnimationFrame(() => fitQcfPageToViewport());
+    setTimeout(fitQcfPageToViewport, 80);
+    setTimeout(fitQcfPageToViewport, 280);
+  }
+
   function switchScreen(screenName) {
     activeScreen = screenName;
-    $('mobile-app').classList.remove('hud-hidden');
+    setImmersiveFullscreen(false, { silent: true });
 
     document.querySelectorAll('.app-screen').forEach((sc) => {
       sc.classList.toggle('active', sc.dataset.screen === screenName);
@@ -4970,7 +5186,7 @@ button {
     const el = $(id);
     if (!el) return;
     lastSheetOpenedAt = Date.now();
-    $('mobile-app').classList.remove('hud-hidden');
+    setImmersiveFullscreen(false, { silent: true });
     el.classList.remove('hidden');
   }
 
@@ -5003,7 +5219,7 @@ button {
       return true;
     }
     if ($('mobile-app').classList.contains('hud-hidden')) {
-      $('mobile-app').classList.remove('hud-hidden');
+      setImmersiveFullscreen(false, { silent: true });
       return true;
     }
     return false;
@@ -5316,7 +5532,7 @@ button {
 
     pageEls.forEach((pageEl) => {
       const container = pageEl.closest('.spread-pane-body') || canvas;
-      const cw = Math.max(200, container.clientWidth - (inSpread ? 14 : 20));
+      const cw = Math.max(200, container.clientWidth - (inSpread ? 12 : 16));
       const ch = Math.max(240, container.clientHeight - 4);
       const isOpening = pageEl.classList.contains('opening-page');
 
@@ -5326,13 +5542,13 @@ button {
       let fs;
       if (isShortLandscape) {
         // Short phone in landscape: size comfortably to half-screen width so text stays large & crisp while scrolling smoothly
-        fs = isOpening ? cw / 11.2 : cw / 13.4;
-        fs = Math.max(14.5, Math.min(26, fs)) * zoomFactor;
+        fs = isOpening ? cw / 10.8 : cw / 12.8;
+        fs = Math.max(15, Math.min(27, fs)) * zoomFactor;
       } else {
         fs = isOpening
-          ? Math.min(cw / 10.8, ch / 13.5)
-          : Math.min(cw / 13.2, ch / 20.5);
-        fs = Math.max(14, Math.min(34, fs)) * zoomFactor;
+          ? Math.min(cw / 10.2, ch / 13.0)
+          : Math.min(cw / 12.6, ch / 19.6);
+        fs = Math.max(14.5, Math.min(36, fs)) * zoomFactor;
       }
       pageEl.style.fontSize = `${fs.toFixed(1)}px`;
 
@@ -5712,7 +5928,7 @@ button {
             } else if ((hasBasmalah && dist === 2) || (!hasBasmalah && dist === 1)) {
               rowsHtml.push(buildOttomanSurahBannerHtml(getSurahNameByNum(nextSurah)));
               bannerCount += 1;
-            } else {
+            } else if (line > 1) {
               rowsHtml.push(`<div class="qcf-line qcf-empty-spacer" data-line="${line}"></div>`);
             }
           } else {
@@ -6196,7 +6412,7 @@ button {
     });
     window.addEventListener('mouseup', onEnd);
 
-    // Tap anywhere on Mushaf -> close quick curtain if open, else toggle Wahy Immersive Full-Screen HUD!
+    // Tap anywhere on Mushaf -> close quick curtain if open, else toggle Realistic Android/Web Immersive Full-Screen!
     stage.addEventListener('click', (e) => {
       if (suppressNextClick || Date.now() - lastLongPressAt < 550) return;
       if (e.target.closest('button') || e.target.closest('.ottoman-ayah-rosette')) return;
@@ -6205,9 +6421,8 @@ button {
         curtain.classList.add('hidden');
         return;
       }
-      $('mobile-app').classList.toggle('hud-hidden');
-      setTimeout(fitQcfPageToViewport, 60);
-      setTimeout(fitQcfPageToViewport, 280);
+      const nextFull = !$('mobile-app').classList.contains('hud-hidden');
+      setImmersiveFullscreen(nextFull, { useWebFs: false });
     });
 
     let resizeTimer = null;
@@ -8250,6 +8465,27 @@ button {
       renderIndexSheetContent('');
       openSheet('index-sheet');
       setTimeout(() => $('index-search-input')?.focus(), 160);
+    });
+    let wasInWebFullscreen = false;
+    let lastWebFsAt = 0;
+    $('fullscreen-toggle-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextFull = !$('mobile-app').classList.contains('hud-hidden');
+      if (nextFull) lastWebFsAt = Date.now();
+      setImmersiveFullscreen(nextFull, { useWebFs: !window.MutqinAndroid });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const nowWebFs = Boolean(document.fullscreenElement);
+      if (
+        wasInWebFullscreen &&
+        !nowWebFs &&
+        Date.now() - lastWebFsAt > 1500 &&
+        $('mobile-app')?.classList.contains('hud-hidden') &&
+        !window.MutqinAndroid
+      ) {
+        setImmersiveFullscreen(false, { silent: true });
+      }
+      wasInWebFullscreen = nowWebFs;
     });
     $('open-appearance-btn')?.addEventListener('click', () => openSheet('appearance-sheet'));
     $('theme-toggle')?.addEventListener('click', () => {
