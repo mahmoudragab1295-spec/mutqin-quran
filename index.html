@@ -5128,53 +5128,64 @@ button {
   let dryDspPromise = null;
   let dryWorkletNode = null;
   let dryFallbackEngine = null;
+  let dryFadeGain = null;
+
+  function setDryFadeGain(target, tauSec = 0.015) {
+    if (!dryFadeGain || !dryAudioCtx) return;
+    try {
+      const now = dryAudioCtx.currentTime;
+      dryFadeGain.gain.cancelScheduledValues(now);
+      dryFadeGain.gain.setTargetAtTime(target, now, Math.max(0.003, tauSec));
+    } catch (_) {}
+  }
 
   function createTimeDomainDereverbCore(sr) {
     const sampleHz = sr || 44100;
     const aLow = 1 - Math.exp((-2 * Math.PI * 340) / sampleHz);
     const aHigh = 1 - Math.exp((-2 * Math.PI * 2600) / sampleHz);
+    const holdSamples = Math.round(0.042 * sampleHz); // 42ms natural word-ending & breath hold
 
-    // Band 1: Low (<340 Hz) — gentle room-boom taming with smooth release
+    // Band 1: Low (<340 Hz) — firm hall-boom cut with smooth 120ms glide
     const lAtkF = 1 - Math.exp(-1 / (0.006 * sampleHz));
-    const lRelF = 1 - Math.exp(-1 / (0.065 * sampleHz));
-    const lAtkS = 1 - Math.exp(-1 / (0.025 * sampleHz));
-    const lRelS = 1 - Math.exp(-1 / (0.520 * sampleHz));
-    const lGAtk = 1 - Math.exp(-1 / (0.008 * sampleHz));
-    const lGRel = 1 - Math.exp(-1 / (0.095 * sampleHz));
+    const lRelF = 1 - Math.exp(-1 / (0.055 * sampleHz));
+    const lAtkS = 1 - Math.exp(-1 / (0.024 * sampleHz));
+    const lRelS = 1 - Math.exp(-1 / (0.500 * sampleHz));
+    const lGAtk = 1 - Math.exp(-1 / (0.007 * sampleHz));
+    const lGRel = 1 - Math.exp(-1 / (0.120 * sampleHz));
 
-    // Band 2: Mid (340-2600 Hz) — silky natural voice flow & Madd continuity
+    // Band 2: Mid (340-2600 Hz) — silky natural word-endings, Madd & pauses (145ms velvet glide)
     const mAtkF = 1 - Math.exp(-1 / (0.006 * sampleHz));
-    const mRelF = 1 - Math.exp(-1 / (0.075 * sampleHz));
-    const mAtkS = 1 - Math.exp(-1 / (0.025 * sampleHz));
-    const mRelS = 1 - Math.exp(-1 / (0.560 * sampleHz));
-    const mGAtk = 1 - Math.exp(-1 / (0.008 * sampleHz));
-    const mGRel = 1 - Math.exp(-1 / (0.115 * sampleHz));
+    const mRelF = 1 - Math.exp(-1 / (0.062 * sampleHz));
+    const mAtkS = 1 - Math.exp(-1 / (0.024 * sampleHz));
+    const mRelS = 1 - Math.exp(-1 / (0.540 * sampleHz));
+    const mGAtk = 1 - Math.exp(-1 / (0.007 * sampleHz));
+    const mGRel = 1 - Math.exp(-1 / (0.145 * sampleHz));
 
-    // Band 3: High (>2600 Hz) — airy, smooth consonant tails
+    // Band 3: High (>2600 Hz) — clean consonant articulation & smooth breath tail (115ms glide)
     const hAtkF = 1 - Math.exp(-1 / (0.005 * sampleHz));
-    const hRelF = 1 - Math.exp(-1 / (0.055 * sampleHz));
-    const hAtkS = 1 - Math.exp(-1 / (0.022 * sampleHz));
-    const hRelS = 1 - Math.exp(-1 / (0.420 * sampleHz));
-    const hGAtk = 1 - Math.exp(-1 / (0.007 * sampleHz));
-    const hGRel = 1 - Math.exp(-1 / (0.090 * sampleHz));
+    const hRelF = 1 - Math.exp(-1 / (0.048 * sampleHz));
+    const hAtkS = 1 - Math.exp(-1 / (0.020 * sampleHz));
+    const hRelS = 1 - Math.exp(-1 / (0.400 * sampleHz));
+    const hGAtk = 1 - Math.exp(-1 / (0.006 * sampleHz));
+    const hGRel = 1 - Math.exp(-1 / (0.115 * sampleHz));
 
-    // Gentle wideband Mid/Side coherence control (keeps ~20% natural room air, trims excessive stereo hall)
-    const sAtk = 1 - Math.exp(-1 / (0.014 * sampleHz));
-    const sRel = 1 - Math.exp(-1 / (0.090 * sampleHz));
-    const stGAtk = 1 - Math.exp(-1 / (0.012 * sampleHz));
-    const stGRel = 1 - Math.exp(-1 / (0.105 * sampleHz));
+    // Wideband Mid/Side coherence control (trims stereo hall echo cleanly while keeping 9% warm air)
+    const sAtk = 1 - Math.exp(-1 / (0.012 * sampleHz));
+    const sRel = 1 - Math.exp(-1 / (0.085 * sampleHz));
+    const stGAtk = 1 - Math.exp(-1 / (0.010 * sampleHz));
+    const stGRel = 1 - Math.exp(-1 / (0.125 * sampleHz));
 
     let lpLow = 0, lpHigh = 0;
-    let lEF = 0, lES = 0, lG = 1.0;
-    let mEF = 0, mES = 0, mG = 1.0;
-    let hEF = 0, hES = 0, hG = 1.0;
+    let lEF = 0, lES = 0, lG = 1.0, lHold = 0;
+    let mEF = 0, mES = 0, mG = 1.0, mHold = 0;
+    let hEF = 0, hES = 0, hG = 1.0, hHold = 0;
     let midPow = 0, sidePow = 0, stG = 1.0;
 
     function reset() {
       lpLow = 0; lpHigh = 0;
-      lEF = 0; lES = 0; lG = 1.0;
-      mEF = 0; mES = 0; mG = 1.0;
-      hEF = 0; hES = 0; hG = 1.0;
+      lEF = 0; lES = 0; lG = 1.0; lHold = 0;
+      mEF = 0; mES = 0; mG = 1.0; mHold = 0;
+      hEF = 0; hES = 0; hG = 1.0; hHold = 0;
       midPow = 0; sidePow = 0; stG = 1.0;
     }
 
@@ -5186,13 +5197,13 @@ button {
         const mid = 0.5 * (l + r);
         const side = 0.5 * (l - r);
 
-        // Gentle wideband stereo reverb control (floor 0.42 trims wide hall while preserving natural air)
+        // Smooth wideband stereo hall control (floor 0.34 trims stereo reverb while gliding smoothly)
         const mp = mid * mid;
         const sp = side * side;
         midPow += (mp > midPow ? sAtk : sRel) * (mp - midPow);
         sidePow += (sp > sidePow ? sAtk : sRel) * (sp - sidePow);
-        const coh = midPow / (midPow + 1.55 * sidePow + 1e-10);
-        const stTarget = coh > 0.62 ? 1.0 : Math.max(0.42, 0.42 + 0.58 * (coh / 0.62));
+        const coh = midPow / (midPow + 1.65 * sidePow + 1e-10);
+        const stTarget = coh > 0.64 ? 1.0 : Math.max(0.34, 0.34 + 0.66 * (coh / 0.64));
         stG += (stTarget > stG ? stGAtk : stGRel) * (stTarget - stG);
 
         // Bit-exact complementary 3-band split (zero phase distortion!)
@@ -5203,7 +5214,7 @@ button {
         const bMid = lpHigh;
         const bHigh = mh - lpHigh;
 
-        // Low band smooth de-reverb (floor 0.16 trims heavy boom while retaining warm decay)
+        // Low band smooth de-reverb with 42ms word-end hold
         const lP = bLow * bLow;
         lEF += (lP > lEF ? lAtkF : lRelF) * (lP - lEF);
         lES += (lP > lES ? lAtkS : lRelS) * (lP - lES);
@@ -5212,14 +5223,18 @@ button {
         let lGT = 1.0;
         if (lRS > 1e-5) {
           const rat = lRF / (lRS + 1e-7);
-          if (rat < 0.70) {
-            const n = rat / 0.70;
-            lGT = 0.16 + 0.84 * Math.pow(n, 1.45);
+          if (rat >= 0.72) {
+            lHold = holdSamples;
+          } else if (lHold > 0) {
+            lHold--;
+          } else {
+            const n = rat / 0.72;
+            lGT = 0.10 + 0.90 * Math.pow(n, 1.55);
           }
         }
         lG += (lGT > lG ? lGAtk : lGRel) * (lGT - lG);
 
-        // Mid band smooth de-reverb (floor 0.18 keeps seamless vocal flow without choppiness)
+        // Mid band smooth de-reverb with 42ms word-end hold
         const mP = bMid * bMid;
         mEF += (mP > mEF ? mAtkF : mRelF) * (mP - mEF);
         mES += (mP > mES ? mAtkS : mRelS) * (mP - mES);
@@ -5228,14 +5243,18 @@ button {
         let mGT = 1.0;
         if (mRS > 1e-5) {
           const rat = mRF / (mRS + 1e-7);
-          if (rat < 0.69) {
-            const n = rat / 0.69;
-            mGT = 0.18 + 0.82 * Math.pow(n, 1.40);
+          if (rat >= 0.71) {
+            mHold = holdSamples;
+          } else if (mHold > 0) {
+            mHold--;
+          } else {
+            const n = rat / 0.71;
+            mGT = 0.12 + 0.88 * Math.pow(n, 1.50);
           }
         }
         mG += (mGT > mG ? mGAtk : mGRel) * (mGT - mG);
 
-        // High band smooth de-reverb (floor 0.20 keeps smooth natural breath & consonant air)
+        // High band smooth de-reverb with 42ms word-end hold
         const hP = bHigh * bHigh;
         hEF += (hP > hEF ? hAtkF : hRelF) * (hP - hEF);
         hES += (hP > hES ? hAtkS : hRelS) * (hP - hES);
@@ -5244,17 +5263,21 @@ button {
         let hGT = 1.0;
         if (hRS > 1e-5) {
           const rat = hRF / (hRS + 1e-7);
-          if (rat < 0.67) {
-            const n = rat / 0.67;
-            hGT = 0.20 + 0.80 * Math.pow(n, 1.35);
+          if (rat >= 0.69) {
+            hHold = holdSamples;
+          } else if (hHold > 0) {
+            hHold--;
+          } else {
+            const n = rat / 0.69;
+            hGT = 0.13 + 0.87 * Math.pow(n, 1.45);
           }
         }
         hG += (hGT > hG ? hGAtk : hGRel) * (hGT - hG);
 
-        // Parallel studio blend (88% gently de-reverbed + 12% natural original flow) + 14% soft stereo air
+        // Refined parallel blend (94% cleanly de-reverbed + 6% silky original tail) + 9% natural room air
         const shaped = (bLow * lG + bMid * mG + bHigh * hG) * stG;
-        const dryMid = (0.88 * shaped + 0.12 * mid) * 0.96;
-        const gentleSide = side * 0.14 * stG;
+        const dryMid = (0.94 * shaped + 0.06 * mid) * 0.96;
+        const gentleSide = side * 0.09 * stG;
         let yL = dryMid + gentleSide;
         let yR = dryMid - gentleSide;
         if (yL > 0.94 || yL < -0.94) yL = Math.tanh(yL);
@@ -5342,6 +5365,9 @@ button {
         const outGain = ctx.createGain();
         outGain.gain.value = 1.02;
 
+        const fadeGain = ctx.createGain();
+        fadeGain.gain.value = 1.0;
+
         let dereverbNode = null;
         if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
           try {
@@ -5387,9 +5413,11 @@ button {
         hpFilter.connect(roomTrim);
         roomTrim.connect(clarityAir);
         clarityAir.connect(outGain);
-        outGain.connect(ctx.destination);
+        outGain.connect(fadeGain);
+        fadeGain.connect(ctx.destination);
 
         dryAudioCtx = ctx;
+        dryFadeGain = fadeGain;
         dryDspReady = true;
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         return true;
@@ -5411,6 +5439,7 @@ button {
       try { audioEl.pause(); } catch (_) {}
       await ensureDryVoiceDsp();
       resetDryVoiceDsp();
+      setDryFadeGain(1.0, 0.008);
       activeAudioEl = dryAudioEl;
       return dryAudioEl;
     }
@@ -7692,30 +7721,64 @@ button {
         }
 
         if (token !== playToken) return resolve({ duration: 0, aborted: true });
+        const isDry = player === dryAudioEl && dryFadeGain && dryAudioCtx;
         player.playbackRate = speed;
         player.currentTime = Math.max(0, startSec);
+        if (isDry) {
+          try {
+            const now = dryAudioCtx.currentTime;
+            dryFadeGain.gain.cancelScheduledValues(now);
+            dryFadeGain.gain.setValueAtTime(0.001, now);
+            dryFadeGain.gain.setTargetAtTime(1.0, now, 0.006);
+          } catch (_) {}
+        }
 
         let finished = false;
+        let fadingOut = false;
+        let watchRaf = null;
+        const stopAt = endSec - endTrim;
+        const fadeStart = stopAt - 0.13 * speed;
+
         const done = (aborted = false) => {
           if (finished) return;
           finished = true;
+          if (watchRaf) { cancelAnimationFrame(watchRaf); watchRaf = null; }
           player.removeEventListener('timeupdate', onTick);
           player.removeEventListener('ended', onEnd);
           player.removeEventListener('error', onErr);
           if (!aborted) player.pause();
+          if (isDry) setDryFadeGain(1.0, 0.01);
           resolve({ duration: Math.max(1.2, (endSec - startSec) / speed), aborted });
         };
-        const onTick = () => {
+        const checkPos = () => {
+          if (finished) return;
           if (token !== playToken) return done(true);
-          if (player.currentTime >= endSec - endTrim) done(false);
+          const cur = player.currentTime;
+          if (isDry && !fadingOut && cur >= fadeStart) {
+            fadingOut = true;
+            setDryFadeGain(0.001, 0.048);
+          }
+          if (cur >= stopAt) return done(false);
+        };
+        const onTick = () => checkPos();
+        const rafLoop = () => {
+          if (finished) return;
+          checkPos();
+          if (!finished) watchRaf = requestAnimationFrame(rafLoop);
         };
         const onEnd = () => done(false);
-        const onErr = () => { finished = true; reject(new Error('خطأ في تشغيل التلاوة')); };
+        const onErr = () => {
+          if (finished) return;
+          finished = true;
+          if (watchRaf) { cancelAnimationFrame(watchRaf); watchRaf = null; }
+          reject(new Error('خطأ في تشغيل التلاوة'));
+        };
 
         player.addEventListener('timeupdate', onTick);
         player.addEventListener('ended', onEnd);
         player.addEventListener('error', onErr);
         await player.play();
+        watchRaf = requestAnimationFrame(rafLoop);
       } catch (err) {
         reject(err);
       }
@@ -7735,7 +7798,8 @@ button {
           const seg = qdc?.timingsMap?.get(Number(ayahObj.numberInSurah));
           if (qdc?.audioUrl && seg && seg.endSec > seg.startSec) {
             const player = await preparePlayerForReciter(reciter);
-            const trim = reciter === 'ghamdi_dry' ? 0.06 : 0.05;
+            // Allow ghamdi_dry +40ms natural breath cushion before silky 130ms fade-out completes!
+            const trim = reciter === 'ghamdi_dry' ? -0.04 : 0.02;
             return resolve(await playTimedSegment(player, qdc.audioUrl, seg.startSec, seg.endSec, speed, token, trim));
           }
         } catch (_) {
