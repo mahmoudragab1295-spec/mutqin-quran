@@ -5117,165 +5117,326 @@ button {
   const dryAudioEl = $('quran-audio-dry') || audioEl;
   let activeAudioEl = audioEl;
 
-  // ==================== STUDIO REAL-TIME DE-REVERB ENGINE (SAAD AL-GHAMDI) ====================
+  // ==================== STUDIO REAL-TIME STFT DE-REVERB ENGINE (SAAD AL-GHAMDI) ====================
+  // 512-pt Radix-2 STFT (75% Hann COLA overlap) combining:
+  //   1) Stereo Side-Channel Effect/Echo Cancellation (strips stereo hall reverb & delay effects)
+  //   2) Decay-Aware Lebart/Habets Late-Reverb Spectral Subtraction (preserves Quranic Madd vowels, cuts echo tails ~26 dB)
+  //   3) Transparent 256k-preserving post-polish (zero heavy compression or artificial coloring)
   let dryAudioCtx = null;
   let dryDspReady = false;
-  let dryAnalyser = null;
-  let dryTailGate = null;
-  let dryTimeBuf = null;
-  let dryGateRafId = null;
+  let dryDspPromise = null;
+  let dryWorkletNode = null;
+  let dryFallbackEngine = null;
+
+  function createStftDereverbCore(sr) {
+    const N = 512;
+    const HOP = 128;
+    const HALF = 256;
+    const sampleHz = sr || 44100;
+    const DELAY_HOPS = Math.max(12, Math.min(30, Math.round((0.058 * sampleHz) / HOP)));
+
+    const rev = new Uint16Array(N);
+    for (let i = 0; i < N; i++) {
+      let x = i, y = 0;
+      for (let b = 0; b < 9; b++) { y = (y << 1) | (x & 1); x >>= 1; }
+      rev[i] = y;
+    }
+    const cosT = new Float32Array(HALF);
+    const sinT = new Float32Array(HALF);
+    for (let i = 0; i < HALF; i++) {
+      const a = (-2 * Math.PI * i) / N;
+      cosT[i] = Math.cos(a);
+      sinT[i] = Math.sin(a);
+    }
+    const win = new Float32Array(N);
+    for (let i = 0; i < N; i++) win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / N));
+    const olaNorm = 1 / 1.5;
+
+    const decay = new Float32Array(HALF + 1);
+    const alpha = new Float32Array(HALF + 1);
+    for (let k = 0; k <= HALF; k++) {
+      const freq = (k * sampleHz) / N;
+      const rt60 = freq < 500 ? 0.68 : freq < 3000 ? 0.56 : 0.40;
+      decay[k] = Math.exp((-6.907755 * (HOP / sampleHz)) / rt60);
+      alpha[k] = freq < 3500 ? 0.42 : 0.36;
+    }
+
+    const inL = new Float32Array(N);
+    const inR = new Float32Array(N);
+    const ola = new Float32Array(N);
+    const mRe = new Float32Array(N);
+    const mIm = new Float32Array(N);
+    const sRe = new Float32Array(N);
+    const sIm = new Float32Array(N);
+    const ring = Array.from({ length: DELAY_HOPS }, () => new Float32Array(HALF + 1));
+    let ringIdx = 0;
+    const revEst = new Float32Array(HALF + 1);
+    const prevG = new Float32Array(HALF + 1).fill(1.0);
+    const gTmp = new Float32Array(HALF + 1);
+
+    function fft(re, im, inv) {
+      for (let i = 0; i < N; i++) {
+        const j = rev[i];
+        if (j > i) {
+          let t = re[i]; re[i] = re[j]; re[j] = t;
+          t = im[i]; im[i] = im[j]; im[j] = t;
+        }
+      }
+      for (let len = 2; len <= N; len <<= 1) {
+        const half = len >> 1;
+        const step = N / len;
+        for (let i = 0; i < N; i += len) {
+          for (let j = 0; j < half; j++) {
+            const tw = j * step;
+            const wr = cosT[tw];
+            const wi = inv ? -sinT[tw] : sinT[tw];
+            const u = i + j;
+            const v = u + half;
+            const tr = re[v] * wr - im[v] * wi;
+            const ti = re[v] * wi + im[v] * wr;
+            re[v] = re[u] - tr;
+            im[v] = im[u] - ti;
+            re[u] += tr;
+            im[u] += ti;
+          }
+        }
+      }
+      if (inv) {
+        const sc = 1 / N;
+        for (let i = 0; i < N; i++) { re[i] *= sc; im[i] *= sc; }
+      }
+    }
+
+    function reset() {
+      inL.fill(0);
+      inR.fill(0);
+      ola.fill(0);
+      revEst.fill(0);
+      prevG.fill(1.0);
+      for (let i = 0; i < ring.length; i++) ring[i].fill(0);
+      ringIdx = 0;
+    }
+
+    function processHop(blockL, blockR, outL, outR, offset = 0) {
+      inL.copyWithin(0, HOP);
+      inR.copyWithin(0, HOP);
+      for (let i = 0; i < HOP; i++) {
+        const l = blockL[offset + i];
+        const r = blockR ? blockR[offset + i] : l;
+        inL[N - HOP + i] = l;
+        inR[N - HOP + i] = r;
+      }
+      for (let i = 0; i < N; i++) {
+        const w = win[i];
+        mRe[i] = 0.5 * (inL[i] + inR[i]) * w;
+        sRe[i] = 0.5 * (inL[i] - inR[i]) * w;
+        mIm[i] = 0;
+        sIm[i] = 0;
+      }
+      fft(mRe, mIm, false);
+      fft(sRe, sIm, false);
+
+      const delayed = ring[ringIdx];
+      for (let k = 0; k <= HALF; k++) {
+        const pm = mRe[k] * mRe[k] + mIm[k] * mIm[k];
+        const ps = sRe[k] * sRe[k] + sIm[k] * sIm[k];
+        const dPow = delayed[k];
+        delayed[k] = pm;
+
+        const late = Math.max(decay[k] * revEst[k], alpha[k] * dPow);
+        revEst[k] = late;
+
+        const stereoUnwanted = 1.9 * ps;
+        const isSustainedVoice = pm > dPow * 0.72 && pm > late * 1.35;
+        const monoUnwanted = isSustainedVoice ? late * 0.26 : late * 1.48;
+        const unwanted = stereoUnwanted + monoUnwanted;
+
+        let g = (pm - unwanted) / (pm + 1e-10);
+        if (g < 0.05) g = 0.05;
+        if (g > 1.0) g = 1.0;
+        gTmp[k] = g;
+      }
+      ringIdx = (ringIdx + 1) % DELAY_HOPS;
+
+      for (let k = 0; k <= HALF; k++) {
+        const gFreq = k > 0 && k < HALF ? (0.2 * gTmp[k - 1] + 0.6 * gTmp[k] + 0.2 * gTmp[k + 1]) : gTmp[k];
+        const sm = gFreq > prevG[k] ? 0.14 : 0.46;
+        const g = prevG[k] * sm + gFreq * (1 - sm);
+        prevG[k] = g;
+        mRe[k] *= g;
+        mIm[k] *= g;
+        if (k > 0 && k < HALF) {
+          mRe[N - k] = mRe[k];
+          mIm[N - k] = -mIm[k];
+        }
+      }
+
+      fft(mRe, mIm, true);
+      for (let i = 0; i < N; i++) ola[i] += mRe[i] * win[i] * olaNorm;
+      for (let i = 0; i < HOP; i++) {
+        const s = ola[i];
+        outL[offset + i] = s;
+        if (outR) outR[offset + i] = s;
+      }
+      ola.copyWithin(0, HOP);
+      ola.fill(0, N - HOP);
+    }
+
+    return { processHop, reset };
+  }
+
+  function buildDereverbWorkletCode() {
+    return `
+      ${createStftDereverbCore.toString()}
+      class MutqinDereverbProcessor extends AudioWorkletProcessor {
+        constructor() {
+          super();
+          this.core = createStftDereverbCore(typeof sampleRate === 'number' ? sampleRate : 44100);
+          this.port.onmessage = (ev) => {
+            if (ev && ev.data === 'reset') this.core.reset();
+          };
+        }
+        process(inputs, outputs) {
+          const inp = inputs[0];
+          const out = outputs[0];
+          if (!out || !out.length) return true;
+          const outL = out[0];
+          const outR = out.length > 1 ? out[1] : null;
+          if (!inp || !inp.length || !inp[0] || inp[0].length !== 128) {
+            outL.fill(0);
+            if (outR) outR.fill(0);
+            return true;
+          }
+          const inL = inp[0];
+          const inR = inp.length > 1 ? inp[1] : inp[0];
+          this.core.processHop(inL, inR, outL, outR, 0);
+          return true;
+        }
+      }
+      registerProcessor('mutqin-dereverb-processor', MutqinDereverbProcessor);
+    `;
+  }
+
+  function resetDryVoiceDsp() {
+    try { dryWorkletNode?.port?.postMessage('reset'); } catch (_) {}
+    try { dryFallbackEngine?.reset(); } catch (_) {}
+  }
 
   function ensureDryVoiceDsp() {
     if (dryDspReady) {
       if (dryAudioCtx && dryAudioCtx.state === 'suspended') {
         dryAudioCtx.resume().catch(() => {});
       }
-      return true;
+      return Promise.resolve(true);
     }
-    if (!dryAudioEl || dryAudioEl === audioEl) return false;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return false;
-      const ctx = new AudioCtx();
-      const source = ctx.createMediaElementSource(dryAudioEl);
+    if (dryDspPromise) return dryDspPromise;
+    if (!dryAudioEl || dryAudioEl === audioEl) return Promise.resolve(false);
 
-      // Stage 1: Mid-Channel Stereo Echo Cancellation (L+R)*0.5 strips out-of-phase stereo hall reverb
-      const splitter = ctx.createChannelSplitter(2);
-      const leftHalf = ctx.createGain();
-      const rightHalf = ctx.createGain();
-      leftHalf.gain.value = 0.5;
-      rightHalf.gain.value = 0.5;
-      const midSum = ctx.createGain();
-      midSum.gain.value = 1.0;
+    dryDspPromise = (async () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(dryAudioEl);
 
-      source.connect(splitter);
-      splitter.connect(leftHalf, 0);
-      splitter.connect(rightHalf, 1);
-      leftHalf.connect(midSum);
-      rightHalf.connect(midSum);
+        // Transparent 256k-preserving post-polish (no heavy compression or unnatural coloration)
+        const hpFilter = ctx.createBiquadFilter();
+        hpFilter.type = 'highpass';
+        hpFilter.frequency.value = 85;
+        hpFilter.Q.value = 0.7;
 
-      // Stage 2: Spectral Room-Reverb EQ Cleanup (strips hall boom & boxiness, brings dry voice forward)
-      const hpFilter = ctx.createBiquadFilter();
-      hpFilter.type = 'highpass';
-      hpFilter.frequency.value = 105;
-      hpFilter.Q.value = 0.75;
+        const roomTrim = ctx.createBiquadFilter();
+        roomTrim.type = 'peaking';
+        roomTrim.frequency.value = 250;
+        roomTrim.Q.value = 1.1;
+        roomTrim.gain.value = -1.8;
 
-      const lowMidCut = ctx.createBiquadFilter();
-      lowMidCut.type = 'peaking';
-      lowMidCut.frequency.value = 285;
-      lowMidCut.Q.value = 1.25;
-      lowMidCut.gain.value = -4.2;
+        const clarityAir = ctx.createBiquadFilter();
+        clarityAir.type = 'peaking';
+        clarityAir.frequency.value = 3200;
+        clarityAir.Q.value = 0.9;
+        clarityAir.gain.value = 1.2;
 
-      const midBloomCut = ctx.createBiquadFilter();
-      midBloomCut.type = 'peaking';
-      midBloomCut.frequency.value = 620;
-      midBloomCut.Q.value = 1.4;
-      midBloomCut.gain.value = -2.2;
+        const outGain = ctx.createGain();
+        outGain.gain.value = 1.12;
 
-      const presenceBoost = ctx.createBiquadFilter();
-      presenceBoost.type = 'peaking';
-      presenceBoost.frequency.value = 3100;
-      presenceBoost.Q.value = 1.0;
-      presenceBoost.gain.value = 2.4;
+        let dereverbNode = null;
+        if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+          try {
+            const blob = new Blob([buildDereverbWorkletCode()], { type: 'application/javascript' });
+            const modUrl = URL.createObjectURL(blob);
+            try {
+              await ctx.audioWorklet.addModule(modUrl);
+            } finally {
+              URL.revokeObjectURL(modUrl);
+            }
+            dereverbNode = new AudioWorkletNode(ctx, 'mutqin-dereverb-processor', {
+              numberOfInputs: 1,
+              numberOfOutputs: 1,
+              outputChannelCount: [2],
+            });
+            dryWorkletNode = dereverbNode;
+          } catch (_) {
+            dereverbNode = null;
+          }
+        }
 
-      const lpFilter = ctx.createBiquadFilter();
-      lpFilter.type = 'lowpass';
-      lpFilter.frequency.value = 9500;
-      lpFilter.Q.value = 0.7;
+        // Offline / non-secure-context fallback running the exact same 512-pt STFT dereverberator
+        if (!dereverbNode && typeof ctx.createScriptProcessor === 'function') {
+          const sp = ctx.createScriptProcessor(1024, 2, 2);
+          const core = createStftDereverbCore(ctx.sampleRate || 44100);
+          dryFallbackEngine = core;
+          sp.onaudioprocess = (ev) => {
+            const inL = ev.inputBuffer.getChannelData(0);
+            const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+            const outL = ev.outputBuffer.getChannelData(0);
+            const outR = ev.outputBuffer.numberOfChannels > 1 ? ev.outputBuffer.getChannelData(1) : null;
+            for (let off = 0; off < inL.length; off += 128) {
+              core.processHop(inL, inR, outL, outR, off);
+            }
+          };
+          dereverbNode = sp;
+        }
 
-      // Stage 3: Adaptive Reverb-Tail Downward Expander (suppresses quiet ringing echo tails between phrases)
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.4;
-      const tailGate = ctx.createGain();
-      tailGate.gain.value = 1.0;
+        if (dereverbNode) {
+          source.connect(dereverbNode);
+          dereverbNode.connect(hpFilter);
+        } else {
+          source.connect(hpFilter);
+        }
+        hpFilter.connect(roomTrim);
+        roomTrim.connect(clarityAir);
+        clarityAir.connect(outGain);
+        outGain.connect(ctx.destination);
 
-      // Stage 4: Smooth Vocal Leveler
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -14;
-      comp.knee.value = 12;
-      comp.ratio.value = 2.2;
-      comp.attack.value = 0.008;
-      comp.release.value = 0.12;
-
-      const outGain = ctx.createGain();
-      outGain.gain.value = 1.18;
-
-      midSum.connect(hpFilter);
-      hpFilter.connect(lowMidCut);
-      lowMidCut.connect(midBloomCut);
-      midBloomCut.connect(presenceBoost);
-      presenceBoost.connect(lpFilter);
-      lpFilter.connect(analyser);
-      analyser.connect(tailGate);
-      tailGate.connect(comp);
-      comp.connect(outGain);
-      outGain.connect(ctx.destination);
-
-      dryAudioCtx = ctx;
-      dryAnalyser = analyser;
-      dryTailGate = tailGate;
-      dryTimeBuf = new Float32Array(analyser.fftSize);
-      dryDspReady = true;
-
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function startDryTailExpander() {
-    if (!dryDspReady || !dryAnalyser || !dryTailGate || !dryAudioCtx) return;
-    if (dryGateRafId) return;
-    const tick = () => {
-      if (!dryAudioEl || dryAudioEl.paused || dryAudioEl.ended) {
-        dryGateRafId = null;
-        return;
+        dryAudioCtx = ctx;
+        dryDspReady = true;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return true;
+      } catch (_) {
+        dryDspPromise = null;
+        return false;
       }
-      dryAnalyser.getFloatTimeDomainData(dryTimeBuf);
-      let sumSq = 0;
-      for (let i = 0; i < dryTimeBuf.length; i++) sumSq += dryTimeBuf[i] * dryTimeBuf[i];
-      const rms = Math.sqrt(sumSq / dryTimeBuf.length);
-      const db = rms > 1e-6 ? 20 * Math.log10(rms) : -100;
+    })();
 
-      // Smooth soft-knee downward expander: voice (> -33 dBFS) passes at 1.0; echo tails (-33..-52 dBFS) attenuate cleanly
-      let targetGain = 1.0;
-      if (db < -33) {
-        const ratio = Math.min(1, (-33 - db) / 19);
-        targetGain = Math.max(0.14, 1.0 - ratio * 0.86);
-      }
-      const now = dryAudioCtx.currentTime;
-      const tau = targetGain > dryTailGate.gain.value ? 0.008 : 0.032;
-      dryTailGate.gain.setTargetAtTime(targetGain, now, tau);
-      dryGateRafId = requestAnimationFrame(tick);
-    };
-    dryGateRafId = requestAnimationFrame(tick);
+    return dryDspPromise;
   }
 
   function stopDryTailExpander() {
-    if (dryGateRafId) {
-      cancelAnimationFrame(dryGateRafId);
-      dryGateRafId = null;
-    }
+    resetDryVoiceDsp();
   }
 
-  if (dryAudioEl && dryAudioEl !== audioEl) {
-    dryAudioEl.addEventListener('play', startDryTailExpander);
-    dryAudioEl.addEventListener('pause', stopDryTailExpander);
-    dryAudioEl.addEventListener('ended', stopDryTailExpander);
-  }
-
-  function getPlayerForReciter(reciter) {
+  async function preparePlayerForReciter(reciter) {
     if (reciter === 'ghamdi_dry' && dryAudioEl && dryAudioEl !== audioEl) {
       try { audioEl.pause(); } catch (_) {}
-      ensureDryVoiceDsp();
+      await ensureDryVoiceDsp();
+      resetDryVoiceDsp();
       activeAudioEl = dryAudioEl;
       return dryAudioEl;
     }
     if (dryAudioEl && dryAudioEl !== audioEl) {
       try { dryAudioEl.pause(); } catch (_) {}
-      stopDryTailExpander();
+      resetDryVoiceDsp();
     }
     activeAudioEl = audioEl;
     return audioEl;
@@ -7593,7 +7754,7 @@ button {
           if (token !== playToken) return resolve({ duration: 0, aborted: true });
           const seg = qdc?.timingsMap?.get(Number(ayahObj.numberInSurah));
           if (qdc?.audioUrl && seg && seg.endSec > seg.startSec) {
-            const player = getPlayerForReciter(reciter);
+            const player = await preparePlayerForReciter(reciter);
             const trim = reciter === 'ghamdi_dry' ? 0.06 : 0.05;
             return resolve(await playTimedSegment(player, qdc.audioUrl, seg.startSec, seg.endSec, speed, token, trim));
           }
@@ -7617,7 +7778,7 @@ button {
           const startSec = Number(row.start_time) / 1000;
           const endSec = Number(row.end_time) / 1000;
           const surahUrl = getSurahAudioUrl('banna_mujawwad', ayahObj.surah);
-          const player = getPlayerForReciter('banna_mujawwad');
+          const player = await preparePlayerForReciter('banna_mujawwad');
           return resolve(await playTimedSegment(player, surahUrl, startSec, endSec, speed, token, 0.08));
         } catch (err) {
           reject(err);
@@ -7634,9 +7795,10 @@ button {
   }
 
   function playVerseMp3(reciter, ayahObj, speed, token) {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
       if (token !== playToken) return resolve({ duration: 0, aborted: true });
-      const player = getPlayerForReciter(reciter);
+      const player = await preparePlayerForReciter(reciter);
+      if (token !== playToken) return resolve({ duration: 0, aborted: true });
       const url = getAyahAudioUrl(reciter, ayahObj.surah, ayahObj.numberInSurah);
       let finished = false;
       const started = Date.now();
