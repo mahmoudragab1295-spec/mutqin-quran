@@ -3791,6 +3791,57 @@ button {
   fill: #FFF4D2;
 }
 
+/* ==========================================================================
+   MUTQIN v4.9.2 — OFFICIAL MEDINA MUSHAF FONT FOR SURAH NAMES
+   ========================================================================== */
+@font-face {
+  font-family: 'KFGQPCUthmanicHafs';
+  src: url('https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ottoman-surah-title {
+  font-family: 'KFGQPCUthmanicHafs', 'Amiri Quran', serif;
+  font-size: 1.18em;
+  font-weight: 400;
+  color: #131B16;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-shadow: none;
+  padding: 0 18px;
+}
+
+[data-theme="dark"] .ottoman-surah-title {
+  color: #F5F0E3;
+  text-shadow: none;
+}
+
+.qcf-mushaf-page.banners-dense-2 .ottoman-surah-title {
+  font-size: 1.08em;
+}
+
+.qcf-mushaf-page.banners-dense-3 .ottoman-surah-title {
+  font-size: 0.98em;
+}
+
+.spread-pane-body .ottoman-surah-title {
+  font-size: 1.08em;
+}
+
+.running-surah {
+  font-family: 'KFGQPCUthmanicHafs', 'Amiri Quran', serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.surah-trigger-name {
+  font-family: 'KFGQPCUthmanicHafs', 'Amiri Quran', serif;
+  font-weight: 400;
+}
+
 </style>
 </head>
 <body>
@@ -5437,7 +5488,7 @@ button {
   }
 
   function stripSurahPrefix(name) {
-    return formatSurahDisplayName(name).replace(/^سُورَةُ\s+|^سورة\s+/, '').trim();
+    return String(name || '').replace(/^سُورَةُ\s+|^سورة\s+/, '').trim();
   }
 
   function formatJuzOrdinal(juzNum) {
@@ -5508,6 +5559,25 @@ button {
     return p;
   }
 
+  let uthmanicHafsFontPromise = null;
+  function ensureUthmanicHafsFont() {
+    if (uthmanicHafsFontPromise) return uthmanicHafsFontPromise;
+    uthmanicHafsFontPromise = (async () => {
+      if (typeof FontFace === 'undefined') return null;
+      const ff = new FontFace(
+        'KFGQPCUthmanicHafs',
+        'url(https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2) format("woff2")'
+      );
+      const loaded = await ff.load();
+      document.fonts.add(loaded);
+      return 'KFGQPCUthmanicHafs';
+    })().catch(() => {
+      uthmanicHafsFontPromise = null;
+      return null;
+    });
+    return uthmanicHafsFontPromise;
+  }
+
   async function getQcomPageData(pageNum) {
     if (qcomPageCache.has(pageNum)) return qcomPageCache.get(pageNum);
     let verses = null;
@@ -5554,7 +5624,7 @@ button {
   }
 
   function buildOttomanSurahBannerHtml(surahName) {
-    const cleanTitle = formatSurahDisplayName(surahName);
+    const uthmaniTitle = String(surahName || '').trim() || formatSurahDisplayName(surahName);
     return `
       <div class="ottoman-surah-banner" role="heading" aria-level="2">
         <svg class="ottoman-surah-svg" viewBox="0 0 420 48" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -5576,7 +5646,7 @@ button {
           <line x1="316" y1="24" x2="372" y2="24" stroke="#C89B3C" stroke-opacity="0.6" stroke-width="1.1"/>
           <circle cx="313" cy="24" r="2.2" fill="#166D3E" fill-opacity="0.65"/>
         </svg>
-        <span class="ottoman-surah-title">${escapeHtml(cleanTitle)}</span>
+        <span class="ottoman-surah-title">${escapeHtml(uthmaniTitle)}</span>
       </div>
     `;
   }
@@ -6075,6 +6145,7 @@ button {
         })
       ),
       ensurePageQcfFont(1, isTajweed).catch(() => null),
+      ensureUthmanicHafsFont().catch(() => null),
     ]);
     ensurePageQcfFont(1, !isTajweed).catch(() => {});
     if (token !== svgRenderToken) return;
