@@ -4146,9 +4146,9 @@ button {
                 <button class="reciter-card" data-reciter="ghamdi_dry" id="reciter-ghamdi-dry">
                   <div class="reciter-head">
                     <span class="reciter-name">الشيخ سعد الغامدي</span>
-                    <span class="reciter-tag emerald">بدون صدى صوت · 256k</span>
+                    <span class="reciter-tag emerald">صوت أصلي · 256k</span>
                   </div>
-                  <span class="reciter-sub">المصحف الكامل بجودة 256k مع تنقية وحذف صدى الصوت فورياً</span>
+                  <span class="reciter-sub">المصحف المرتل الكامل بجودة أصلية عالية 256k بدون أي مؤثرات صوتية</span>
                 </button>
 
                 <button class="reciter-card active" data-reciter="yasser_hadr" id="reciter-yasser-hadr">
@@ -4908,7 +4908,6 @@ button {
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   <audio id="quran-audio" preload="auto"></audio>
-  <audio id="quran-audio-dry" preload="auto" crossorigin="anonymous"></audio>
 
   <script>
 (() => {
@@ -5007,19 +5006,19 @@ button {
     if (reciter === 'alafasy_hq') return `https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/${Number(surah)}.mp3`;
     if (reciter === 'ghamdi_dry') return `https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/${s3}.mp3`;
     if (reciter === 'shafei_hafs') return `https://archive.org/download/AhmedElShafei/${s3}.mp3`;
-    if (reciter === 'yasser_hadr_full') return `https://cdn.goldenquran.org/recitations/290-${surah}.mp3`;
-    if (reciter === 'banna_mujawwad') return `https://server8.mp3quran.net/bna_mjwd/${s3}.mp3`;
+    if (reciter === 'yasser_hadr_full') return `https://cdn.mp3quran.net/audio/yasser-salama/r1/${s3}.mp3`;
+    if (reciter === 'banna_mujawwad') return `https://cdn.mp3quran.net/audio/mahmoud-banna/r2/${s3}.mp3`;
     return `https://archive.org/download/AhmedElShafei/${s3}.mp3`;
   }
 
   const RECITERS_CATALOG = [
-    { id: 'minshawi_mujawwad', name: 'الشيخ محمد صديق المنشاوي', short: 'المنشاوي (مجود)', badge: 'مجود · جودة فائقة 192k', sub: 'المصحف المجود بجودة استوديو · يدعم التربيط والتكرار', tagCls: 'gold' },
-    { id: 'abdulbasit_mujawwad', name: 'الشيخ عبد الباسط عبد الصمد', short: 'عبد الباسط (مجود)', badge: 'مجود · جودة عالية 128k', sub: 'المصحف المجود بجودة عالية · يدعم التربيط والتكرار', tagCls: 'gold' },
+    { id: 'minshawi_mujawwad', name: 'الشيخ محمد صديق المنشاوي', short: 'المنشاوي (مجود)', badge: 'مجود · جودة فائقة 192k', sub: 'المصحف المجود بجودة استوديو · يدعم التربيط والاستماع المتواصل', tagCls: 'gold' },
+    { id: 'abdulbasit_mujawwad', name: 'الشيخ عبد الباسط عبد الصمد', short: 'عبد الباسط (مجود)', badge: 'مجود · جودة عالية 128k', sub: 'المصحف المجود بجودة عالية · يدعم التربيط والاستماع المتواصل', tagCls: 'gold' },
     { id: 'alafasy_hq', name: 'الشيخ مشاري راشد العفاسي', short: 'العفاسي (أعلى جودة)', badge: 'مرتل · أعلى جودة 192k', sub: 'المصحف المرتل الكامل بأعلى جودة استوديو (192k) · يدعم التربيط والاستماع', tagCls: 'gold' },
-    { id: 'ghamdi_dry', name: 'الشيخ سعد الغامدي', short: 'سعد الغامدي (بدون صدى)', badge: 'بدون صدى صوت · 256k', sub: 'المصحف الكامل بجودة 256k مع تنقية وحذف صدى الصوت فورياً', tagCls: 'emerald' },
-    { id: 'yasser_hadr', name: 'الشيخ ياسر سلامة', short: 'ياسر سلامة (حدر)', badge: 'مصحف الحدر · آية بآية', sub: 'حدر سريع آية بآية · مثالي للتربيط التراكمي', tagCls: 'emerald' },
+    { id: 'ghamdi_dry', name: 'الشيخ سعد الغامدي', short: 'سعد الغامدي (256k)', badge: 'صوت أصلي · 256k', sub: 'المصحف المرتل الكامل بجودة أصلية عالية 256k بدون أي مؤثرات صوتية', tagCls: 'emerald' },
+    { id: 'yasser_hadr', name: 'الشيخ ياسر سلامة', short: 'ياسر سلامة (حدر)', badge: 'مصحف الحدر · آية بآية', sub: 'حدر سريع آية بآية · مثالي للتربيط التراكمي والاستماع المتواصل', tagCls: 'emerald' },
     { id: 'yasser_hadr_full', name: 'الشيخ ياسر سلامة (متواصل)', short: 'ياسر سلامة (متواصل)', badge: 'حدر كامل متصل', sub: 'السورة كاملة متصلة بلا فواصل للمراجعة السريعة', tagCls: '' },
-    { id: 'banna_murattal', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مرتل)', badge: 'مرتل آية بآية', sub: 'ترتيل خاشع متقن للتربيط التكراري والتثبيت', tagCls: 'emerald' },
+    { id: 'banna_murattal', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مرتل)', badge: 'مرتل آية بآية', sub: 'ترتيل خاشع متقن للتربيط التكراري والاستماع المتواصل', tagCls: 'emerald' },
     { id: 'banna_mujawwad', name: 'الشيخ محمود علي البنا', short: 'محمود علي البنا (مجود)', badge: 'مجود (مزامنة آيات)', sub: 'المصحف المجود بمزامنة دقيقة على مستوى الآيات', tagCls: '' },
     { id: 'shafei_hafs', name: 'الشيخ أحمد الشافعي', short: 'أحمد الشافعي (حفص)', badge: 'حفص · ١١٤ سورة', sub: 'المصحف المرتل الكامل برواية حفص عن عاصم', tagCls: 'emerald' },
   ];
@@ -5114,349 +5113,34 @@ button {
 
   const $ = (id) => document.getElementById(id);
   const audioEl = $('quran-audio');
-  const dryAudioEl = $('quran-audio-dry') || audioEl;
+  const dryAudioEl = audioEl;
   let activeAudioEl = audioEl;
-
-  // ==================== STUDIO ZERO-ARTIFACT TIME-DOMAIN DE-REVERB (SAAD AL-GHAMDI 256k) ====================
-  // Pure time-domain, zero-FFT, zero-GC-allocation processor (100.0000% pure voice transparency, ZERO "لغوشة"!):
-  //   1) Bit-exact complementary 1st-order 3-band crossover (Low <340Hz, Mid 340-2600Hz, High >2600Hz; sum === x)
-  //   2) Per-band Dual-Envelope SPL De-Reverb Shaper (preserves voice & Madd at 1.000 gain, smoothly cuts echo tails)
-  //   3) Smooth wideband Mid/Side stereo-reverb coherence attenuator (removes stereo hall reflections cleanly)
-  //   4) Gentle acoustic room-boom trim & soft-clip safety ceiling (0.96)
-  let dryAudioCtx = null;
-  let dryDspReady = false;
-  let dryDspPromise = null;
-  let dryWorkletNode = null;
-  let dryFallbackEngine = null;
-  let dryFadeGain = null;
-
-  function setDryFadeGain(target, tauSec = 0.015) {
-    if (!dryFadeGain || !dryAudioCtx) return;
-    try {
-      const now = dryAudioCtx.currentTime;
-      dryFadeGain.gain.cancelScheduledValues(now);
-      dryFadeGain.gain.setTargetAtTime(target, now, Math.max(0.003, tauSec));
-    } catch (_) {}
-  }
-
-  function createTimeDomainDereverbCore(sr) {
-    const sampleHz = sr || 44100;
-    const aLow = 1 - Math.exp((-2 * Math.PI * 340) / sampleHz);
-    const aHigh = 1 - Math.exp((-2 * Math.PI * 2600) / sampleHz);
-    const holdSamples = Math.round(0.042 * sampleHz); // 42ms natural word-ending & breath hold
-
-    // Band 1: Low (<340 Hz) — firm hall-boom cut with smooth 120ms glide
-    const lAtkF = 1 - Math.exp(-1 / (0.006 * sampleHz));
-    const lRelF = 1 - Math.exp(-1 / (0.055 * sampleHz));
-    const lAtkS = 1 - Math.exp(-1 / (0.024 * sampleHz));
-    const lRelS = 1 - Math.exp(-1 / (0.500 * sampleHz));
-    const lGAtk = 1 - Math.exp(-1 / (0.007 * sampleHz));
-    const lGRel = 1 - Math.exp(-1 / (0.120 * sampleHz));
-
-    // Band 2: Mid (340-2600 Hz) — silky natural word-endings, Madd & pauses (145ms velvet glide)
-    const mAtkF = 1 - Math.exp(-1 / (0.006 * sampleHz));
-    const mRelF = 1 - Math.exp(-1 / (0.062 * sampleHz));
-    const mAtkS = 1 - Math.exp(-1 / (0.024 * sampleHz));
-    const mRelS = 1 - Math.exp(-1 / (0.540 * sampleHz));
-    const mGAtk = 1 - Math.exp(-1 / (0.007 * sampleHz));
-    const mGRel = 1 - Math.exp(-1 / (0.145 * sampleHz));
-
-    // Band 3: High (>2600 Hz) — clean consonant articulation & smooth breath tail (115ms glide)
-    const hAtkF = 1 - Math.exp(-1 / (0.005 * sampleHz));
-    const hRelF = 1 - Math.exp(-1 / (0.048 * sampleHz));
-    const hAtkS = 1 - Math.exp(-1 / (0.020 * sampleHz));
-    const hRelS = 1 - Math.exp(-1 / (0.400 * sampleHz));
-    const hGAtk = 1 - Math.exp(-1 / (0.006 * sampleHz));
-    const hGRel = 1 - Math.exp(-1 / (0.115 * sampleHz));
-
-    // Wideband Mid/Side coherence control (trims stereo hall echo cleanly while keeping 9% warm air)
-    const sAtk = 1 - Math.exp(-1 / (0.012 * sampleHz));
-    const sRel = 1 - Math.exp(-1 / (0.085 * sampleHz));
-    const stGAtk = 1 - Math.exp(-1 / (0.010 * sampleHz));
-    const stGRel = 1 - Math.exp(-1 / (0.125 * sampleHz));
-
-    let lpLow = 0, lpHigh = 0;
-    let lEF = 0, lES = 0, lG = 1.0, lHold = 0;
-    let mEF = 0, mES = 0, mG = 1.0, mHold = 0;
-    let hEF = 0, hES = 0, hG = 1.0, hHold = 0;
-    let midPow = 0, sidePow = 0, stG = 1.0;
-
-    function reset() {
-      lpLow = 0; lpHigh = 0;
-      lEF = 0; lES = 0; lG = 1.0; lHold = 0;
-      mEF = 0; mES = 0; mG = 1.0; mHold = 0;
-      hEF = 0; hES = 0; hG = 1.0; hHold = 0;
-      midPow = 0; sidePow = 0; stG = 1.0;
-    }
-
-    function processBlock(inL, inR, outL, outR) {
-      const len = inL.length;
-      for (let i = 0; i < len; i++) {
-        const l = inL[i];
-        const r = inR ? inR[i] : l;
-        const mid = 0.5 * (l + r);
-        const side = 0.5 * (l - r);
-
-        // Smooth wideband stereo hall control (floor 0.34 trims stereo reverb while gliding smoothly)
-        const mp = mid * mid;
-        const sp = side * side;
-        midPow += (mp > midPow ? sAtk : sRel) * (mp - midPow);
-        sidePow += (sp > sidePow ? sAtk : sRel) * (sp - sidePow);
-        const coh = midPow / (midPow + 1.65 * sidePow + 1e-10);
-        const stTarget = coh > 0.64 ? 1.0 : Math.max(0.34, 0.34 + 0.66 * (coh / 0.64));
-        stG += (stTarget > stG ? stGAtk : stGRel) * (stTarget - stG);
-
-        // Bit-exact complementary 3-band split (zero phase distortion!)
-        lpLow += aLow * (mid - lpLow);
-        const bLow = lpLow;
-        const mh = mid - lpLow;
-        lpHigh += aHigh * (mh - lpHigh);
-        const bMid = lpHigh;
-        const bHigh = mh - lpHigh;
-
-        // Low band smooth de-reverb with 42ms word-end hold
-        const lP = bLow * bLow;
-        lEF += (lP > lEF ? lAtkF : lRelF) * (lP - lEF);
-        lES += (lP > lES ? lAtkS : lRelS) * (lP - lES);
-        const lRF = Math.sqrt(lEF);
-        const lRS = Math.sqrt(lES);
-        let lGT = 1.0;
-        if (lRS > 1e-5) {
-          const rat = lRF / (lRS + 1e-7);
-          if (rat >= 0.72) {
-            lHold = holdSamples;
-          } else if (lHold > 0) {
-            lHold--;
-          } else {
-            const n = rat / 0.72;
-            lGT = 0.10 + 0.90 * Math.pow(n, 1.55);
-          }
-        }
-        lG += (lGT > lG ? lGAtk : lGRel) * (lGT - lG);
-
-        // Mid band smooth de-reverb with 42ms word-end hold
-        const mP = bMid * bMid;
-        mEF += (mP > mEF ? mAtkF : mRelF) * (mP - mEF);
-        mES += (mP > mES ? mAtkS : mRelS) * (mP - mES);
-        const mRF = Math.sqrt(mEF);
-        const mRS = Math.sqrt(mES);
-        let mGT = 1.0;
-        if (mRS > 1e-5) {
-          const rat = mRF / (mRS + 1e-7);
-          if (rat >= 0.71) {
-            mHold = holdSamples;
-          } else if (mHold > 0) {
-            mHold--;
-          } else {
-            const n = rat / 0.71;
-            mGT = 0.12 + 0.88 * Math.pow(n, 1.50);
-          }
-        }
-        mG += (mGT > mG ? mGAtk : mGRel) * (mGT - mG);
-
-        // High band smooth de-reverb with 42ms word-end hold
-        const hP = bHigh * bHigh;
-        hEF += (hP > hEF ? hAtkF : hRelF) * (hP - hEF);
-        hES += (hP > hES ? hAtkS : hRelS) * (hP - hES);
-        const hRF = Math.sqrt(hEF);
-        const hRS = Math.sqrt(hES);
-        let hGT = 1.0;
-        if (hRS > 1e-5) {
-          const rat = hRF / (hRS + 1e-7);
-          if (rat >= 0.69) {
-            hHold = holdSamples;
-          } else if (hHold > 0) {
-            hHold--;
-          } else {
-            const n = rat / 0.69;
-            hGT = 0.13 + 0.87 * Math.pow(n, 1.45);
-          }
-        }
-        hG += (hGT > hG ? hGAtk : hGRel) * (hGT - hG);
-
-        // Refined parallel blend (94% cleanly de-reverbed + 6% silky original tail) + 9% natural room air
-        const shaped = (bLow * lG + bMid * mG + bHigh * hG) * stG;
-        const dryMid = (0.94 * shaped + 0.06 * mid) * 0.96;
-        const gentleSide = side * 0.09 * stG;
-        let yL = dryMid + gentleSide;
-        let yR = dryMid - gentleSide;
-        if (yL > 0.94 || yL < -0.94) yL = Math.tanh(yL);
-        if (yR > 0.94 || yR < -0.94) yR = Math.tanh(yR);
-        outL[i] = yL;
-        if (outR) outR[i] = yR;
-      }
-    }
-
-    return { processBlock, reset };
-  }
-
-  function buildDereverbWorkletCode() {
-    return `
-      ${createTimeDomainDereverbCore.toString()}
-      class MutqinDereverbProcessor extends AudioWorkletProcessor {
-        constructor() {
-          super();
-          this.core = createTimeDomainDereverbCore(typeof sampleRate === 'number' ? sampleRate : 44100);
-          this.port.onmessage = (ev) => {
-            if (ev && ev.data === 'reset') this.core.reset();
-          };
-        }
-        process(inputs, outputs) {
-          const inp = inputs[0];
-          const out = outputs[0];
-          if (!out || !out.length) return true;
-          const outL = out[0];
-          const outR = out.length > 1 ? out[1] : null;
-          if (!inp || !inp.length || !inp[0] || !inp[0].length) {
-            outL.fill(0);
-            if (outR) outR.fill(0);
-            return true;
-          }
-          const inL = inp[0];
-          const inR = inp.length > 1 ? inp[1] : inp[0];
-          this.core.processBlock(inL, inR, outL, outR);
-          return true;
-        }
-      }
-      registerProcessor('mutqin-dereverb-processor', MutqinDereverbProcessor);
-    `;
-  }
-
-  function resetDryVoiceDsp() {
-    try { dryWorkletNode?.port?.postMessage('reset'); } catch (_) {}
-    try { dryFallbackEngine?.reset(); } catch (_) {}
-  }
-
-  function ensureDryVoiceDsp() {
-    if (dryDspReady) {
-      if (dryAudioCtx && dryAudioCtx.state === 'suspended') {
-        dryAudioCtx.resume().catch(() => {});
-      }
-      return Promise.resolve(true);
-    }
-    if (dryDspPromise) return dryDspPromise;
-    if (!dryAudioEl || dryAudioEl === audioEl) return Promise.resolve(false);
-
-    dryDspPromise = (async () => {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return false;
-        const ctx = new AudioCtx();
-        const source = ctx.createMediaElementSource(dryAudioEl);
-
-        // Gentle transparent acoustic room cleanup (preserves 100% natural 256k timbre, zero artifacts)
-        const hpFilter = ctx.createBiquadFilter();
-        hpFilter.type = 'highpass';
-        hpFilter.frequency.value = 82;
-        hpFilter.Q.value = 0.7;
-
-        const roomTrim = ctx.createBiquadFilter();
-        roomTrim.type = 'peaking';
-        roomTrim.frequency.value = 260;
-        roomTrim.Q.value = 1.05;
-        roomTrim.gain.value = -2.2;
-
-        const clarityAir = ctx.createBiquadFilter();
-        clarityAir.type = 'peaking';
-        clarityAir.frequency.value = 3000;
-        clarityAir.Q.value = 0.9;
-        clarityAir.gain.value = 1.0;
-
-        const outGain = ctx.createGain();
-        outGain.gain.value = 1.02;
-
-        const fadeGain = ctx.createGain();
-        fadeGain.gain.value = 1.0;
-
-        let dereverbNode = null;
-        if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
-          try {
-            const blob = new Blob([buildDereverbWorkletCode()], { type: 'application/javascript' });
-            const modUrl = URL.createObjectURL(blob);
-            try {
-              await ctx.audioWorklet.addModule(modUrl);
-            } finally {
-              URL.revokeObjectURL(modUrl);
-            }
-            dereverbNode = new AudioWorkletNode(ctx, 'mutqin-dereverb-processor', {
-              numberOfInputs: 1,
-              numberOfOutputs: 1,
-              outputChannelCount: [2],
-            });
-            dryWorkletNode = dereverbNode;
-          } catch (_) {
-            dereverbNode = null;
-          }
-        }
-
-        // Offline / non-secure-context fallback running the exact same zero-artifact time-domain engine
-        if (!dereverbNode && typeof ctx.createScriptProcessor === 'function') {
-          const sp = ctx.createScriptProcessor(1024, 2, 2);
-          const core = createTimeDomainDereverbCore(ctx.sampleRate || 44100);
-          dryFallbackEngine = core;
-          sp.onaudioprocess = (ev) => {
-            const inL = ev.inputBuffer.getChannelData(0);
-            const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
-            const outL = ev.outputBuffer.getChannelData(0);
-            const outR = ev.outputBuffer.numberOfChannels > 1 ? ev.outputBuffer.getChannelData(1) : null;
-            core.processBlock(inL, inR, outL, outR);
-          };
-          dereverbNode = sp;
-        }
-
-        if (dereverbNode) {
-          source.connect(dereverbNode);
-          dereverbNode.connect(hpFilter);
-        } else {
-          source.connect(hpFilter);
-        }
-        hpFilter.connect(roomTrim);
-        roomTrim.connect(clarityAir);
-        clarityAir.connect(outGain);
-        outGain.connect(fadeGain);
-        fadeGain.connect(ctx.destination);
-
-        dryAudioCtx = ctx;
-        dryFadeGain = fadeGain;
-        dryDspReady = true;
-        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-        return true;
-      } catch (_) {
-        dryDspPromise = null;
-        return false;
-      }
-    })();
-
-    return dryDspPromise;
-  }
-
-  function stopDryTailExpander() {
-    resetDryVoiceDsp();
-  }
-
-  async function preparePlayerForReciter(reciter) {
-    if (reciter === 'ghamdi_dry' && dryAudioEl && dryAudioEl !== audioEl) {
-      try { audioEl.pause(); } catch (_) {}
-      await ensureDryVoiceDsp();
-      resetDryVoiceDsp();
-      setDryFadeGain(1.0, 0.008);
-      activeAudioEl = dryAudioEl;
-      return dryAudioEl;
-    }
-    if (dryAudioEl && dryAudioEl !== audioEl) {
-      try { dryAudioEl.pause(); } catch (_) {}
-      resetDryVoiceDsp();
-    }
+  const dryAudioCtx = null;
+  function stopDryTailExpander() {}
+  async function preparePlayerForReciter() {
     activeAudioEl = audioEl;
     return audioEl;
   }
 
-  const QDC_RECITER_IDS = { alafasy_hq: 7, ghamdi_dry: 13 };
+  // ==================== CONTINUOUS SURAH MP3 & MILLISECOND TIMINGS (ZERO EFFECTS) ====================
+  // Pure direct MP3 streaming (identical clean raw playback as Ahmed Al-Shafei Hafs — zero DSP/effects!)
+  const QDC_RECITER_IDS = {
+    alafasy_hq: 7,
+    ghamdi_dry: 13,
+    abdulbasit_mujawwad: 1,
+  };
+  const MP3QURAN_CONT_MAP = {
+    minshawi_mujawwad: { readId: 113, base: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r2' },
+    yasser_hadr: { readId: 152, base: 'https://cdn.mp3quran.net/audio/yasser-salama/r1' },
+    banna_murattal: { readId: 121, base: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r1' },
+    banna_mujawwad: { readId: 122, base: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r2' },
+  };
   const qdcAudioCache = new Map();
+
   async function getQdcSurahAudio(reciterKey, surahNum) {
     const qdcId = QDC_RECITER_IDS[reciterKey];
     if (!qdcId) return null;
-    const cacheKey = `${qdcId}:${surahNum}`;
+    const cacheKey = `qdc:${qdcId}:${surahNum}`;
     if (qdcAudioCache.has(cacheKey)) return qdcAudioCache.get(cacheKey);
     const url = `https://api.qurancdn.com/api/qdc/audio/reciters/${qdcId}/audio_files?chapter=${Number(surahNum)}&segments=true`;
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -5485,6 +5169,37 @@ button {
     const payload = { audioUrl: cleanUrl, timingsMap };
     qdcAudioCache.set(cacheKey, payload);
     return payload;
+  }
+
+  async function getContinuousSurahTrack(reciterKey, surahNum) {
+    if (QDC_RECITER_IDS[reciterKey]) {
+      return getQdcSurahAudio(reciterKey, surahNum);
+    }
+    const mp3Cfg = MP3QURAN_CONT_MAP[reciterKey];
+    if (mp3Cfg) {
+      const cacheKey = `mp3q:${mp3Cfg.readId}:${surahNum}`;
+      if (qdcAudioCache.has(cacheKey)) return qdcAudioCache.get(cacheKey);
+      const rows = await getTimings(mp3Cfg.readId, surahNum);
+      if (!Array.isArray(rows) || rows.length === 0) return null;
+      const timingsMap = new Map();
+      for (const r of rows) {
+        const aNum = Number(r.ayah);
+        if (aNum > 0) {
+          timingsMap.set(aNum, {
+            startSec: Number(r.start_time) / 1000,
+            endSec: Number(r.end_time) / 1000,
+          });
+        }
+      }
+      if (timingsMap.size === 0) return null;
+      const payload = {
+        audioUrl: `${mp3Cfg.base}/${pad3(surahNum)}.mp3`,
+        timingsMap,
+      };
+      qdcAudioCache.set(cacheKey, payload);
+      return payload;
+    }
+    return null;
   }
 
   let saveDebounce = null;
@@ -5734,7 +5449,7 @@ button {
         { id: 'minshawi_mujawwad', label: 'الشيخ محمد صديق المنشاوي — مجود (جودة فائقة 192k)' },
         { id: 'abdulbasit_mujawwad', label: 'الشيخ عبد الباسط عبد الصمد — مجود (128k)' },
         { id: 'alafasy_hq', label: 'الشيخ مشاري راشد العفاسي — مرتل (أعلى جودة 192k)' },
-        { id: 'ghamdi_dry', label: 'الشيخ سعد الغامدي — بدون صدى صوت (256k)' },
+        { id: 'ghamdi_dry', label: 'الشيخ سعد الغامدي — مرتل أصلي (256k)' },
         { id: 'yasser_hadr', label: 'الشيخ ياسر سلامة — مصحف الحدر' },
         { id: 'banna_murattal', label: 'الشيخ محمود علي البنا — مرتل' },
         { id: 'banna_mujawwad', label: 'الشيخ محمود علي البنا — مجود' },
@@ -7721,23 +7436,12 @@ button {
         }
 
         if (token !== playToken) return resolve({ duration: 0, aborted: true });
-        const isDry = player === dryAudioEl && dryFadeGain && dryAudioCtx;
         player.playbackRate = speed;
         player.currentTime = Math.max(0, startSec);
-        if (isDry) {
-          try {
-            const now = dryAudioCtx.currentTime;
-            dryFadeGain.gain.cancelScheduledValues(now);
-            dryFadeGain.gain.setValueAtTime(0.001, now);
-            dryFadeGain.gain.setTargetAtTime(1.0, now, 0.006);
-          } catch (_) {}
-        }
 
         let finished = false;
-        let fadingOut = false;
         let watchRaf = null;
         const stopAt = endSec - endTrim;
-        const fadeStart = stopAt - 0.13 * speed;
 
         const done = (aborted = false) => {
           if (finished) return;
@@ -7747,18 +7451,12 @@ button {
           player.removeEventListener('ended', onEnd);
           player.removeEventListener('error', onErr);
           if (!aborted) player.pause();
-          if (isDry) setDryFadeGain(1.0, 0.01);
           resolve({ duration: Math.max(1.2, (endSec - startSec) / speed), aborted });
         };
         const checkPos = () => {
           if (finished) return;
           if (token !== playToken) return done(true);
-          const cur = player.currentTime;
-          if (isDry && !fadingOut && cur >= fadeStart) {
-            fadingOut = true;
-            setDryFadeGain(0.001, 0.048);
-          }
-          if (cur >= stopAt) return done(false);
+          if (player.currentTime >= stopAt) return done(false);
         };
         const onTick = () => checkPos();
         const rafLoop = () => {
@@ -7798,9 +7496,7 @@ button {
           const seg = qdc?.timingsMap?.get(Number(ayahObj.numberInSurah));
           if (qdc?.audioUrl && seg && seg.endSec > seg.startSec) {
             const player = await preparePlayerForReciter(reciter);
-            // Allow ghamdi_dry +40ms natural breath cushion before silky 130ms fade-out completes!
-            const trim = reciter === 'ghamdi_dry' ? -0.04 : 0.02;
-            return resolve(await playTimedSegment(player, qdc.audioUrl, seg.startSec, seg.endSec, speed, token, trim));
+            return resolve(await playTimedSegment(player, qdc.audioUrl, seg.startSec, seg.endSec, speed, token, 0.02));
           }
         } catch (_) {
           // Seamless fallback to direct ayah MP3 below
@@ -7914,6 +7610,146 @@ button {
         cleanup();
         reject(err);
       });
+    });
+  }
+
+  let activeContinuousCleanup = null;
+
+  function playContinuousSurahRange(reciter, surahNum, ayahsList, startAi, totalSurahAyahs, speed, token, onAyahUpdate) {
+    return new Promise(async (resolve, reject) => {
+      if (token !== playToken) return resolve({ aborted: true });
+      if (!Array.isArray(ayahsList) || ayahsList.length === 0) return resolve({ aborted: false });
+
+      let track = null;
+      try {
+        track = await getContinuousSurahTrack(reciter, surahNum);
+      } catch (_) {
+        return resolve({ unsupported: true });
+      }
+      if (token !== playToken) return resolve({ aborted: true });
+      if (!track || !track.audioUrl || !track.timingsMap) return resolve({ unsupported: true });
+
+      const segments = ayahsList.map((a) => track.timingsMap.get(Number(a.numberInSurah)) || null);
+      const safeStartAi = Math.max(0, Math.min(startAi, ayahsList.length - 1));
+      const firstSeg = segments[safeStartAi];
+      const lastSeg = segments[segments.length - 1];
+      if (!firstSeg || !lastSeg) return resolve({ unsupported: true });
+
+      const firstNum = Number(ayahsList[safeStartAi].numberInSurah);
+      const lastNum = Number(ayahsList[ayahsList.length - 1].numberInSurah);
+      const startSec = firstNum === 1 ? 0 : Math.max(0, firstSeg.startSec);
+      const stopSec = lastNum >= totalSurahAyahs ? Infinity : lastSeg.endSec;
+
+      try {
+        const player = await preparePlayerForReciter(reciter);
+        if (token !== playToken) return resolve({ aborted: true });
+
+        if (!player.src || !player.src.endsWith(track.audioUrl)) {
+          player.src = track.audioUrl;
+          await new Promise((resLoad, rejLoad) => {
+            const onReady = () => { cleanupLoad(); resLoad(); };
+            const onErr = () => { cleanupLoad(); rejLoad(new Error('تعذر تحميل ملف التلاوة')); };
+            const cleanupLoad = () => {
+              player.removeEventListener('loadedmetadata', onReady);
+              player.removeEventListener('error', onErr);
+            };
+            player.addEventListener('loadedmetadata', onReady);
+            player.addEventListener('error', onErr);
+            player.load();
+          });
+        }
+        if (token !== playToken) return resolve({ aborted: true });
+
+        player.playbackRate = speed;
+        try { player.currentTime = startSec; } catch (_) {}
+
+        let finished = false;
+        let watchRaf = null;
+        let lastReportedIdx = -1;
+
+        const reportIdx = (idx) => {
+          const clamped = Math.max(0, Math.min(idx, ayahsList.length - 1));
+          if (clamped === lastReportedIdx) return;
+          lastReportedIdx = clamped;
+          if (typeof onAyahUpdate === 'function') onAyahUpdate(clamped, ayahsList[clamped]);
+        };
+
+        const done = (aborted = false) => {
+          if (finished) return;
+          finished = true;
+          if (watchRaf) { cancelAnimationFrame(watchRaf); watchRaf = null; }
+          player.removeEventListener('timeupdate', onTick);
+          player.removeEventListener('ended', onEnd);
+          player.removeEventListener('error', onErr);
+          if (activeContinuousCleanup === cancelCleanup) activeContinuousCleanup = null;
+          if (activeListenState) activeListenState.seekToAyahIdx = null;
+          if (!aborted && stopSec < Infinity) {
+            try { player.pause(); } catch (_) {}
+          }
+          resolve({ aborted });
+        };
+
+        const cancelCleanup = () => done(true);
+        activeContinuousCleanup = cancelCleanup;
+
+        if (activeListenState) {
+          activeListenState.seekToAyahIdx = (targetIdx) => {
+            if (finished || token !== playToken) return false;
+            const seg = segments[targetIdx];
+            if (!seg) return false;
+            const targetSec = Number(ayahsList[targetIdx].numberInSurah) === 1 ? 0 : Math.max(0, seg.startSec);
+            try { player.currentTime = targetSec; } catch (_) {}
+            reportIdx(targetIdx);
+            return true;
+          };
+        }
+
+        const checkPos = () => {
+          if (finished) return;
+          if (token !== playToken) return done(true);
+          const cur = player.currentTime;
+          let idx = 0;
+          for (let i = 0; i < segments.length; i++) {
+            const seg = segments[i];
+            if (seg && cur >= seg.startSec - 0.06) idx = i;
+          }
+          reportIdx(idx);
+          if (stopSec < Infinity && cur >= stopSec - 0.02) {
+            return done(false);
+          }
+        };
+
+        const onTick = () => checkPos();
+        const rafLoop = () => {
+          if (finished) return;
+          checkPos();
+          if (!finished) watchRaf = requestAnimationFrame(rafLoop);
+        };
+        const onEnd = () => done(false);
+        const onErr = () => {
+          if (finished) return;
+          finished = true;
+          if (watchRaf) { cancelAnimationFrame(watchRaf); watchRaf = null; }
+          player.removeEventListener('timeupdate', onTick);
+          player.removeEventListener('ended', onEnd);
+          player.removeEventListener('error', onErr);
+          if (activeContinuousCleanup === cancelCleanup) activeContinuousCleanup = null;
+          if (activeListenState) activeListenState.seekToAyahIdx = null;
+          reject(new Error('تعذر تشغيل السورة، تأكد من الاتصال بالإنترنت'));
+        };
+
+        reportIdx(safeStartAi);
+        player.addEventListener('timeupdate', onTick);
+        player.addEventListener('ended', onEnd);
+        player.addEventListener('error', onErr);
+        await player.play();
+        if (stopSec < Infinity) {
+          watchRaf = requestAnimationFrame(rafLoop);
+        }
+      } catch (err) {
+        if (activeListenState) activeListenState.seekToAyahIdx = null;
+        reject(err);
+      }
     });
   }
 
@@ -8112,6 +7948,9 @@ button {
         nextA = Math.max(0, ls.currentSurahAyahCount - 1);
       }
     }
+    if (nextS === ls.surahIdx && typeof ls.seekToAyahIdx === 'function') {
+      if (ls.seekToAyahIdx(nextA)) return;
+    }
     runPureListenSession(ls.cfg, nextS, nextA);
   }
 
@@ -8151,6 +7990,7 @@ button {
       surahIdx: Math.max(0, Math.min(startSurahIdx, surahList.length - 1)),
       ayahIdx: Math.max(0, startAyahIdx),
       currentSurahAyahCount: 1,
+      seekToAyahIdx: null,
     };
 
     $('open-listen-btn')?.classList.add('active');
@@ -8215,6 +8055,7 @@ button {
             const sData = await getSurahData(sNum);
             if (token !== playToken) return;
 
+            const totalSurahAyahs = (sData.ayahs || []).length;
             let ayahs = (sData.ayahs || []).map((a) => ({
               surah: sData.number,
               surahName: sData.name,
@@ -8232,18 +8073,11 @@ button {
             activeListenState.currentSurahAyahCount = ayahs.length;
             const startAi = rep === 1 && si === curSIdx ? Math.min(curAIdx, Math.max(0, ayahs.length - 1)) : 0;
 
-            for (let ai = startAi; ai < ayahs.length; ai++) {
-              if (token !== playToken) return;
-              await waitWhilePaused(token);
-              if (token !== playToken) return;
-
-              activeListenState.ayahIdx = ai;
-              const ayahObj = ayahs[ai];
+            const updateAyahUI = (ai, ayahObj) => {
+              if (!ayahObj) return;
+              if (activeListenState) activeListenState.ayahIdx = ai;
               const key = `${ayahObj.surah}:${ayahObj.numberInSurah}`;
               highlightActiveAyah(key, [], ayahObj.page);
-
-              const nextAyah = ayahs[ai + 1];
-              if (nextAyah) prefetchAyahAudio(cfg.reciter, nextAyah.surah, nextAyah.numberInSurah);
 
               const pill = $('phase-pill');
               pill.className = 'phase-pill listening';
@@ -8257,9 +8091,40 @@ button {
               const pct = ((si + (ai + 1) / Math.max(1, ayahs.length)) / surahList.length) * 100;
               $('session-progress-fill').classList.remove('silence-bar');
               $('session-progress-fill').style.width = `${Math.min(100, pct).toFixed(1)}%`;
+            };
 
-              const res = await playSingleAyahAudio(ayahObj, token, cfg.reciter, cfg.speed);
-              if (token !== playToken || res.aborted) return;
+            if (si + 1 < surahList.length) {
+              getContinuousSurahTrack(cfg.reciter, surahList[si + 1]).catch(() => {});
+            }
+
+            // True continuous MP3 playback — ZERO pauses between ayahs!
+            const contRes = await playContinuousSurahRange(
+              cfg.reciter,
+              sNum,
+              ayahs,
+              startAi,
+              totalSurahAyahs,
+              Number(cfg.speed) || 1,
+              token,
+              updateAyahUI
+            );
+            if (token !== playToken || contRes?.aborted) return;
+
+            if (contRes?.unsupported) {
+              for (let ai = startAi; ai < ayahs.length; ai++) {
+                if (token !== playToken) return;
+                await waitWhilePaused(token);
+                if (token !== playToken) return;
+
+                const ayahObj = ayahs[ai];
+                updateAyahUI(ai, ayahObj);
+
+                const nextAyah = ayahs[ai + 1];
+                if (nextAyah) prefetchAyahAudio(cfg.reciter, nextAyah.surah, nextAyah.numberInSurah);
+
+                const res = await playSingleAyahAudio(ayahObj, token, cfg.reciter, cfg.speed);
+                if (token !== playToken || res.aborted) return;
+              }
             }
           }
         }
@@ -8385,6 +8250,11 @@ button {
 
   function stopSession(completed = false, completedTitle = '') {
     playToken += 1;
+    if (activeContinuousCleanup) {
+      const fn = activeContinuousCleanup;
+      activeContinuousCleanup = null;
+      try { fn(); } catch (_) {}
+    }
     cancelAnimationFrame(silenceRafId);
     clearTimeout(silenceTimerId);
     if (activeWordTickHandler) {
@@ -8392,10 +8262,6 @@ button {
       activeWordTickHandler = null;
     }
     try { audioEl.pause(); } catch (_) {}
-    if (dryAudioEl && dryAudioEl !== audioEl) {
-      try { dryAudioEl.pause(); } catch (_) {}
-      stopDryTailExpander();
-    }
     isPlaying = false;
     isPaused = false;
     isSilencePhase = false;
@@ -9833,9 +9699,7 @@ button {
     try {
       const chosen = reciterOverride || (isContinuousSurahReciter(state.reciter) ? 'yasser_hadr' : state.reciter);
       if (hintEl) {
-        hintEl.textContent = chosen === 'ghamdi_dry'
-          ? 'جاري تشغيل الآية بصوت نقي بدون صدى (256k)...'
-          : 'جاري تشغيل الآية كاملة...';
+        hintEl.textContent = 'جاري تشغيل الآية كاملة...';
       }
       await playSingleAyahAudio(ayahObj, token, chosen, Number(state.speed) || 1);
       if (token === playToken && hintEl) {
